@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Consent Mode Default (vor GTM) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
+<!-- CookieConsent (self-hosted CMP) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+<script defer src="/assets/consent/consent-init.js"></script>
+<title>KI-generierte Websites: der Qualitätscheck vor dem Livegang — Michael Schweikhardt</title>
+<meta name="description" content="Checkliste für Websites aus KI-Tools: Barrierefreiheit, Core Web Vitals, SEO/AEO-Basics, Rechtstexte, Consent und Mobile. Was du vor dem Livegang prüfst. Stand 2026.">
+<meta property="og:title" content="KI-generierte Websites: der Qualitätscheck vor dem Livegang">
+<meta property="og:description" content="Barrierefreiheit, Core Web Vitals, SEO/AEO, Rechtstexte, Consent, Mobile: die Checkliste, bevor eine KI-Website live geht.">
+<meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-ki-website-qualitaetscheck.png">
+<link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "KI-generierte Websites: der Qualitätscheck vor dem Livegang", "description": "Checkliste für Websites aus KI-Tools: Barrierefreiheit, Core Web Vitals, SEO/AEO-Basics, Rechtstexte, Consent und Mobile. Was du vor dem Livegang prüfst – Stand 2026.", "author": {"@type": "Person", "name": "Michael Schweikhardt", "url": "https://schweikhardt.de/"}, "publisher": {"@type": "Person", "name": "Michael Schweikhardt"}, "datePublished": "2026-11-04", "dateModified": "2026-11-04", "image": "https://schweikhardt.de/assets/cases/blog-ki-website-qualitaetscheck.png", "inLanguage": "de", "mainEntityOfPage": "https://schweikhardt.de/blog-ki-website-qualitaetscheck.html"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Reicht ein guter Lighthouse-Score, damit meine Seite „in Ordnung“ ist?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Lighthouse ist Labordaten auf einem simulierten Gerät. Für Googles Bewertung zählen Felddaten echter Besucher (CrUX, 75. Perzentil): LCP unter 2,5 Sekunden, INP unter 200 Millisekunden, CLS unter 0,1. Lighthouse kann INP nicht einmal messen. Es ist ein guter Frühtest, kein Zeugnis. Dazu kommen Dinge, die kein Score prüft: Rechtstexte, Consent, Inhalt."}}, {"@type": "Question", "name": "Muss meine Firmenwebsite barrierefrei sein?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt davon ab, was die Seite tut. Das Barrierefreiheitsstärkungsgesetz gilt seit dem 28. Juni 2025 für bestimmte Verbraucher-Dienstleistungen im elektronischen Geschäftsverkehr, etwa Online-Shops. Kleinstunternehmen (weniger als zehn Beschäftigte und höchstens 2 Mio. € Jahresumsatz oder Bilanzsumme) sind bei Dienstleistungen ausgenommen. Reine B2B-Angebote und Seiten ohne Vertragsabschluss sind in der Regel nicht betroffen. Ob das auf dich zutrifft, klärt im Zweifel eine Rechtsberatung. Unabhängig davon: Die häufigsten Fehler (Kontrast, Alt-Texte, Formularlabels) behebst du in einem Nachmittag, und du erreichst damit mehr Menschen."}}, {"@type": "Question", "name": "Brauche ich bei einer KI-generierten Seite wirklich Impressum und Datenschutzerklärung?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Pflicht hängt nicht davon ab, wer die Seite gebaut hat, sondern davon, was sie tut. Eine geschäftsmäßige Website braucht ein Impressum, und sobald Daten verarbeitet werden (Server-Logs, Formulare, Tracking, eingebundene Dienste), eine passende Datenschutzerklärung. KI-Texte dafür sind ein Entwurf, kein Ersatz für einen Generator mit Rechtsprüfung oder Anwalt. Das ist keine Rechtsberatung."}}, {"@type": "Question", "name": "Was ist der häufigste Fehler bei KI-gebauten Websites?", "acceptedAnswer": {"@type": "Answer", "text": "Dass jemand „sieht gut aus“ mit „ist fertig“ verwechselt. KI liefert schnell eine ansehnliche Oberfläche. Was fehlt, steht selten im Prompt: Alt-Texte, Kontrast, saubere Überschriften-Hierarchie, Meta-Daten, Consent-Verhalten, Fonts, die nicht von fremden Servern geladen werden. Genau dafür ist die Checkliste da."}}]}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZC6K2B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<nav><div class="wrap nav-i">
+  <a class="marke wortmarke" href="index.html"><span class="wm-b">Schweikhardt</span><span class="wm-r">Digital Concepts</span></a>
+  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü">
+  <label for="navtog" class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></label>
+  <div class="nav-r">
+    <a href="digital.html">Beratung</a>
+    <a href="paid-social.html">Marketing</a>
+    <a href="retro.html">Studio</a>
+    <a href="referenzen.html">Referenzen</a>
+    <a href="blog.html">Blog</a>
+    <a href="vita.html">Werdegang</a>
+    <a class="cta" href="https://calendly.com/michael-schweikhardt/30min" target="_blank" rel="noopener">Erstgespräch</a>
+  </div>
+</div></nav>
+
+<header class="x-hero"><div class="wrap article">
+  <a class="zurueck-s" href="blog.html">← Blog</a>
+  <div class="x-eyebrow">Webdesign &amp; KI · Checkliste</div>
+  <h1 class="x-h1">KI-generierte Websites: <em>der Qualitätscheck</em> vor dem Livegang</h1>
+  <div class="ameta">4. November 2026 · 9 Min. Lesezeit</div>
+  <div class="tagchips"><span class="tagchip">Webdesign &amp; KI</span><span class="tagchip">KI &amp; Automatisierung</span><span class="tagchip">How-to</span></div>
+</div></header>
+
+<section class="x"><div class="wrap"><div class="article">
+  <div class="tldr">
+    <div class="l">Das Wichtigste in Kürze</div>
+    <p>Eine KI baut dir in Minuten eine Seite, die aussieht wie fertig. Sie ist es selten. Vor dem Livegang prüfst du sechs Dinge: <b>Barrierefreiheit</b>, <b>Geschwindigkeit</b> (Core Web Vitals), <b>SEO/AEO-Basics</b>, <b>Rechtstexte</b>, <b>Consent &amp; Tracking</b> und <b>Mobile</b>. Das meiste davon dauert zusammen einen Nachmittag. Es lohnt sich, denn laut WebAIM hat <b>95,9 %</b> der meistbesuchten Startseiten erkennbare Barrierefreiheitsfehler, und KI-Output macht da keine Ausnahme.</p>
+  </div>
+
+  <h2>Warum braucht eine KI-Website überhaupt einen Qualitätscheck?</h2>
+  <p>Weil „sieht gut aus“ und „ist fertig“ zwei verschiedene Zustände sind. Ein KI-Tool optimiert auf das, was du im Prompt beschreibst: Look, Struktur, Texte. Was nicht im Prompt steht, entsteht zufällig: Alt-Texte, Kontraste, Meta-Daten, Fonts von fremden Servern, ein Cookie-Verhalten, das niemand bewusst entschieden hat.</p>
+  <p>Ich baue selbst mit KI, auch diese Seite (<a class="inl" href="blog-relaunch-mit-ki.html">wie der Relaunch ablief</a>). Meine Erfahrung: Die Oberfläche stimmt nach dem ersten Durchgang oft, die Unterseite nicht. Deshalb gibt es bei mir vor jedem Livegang einen festen Check. Hier ist er, in der Reihenfolge, in der er am meisten Ärger spart.</p>
+
+  <h2>Ist die Seite barrierefrei genug?</h2>
+  <p>Der Maßstab für „normal kaputt“ ist erschreckend niedrig: Die jährliche Untersuchung <b>WebAIM Million</b> (Februar 2026, eine Million Startseiten) fand auf <b>95,9 %</b> der Seiten WCAG-Fehler, im Schnitt <b>56 pro Seite</b>. Sechs Fehlerarten machen zusammen rund 96 % aller erkannten Fehler aus. Die Prozentwerte geben jeweils an, auf wie vielen Startseiten der Fehler vorkommt:</p>
+  <ul>
+    <li><b>Zu wenig Kontrast</b> bei Text: auf 83,9 % der Seiten. KI liebt hellgraue Schrift auf Weiß.</li>
+    <li><b>Fehlende Alt-Texte</b> bei Bildern: 53,1 %.</li>
+    <li><b>Formularfelder ohne Label</b>: 51 %.</li>
+    <li><b>Leere Links</b> (Icon ohne Beschriftung): 46,3 %.</li>
+    <li><b>Leere Buttons</b>: 30,6 %.</li>
+    <li><b>Keine Dokumentsprache</b> (<code>lang="de"</code>): 13,5 %.</li>
+  </ul>
+  <p>Alle sechs findest du mit einem kostenlosen Checker (WAVE, axe DevTools, der Lighthouse-Accessibility-Test) in fünf Minuten, und alle sechs sind schnell behoben. Zusätzlich: einmal komplett mit der Tab-Taste durch die Seite gehen. Wenn du nicht siehst, wo der Fokus gerade ist, oder ein Menü nur per Maus bedienbar ist, hast du den Befund.</p>
+  <p><b>Und die Pflicht?</b> Das Barrierefreiheitsstärkungsgesetz (BFSG) gilt seit dem <b>28. Juni 2025</b> für bestimmte Verbraucher-Dienstleistungen im elektronischen Geschäftsverkehr, also vor allem Online-Shops und Buchungsstrecken. <b>Kleinstunternehmen</b> (weniger als zehn Beschäftigte und höchstens 2 Mio. € Umsatz oder Bilanzsumme) sind bei Dienstleistungen ausgenommen. Verstöße können mit bis zu 100.000 € Bußgeld belegt werden. Das BFSG richtet sich an Verbraucherangebote; reine B2B-Angebote und Seiten ohne Vertragsabschluss sind in der Regel nicht betroffen. Aber ob das auf dich zutrifft, ist eine Rechtsfrage (keine Rechtsberatung von mir). Als Qualitätsmaßstab bleibt es trotzdem sinnvoll.</p>
+
+  <h2>Wie schnell ist schnell genug?</h2>
+  <p>Googles Maßstab sind die drei <b>Core Web Vitals</b>, gemessen an echten Besuchern (Chrome-Felddaten, 75. Perzentil):</p>
+  <ul>
+    <li><b>LCP</b> (Ladezeit des größten Elements): gut unter <b>2,5 Sekunden</b>, schlecht über 4.</li>
+    <li><b>INP</b> (Reaktion auf Klicks und Taps): gut unter <b>200 Millisekunden</b>, schlecht über 500.</li>
+    <li><b>CLS</b> (springendes Layout): gut unter <b>0,1</b>, schlecht über 0,25.</li>
+  </ul>
+  <p>Wichtig für den Check: <b>Lighthouse ist Labordaten.</b> Es misst auf einem simulierten Gerät und kann INP gar nicht erfassen. Es ist ein guter Frühtest vor dem Livegang; echte Felddaten gibt es erst, wenn genug Besucher da waren (Search Console, Bereich „Core Web Vitals“).</p>
+  <p>Die typischen KI-Seiten-Bremsen: riesige, unkomprimierte Bilder (WebP/AVIF, passende Größe), das Hero-Bild per Lazy-Loading (das gehört <i>nicht</i> verzögert), Bilder ohne <code>width</code>/<code>height</code> (das erzeugt CLS), drei Schriftschnitte zu viel und ein Stapel JavaScript-Bibliotheken, die niemand gebraucht hätte. Wie ich Seiten schlank halte, steht im Artikel zu <a class="inl" href="blog-hosting-deployment-kleine-firmen.html">Hosting und Deployment</a>.</p>
+
+  <h2>Was gehört an SEO- und AEO-Basics dazu?</h2>
+  <p>KI-Tools erzeugen schöne Seiten, aber selten die Basis, über die Suchmaschinen und KI-Antwortsysteme dich verstehen. Mein Minimum:</p>
+  <ul>
+    <li>Pro Seite ein eigener <b><code>&lt;title&gt;</code></b> und eine eigene <b>Meta-Description</b>, nicht überall dieselbe.</li>
+    <li><b>Genau eine H1</b>, darunter eine saubere H2/H3-Hierarchie. Überschriften sind Struktur, keine Schriftgröße.</li>
+    <li><b>Canonical-Link</b>, <code>sitemap.xml</code> und eine <code>robots.txt</code>, die nichts Wichtiges aussperrt.</li>
+    <li><b>Strukturierte Daten</b> (Organization/LocalBusiness, bei Artikeln BlogPosting, bei Fragen FAQPage), als JSON-LD, gegengeprüft mit dem Rich-Results-Test.</li>
+    <li><b>Antwortfähige Texte</b>: Frage als Überschrift, die Antwort direkt darunter. Das hilft Menschen, Suchmaschinen und KI-Systemen gleichermaßen. Mehr dazu in <a class="inl" href="blog-was-ist-aeo-und-geo.html">Was ist AEO und GEO?</a></li>
+  </ul>
+  <p>Ein Klassiker zum Schluss: Prüfe, dass die Seite nicht noch auf <code>noindex</code> steht, weil das Staging-Tool das so gesetzt hat. Dann wundert man sich nach Wochen über null Sichtbarkeit.</p>
+
+  <h2>Welche Rechtstexte braucht die Seite?</h2>
+  <p><i>Hinweis: Das ist keine Rechtsberatung, sondern meine Checkliste als Praktiker.</i></p>
+  <p>Eine geschäftsmäßige Website braucht ein <b>Impressum</b> (in Deutschland nach § 5 DDG) und eine <b>Datenschutzerklärung</b>, sobald personenbezogene Daten verarbeitet werden. Das sind schon Server-Logs, Kontaktformulare, eingebundene Karten oder Videos und jedes Tracking. Die Pflicht ist unabhängig davon, wer oder was die Seite gebaut hat.</p>
+  <p>Typische Lücken bei KI-Seiten:</p>
+  <ul>
+    <li><b>Platzhalter-Impressum</b> („Max Mustermann“) oder gar keins.</li>
+    <li><b>Eine Datenschutzerklärung, die nicht zur Seite passt</b>: erklärt Tools, die nicht eingebunden sind, und verschweigt die, die es sind. KI-generierte Texte kennen deine Einbindungen nicht.</li>
+    <li><b>Google Fonts oder andere Ressourcen von fremden Servern.</b> Das LG München I sprach am 20.01.2022 (3 O 17493/20) einem Besucher 100 € Schadensersatz zu, weil Fonts ohne Einwilligung von Google-Servern geladen wurden. Die folgende Abmahnwelle stufte dasselbe Gericht am 30.03.2023 (4 O 13063/22) als rechtsmissbräuchlich ein. Trotzdem gilt: die einfache Lösung bleibt: Schriften <b>lokal hosten</b>. Dann ist die Frage erledigt.</li>
+    <li><b>Eingebettete YouTube-Videos, Karten, Social-Widgets</b>, die schon beim Laden Daten übertragen.</li>
+  </ul>
+  <p>Mein Vorgehen: Impressum und Datenschutz per Generator mit Rechtsprüfung oder vom Anwalt, die KI baut höchstens die Seite drumherum. Ändert sich das Setup, ändert sich der Text.</p>
+
+  <h2>Stimmen Tracking und Consent?</h2>
+  <p>Das ist der Punkt, an dem KI-Seiten am häufigsten unbemerkt falsch laufen: Das Tool hat ein Analytics- oder Pixel-Snippet eingebaut, und es feuert vom ersten Aufruf an. Dein Test dauert zwei Minuten: Seite im privaten Fenster öffnen, <b>nichts im Banner anklicken</b>, im Browser-Netzwerk-Tab nachsehen. Gehen vor der Einwilligung Anfragen an Google, Meta oder TikTok raus, ist das Consent-Setup nicht in Ordnung. Dann gleiches Spiel mit „Ablehnen“.</p>
+  <p>Ebenso wichtig: Der Banner muss Ablehnen genauso leicht machen wie Zustimmen, und das Event-Tracking muss <i>nach</i> einer Zustimmung tatsächlich laufen. Beides prüfst du mit Tag-Assistent oder Preview-Modus. Wie das technisch sauber zusammenspielt, erkläre ich in <a class="inl" href="blog-tracking-capi-server-side.html">Tracking, CAPI und Consent</a>.</p>
+
+  <h2>Funktioniert die Seite auf dem Handy?</h2>
+  <p>Für die meisten kleinen Firmen kommt der Großteil der Besucher mobil. „Responsive“ heißt aber nicht „gut bedienbar“. Mein Mobile-Check, auf einem echten Gerät und nicht nur im Browser-Emulator:</p>
+  <ul>
+    <li>Kein horizontales Scrollen, kein abgeschnittener Text.</li>
+    <li>Tippflächen mindestens so groß, dass man sie mit dem Daumen trifft, und nicht zu dicht beieinander.</li>
+    <li>Schrift ohne Zoomen lesbar, Formulare mit dem passenden Tastatur-Typ (E-Mail, Telefon).</li>
+    <li>Der wichtigste Call-to-Action ist ohne Suchen erreichbar.</li>
+    <li>Die Seite lädt auch im schlechten Mobilfunk in vertretbarer Zeit.</li>
+  </ul>
+
+  <h2>Die Checkliste in sinnvoller Reihenfolge</h2>
+  <ul>
+    <li><b>1. Rechtliches &amp; Consent:</b> Impressum, passende Datenschutzerklärung, nichts feuert vor der Einwilligung, Fonts lokal.</li>
+    <li><b>2. Barrierefreiheit:</b> Kontrast, Alt-Texte, Labels, <code>lang</code>-Attribut, Tastatur-Test.</li>
+    <li><b>3. Geschwindigkeit:</b> Bilder komprimieren, Hero nicht lazy, Bildmaße setzen, Lighthouse mobil.</li>
+    <li><b>4. SEO/AEO:</b> Title, Description, H1, Canonical, Sitemap, JSON-LD, kein <code>noindex</code>.</li>
+    <li><b>5. Mobile:</b> Echtgerät-Test, Tippflächen, CTA.</li>
+    <li><b>6. Inhalt:</b> Alle Texte, Zahlen, Preise und Kontaktdaten von einem Menschen gelesen. KI erfindet gerne ein plausibel klingendes Detail.</li>
+  </ul>
+  <p>Der letzte Punkt ist der unterschätzte. Warum am Ende immer ein Mensch die Abnahme macht, beschreibe ich im Artikel zu <a class="inl" href="blog-claude-code-fuer-nicht-entwickler.html">Claude Code für Nicht-Entwickler</a>. Und was eine Website insgesamt kosten sollte, steht in <a class="inl" href="blog-website-kosten-2026.html">Was kostet eine Website 2026 wirklich?</a></p>
+
+  <div class="faq">
+    <h2>Häufige Fragen</h2>
+    <details><summary>Reicht ein guter Lighthouse-Score, damit meine Seite „in Ordnung“ ist?</summary><p>Nein. Lighthouse ist Labordaten auf einem simulierten Gerät. Für Googles Bewertung zählen Felddaten echter Besucher (CrUX, 75. Perzentil): LCP unter 2,5 Sekunden, INP unter 200 Millisekunden, CLS unter 0,1. Lighthouse kann INP nicht einmal messen. Es ist ein guter Frühtest, kein Zeugnis. Dazu kommen Dinge, die kein Score prüft: Rechtstexte, Consent, Inhalt.</p></details>
+    <details><summary>Muss meine Firmenwebsite barrierefrei sein?</summary><p>Das hängt davon ab, was die Seite tut. Das Barrierefreiheitsstärkungsgesetz gilt seit dem 28. Juni 2025 für bestimmte Verbraucher-Dienstleistungen im elektronischen Geschäftsverkehr, etwa Online-Shops. Kleinstunternehmen (weniger als zehn Beschäftigte und höchstens 2 Mio. € Jahresumsatz oder Bilanzsumme) sind bei Dienstleistungen ausgenommen. Reine B2B-Angebote und Seiten ohne Vertragsabschluss sind in der Regel nicht betroffen. Ob das auf dich zutrifft, klärt im Zweifel eine Rechtsberatung. Unabhängig davon: Die häufigsten Fehler (Kontrast, Alt-Texte, Formularlabels) behebst du in einem Nachmittag, und du erreichst damit mehr Menschen.</p></details>
+    <details><summary>Brauche ich bei einer KI-generierten Seite wirklich Impressum und Datenschutzerklärung?</summary><p>Ja. Die Pflicht hängt nicht davon ab, wer die Seite gebaut hat, sondern davon, was sie tut. Eine geschäftsmäßige Website braucht ein Impressum, und sobald Daten verarbeitet werden (Server-Logs, Formulare, Tracking, eingebundene Dienste), eine passende Datenschutzerklärung. KI-Texte dafür sind ein Entwurf, kein Ersatz für einen Generator mit Rechtsprüfung oder Anwalt. Das ist keine Rechtsberatung.</p></details>
+    <details><summary>Was ist der häufigste Fehler bei KI-gebauten Websites?</summary><p>Dass jemand „sieht gut aus“ mit „ist fertig“ verwechselt. KI liefert schnell eine ansehnliche Oberfläche. Was fehlt, steht selten im Prompt: Alt-Texte, Kontrast, saubere Überschriften-Hierarchie, Meta-Daten, Consent-Verhalten, Fonts, die nicht von fremden Servern geladen werden. Genau dafür ist die Checkliste da.</p></details>
+  </div>
+
+  <div class="author-box">
+    <img src="assets/portrait-neutral.jpg" alt="Michael Schweikhardt">
+    <div class="t"><b>Michael Schweikhardt</b><p>25 Jahre an der Schnittstelle von Marketing, Produkt und KI. Baut Kampagnen, Produkte und eigene Tools, u. a. saatori. Entwickelt Websites mit KI und prüft sie vor dem Livegang nach der Checkliste in diesem Artikel.</p></div>
+  </div>
+</div></div></section>
+
+<section class="x-finale"><div class="wrap">
+  <div class="lbl">Kontakt</div>
+  <h2>Geht deine Seite bald live?</h2>
+  <p>30 Minuten, unverbindlich: Ich gehe mit dir die Checkliste an deiner Seite durch und sage ehrlich, was vor dem Livegang noch fehlt und was warten kann.</p>
+  <div class="akt">
+    <a class="btn" href="https://calendly.com/michael-schweikhardt/30min" target="_blank" rel="noopener">Erstgespräch buchen</a>
+    <span class="neben">oder direkt: <a href="mailto:michael@schweikhardt.de">michael@schweikhardt.de</a></span>
+  </div>
+</div></section>
+<footer><div class="wrap foot-i">
+  <div>© 2026 Michael Schweikhardt — Berlin</div>
+  <div><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="#" data-cc="show-preferencesModal">Cookie-Einstellungen</a> · <a href="https://www.linkedin.com/in/michael-schweikhardt-1a6b9b8" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>

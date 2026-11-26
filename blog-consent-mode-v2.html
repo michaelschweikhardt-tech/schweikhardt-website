@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Consent Mode Default (vor GTM) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
+<!-- CookieConsent (self-hosted CMP) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+<script defer src="/assets/consent/consent-init.js"></script>
+<title>Consent Mode v2 für schlanke Websites: Banner, GTM und ehrliche Opt-in-Raten — Michael Schweikhardt</title>
+<meta name="description" content="Consent Mode v2 verständlich: Basic oder Advanced, Cookie-Banner mit fairem Ablehnen-Button, Einbindung im Google Tag Manager, realistische Opt-in-Raten und der Zusammenhang mit Meta-Pixel und CAPI. Praxis-How-to, Stand November 2026.">
+<meta property="og:title" content="Consent Mode v2 für schlanke Websites: Banner, GTM und ehrliche Opt-in-Raten">
+<meta property="og:description" content="Basic oder Advanced, faire Banner, GTM-Setup, realistische Opt-in-Raten und was das für Pixel und CAPI heißt — ohne Agentur-Nebel.">
+<meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-consent-mode-v2.png">
+<link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Consent Mode v2 für schlanke Websites: Banner, GTM und ehrliche Opt-in-Raten", "description": "Consent Mode v2 verständlich: Basic oder Advanced, faire Cookie-Banner, GTM-Einbindung, realistische Opt-in-Raten und der Zusammenhang mit Meta-Pixel und CAPI.", "author": {"@type": "Person", "name": "Michael Schweikhardt", "url": "https://schweikhardt.de/"}, "publisher": {"@type": "Person", "name": "Michael Schweikhardt"}, "datePublished": "2026-11-16", "dateModified": "2026-11-16", "image": "https://schweikhardt.de/assets/cases/blog-consent-mode-v2.png", "inLanguage": "de", "mainEntityOfPage": "https://schweikhardt.de/blog-consent-mode-v2.html"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Muss ich Consent Mode v2 nutzen?", "acceptedAnswer": {"@type": "Answer", "text": "Wenn du Google Ads, GA4 oder andere Google-Dienste für Nutzer im EWR einsetzt und Messung, Remarketing oder Personalisierung brauchst: praktisch ja. Seit März 2024 setzt Google die EU User Consent Policy auch für die Messung durch und erwartet die Signale ad_user_data und ad_personalization. Fehlen sie, stehen Remarketing, Personalisierung und Teile der Messung nicht oder nur eingeschränkt zur Verfügung. Consent Mode ersetzt aber kein Cookie-Banner, er übersetzt nur dessen Ergebnis für Google."}}, {"@type": "Question", "name": "Basic oder Advanced Mode: Was soll ich wählen?", "acceptedAnswer": {"@type": "Answer", "text": "Basic blockiert Google-Tags, bis eingewilligt wird; ohne Einwilligung fließen keine Daten. Advanced lädt die Tags vorher und sendet ohne Einwilligung cookielose Pings, die Google für Modellierung nutzt. Advanced liefert mehr Daten, ist in Deutschland aber rechtlich umstritten, weil auch cookielose Pings auf das Endgerät zugreifen können. Für kleine Websites ist Basic meist die nüchternere Wahl, zumal die Modellierung in GA4 erst ab rund 1.000 Nutzern pro Tag greift. Keine Rechtsberatung."}}, {"@type": "Question", "name": "Welche Opt-in-Rate ist realistisch?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt stark vom Banner ab. In der etracker Consent Study 2022 (275 deutschsprachige Websites) lag die Zustimmung im Schnitt über alle Traffic-Quellen bei 41 Prozent, bei Bannern mit gleichwertigem Ablehnen-Button auf der ersten Ebene nur bei 17 Prozent. Herstellerzahlen von 60 Prozent und mehr beziehen sich oft auf andere Märkte oder andere Messweisen. Plane lieber mit der Hälfte deiner Besucher oder weniger als messbar."}}, {"@type": "Question", "name": "Gilt der Consent auch für Meta-Pixel und Conversions API?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Meta liest die Google-Consent-Signale nicht selbst; der Pixel wird über fbq('consent','revoke') und fbq('consent','grant') oder über Tag-Manager-Auslöser gesteuert. Auch die Conversions API braucht für werbliche Zwecke eine Einwilligung, denn der Server ändert den Übertragungsweg, nicht die Rechtsgrundlage. Der Consent-Status muss also bis in den Server-Container durchgereicht werden. Keine Rechtsberatung."}}]}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZC6K2B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<nav><div class="wrap nav-i">
+  <a class="marke wortmarke" href="index.html"><span class="wm-b">Schweikhardt</span><span class="wm-r">Digital Concepts</span></a>
+  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü">
+  <label for="navtog" class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></label>
+  <div class="nav-r">
+    <a href="digital.html">Beratung</a>
+    <a href="paid-social.html">Marketing</a>
+    <a href="retro.html">Studio</a>
+    <a href="referenzen.html">Referenzen</a>
+    <a href="blog.html">Blog</a>
+    <a href="vita.html">Werdegang</a>
+    <a class="cta" href="https://calendly.com/michael-schweikhardt/30min" target="_blank" rel="noopener">Erstgespräch</a>
+  </div>
+</div></nav>
+
+<header class="x-hero"><div class="wrap article">
+  <a class="zurueck-s" href="blog.html">← Blog</a>
+  <div class="x-eyebrow">Analytics &amp; Tracking · How-to</div>
+  <h1 class="x-h1"><em>Consent Mode v2</em> für schlanke Websites: Banner, GTM und ehrliche Opt-in-Raten</h1>
+  <div class="ameta">16. November 2026 · 9 Min. Lesezeit</div>
+  <div class="tagchips"><span class="tagchip">Analytics &amp; Tracking</span><span class="tagchip">How-to</span></div>
+</div></header>
+
+<section class="x"><div class="wrap"><div class="article">
+  <div class="tldr">
+    <div class="l">Das Wichtigste in Kürze</div>
+    <p><b>Consent Mode v2</b> ist kein Cookie-Banner, sondern der Übersetzer zwischen deinem Banner und den Google-Tags. Er kennt vier Signale, zwei davon (<code>ad_user_data</code>, <code>ad_personalization</code>) verlangt Google für Nutzer im EWR seit März 2024. Die eigentliche Entscheidung lautet <b>Basic oder Advanced</b>: Advanced bringt Modellierung, ist in Deutschland aber umstritten — und für kleine Websites greift die Modellierung ohnehin kaum. Realistisch misst du mit einem fairen Banner einen deutlich kleineren Teil deiner Besucher, als dir lieb ist. Der Rest dieses Artikels zeigt, wie du das Setup sauber baust und warum Meta-Pixel und <a class="inl" href="blog-capi-gtm-setup.html">CAPI</a> an derselben Einwilligung hängen. <b>Keine Rechtsberatung.</b></p>
+  </div>
+
+  <h2>Was ist Consent Mode v2 eigentlich — und was nicht?</h2>
+  <p>Consent Mode ist eine Schnittstelle von Google. Dein Cookie-Banner (die CMP) fragt den Besucher, Consent Mode reicht die Antwort an Google Analytics, Google Ads und den Tag Manager weiter. Die Tags verhalten sich dann entsprechend. Mehr nicht.</p>
+  <p>Vier Signale sind relevant:</p>
+  <ul>
+    <li><b><code>analytics_storage</code></b> — dürfen Analyse-Cookies gesetzt werden (GA4)?</li>
+    <li><b><code>ad_storage</code></b> — dürfen Werbe-Cookies gesetzt werden?</li>
+    <li><b><code>ad_user_data</code></b> — dürfen Nutzerdaten für Werbezwecke an Google gehen? (neu in v2)</li>
+    <li><b><code>ad_personalization</code></b> — darf personalisierte Werbung bzw. Remarketing stattfinden? (neu in v2)</li>
+  </ul>
+  <p>Seit <b>März 2024</b> setzt Google seine EU User Consent Policy auch für die Messung durch. Fehlen die beiden neuen Signale für Nutzer im EWR, stehen Remarketing, personalisierte Werbung und Teile der Messung in Google Ads nicht oder nur eingeschränkt zur Verfügung — Remarketing-Listen wachsen nicht mehr, die Conversion-Messung dünnt aus. Wer Google Ads ernsthaft nutzt, kommt um v2 also nicht herum.</p>
+  <p>Was Consent Mode <b>nicht</b> ist: eine Rechtsgrundlage. Er macht aus einem schlechten Banner kein gutes und aus einem fehlenden Banner keine Einwilligung.</p>
+
+  <h2>Basic oder Advanced: Welcher Modus ist der richtige?</h2>
+  <p>Hier fällt die eigentliche Entscheidung.</p>
+  <ul>
+    <li><b>Basic Mode:</b> Google-Tags bleiben blockiert, bis der Besucher zustimmt. Lehnt er ab, fließt nichts. Sauber, einfach, aber ohne Modellierung für GA4 und nur mit einem allgemeinen Modell in Google Ads.</li>
+    <li><b>Advanced Mode:</b> Die Tags laden schon vor der Entscheidung. Ohne Einwilligung setzen sie keine Cookies, senden aber <b>cookielose Pings</b> (Zeitstempel, Seite, Gerätedaten). Daraus modelliert Google die Lücken.</li>
+  </ul>
+  <p>Klingt nach einem klaren Punkt für Advanced. Zwei Haken:</p>
+  <p><b>Erstens die Rechtslage.</b> Der Europäische Datenschutzausschuss ordnet in seinen Leitlinien 2/2023 (finale Fassung Oktober 2024) auch Tracking-Pixel und JavaScript-gesteuerte Requests als Speicherung bzw. Zugriff auf das Endgerät im Sinne der ePrivacy-Richtlinie ein. In Deutschland entspricht dem § 25 TDDDG — und der verlangt grundsätzlich eine Einwilligung, sofern keine Ausnahme greift. Das VG Hannover hat im März 2025 (erstinstanzlich) entschieden, dass schon das Laden des Google Tag Manager einwilligungspflichtig ist. Eine ausdrückliche Freigabe deutscher Aufsichtsbehörden für cookielose Pings ohne Consent gibt es nicht. Advanced ist damit kein Verbotsschild, aber ein Risiko, das du bewusst eingehen musst.</p>
+  <p><b>Zweitens die Schwellen.</b> Die Verhaltensmodellierung in GA4 setzt Advanced Mode voraus und greift erst, wenn an mindestens sieben Tagen täglich <b>1.000 Events ohne Einwilligung</b> anfallen und an mindestens sieben der letzten 28 Tage <b>1.000 einwilligende Nutzer pro Tag</b> unterwegs sind. Die Conversion-Modellierung in Google Ads verlangt rund <b>700 Anzeigenklicks in sieben Tagen</b> pro Land und Domain-Gruppe. Auch dort gilt: Wer die Schwellen erreicht, hat noch keine Garantie auf Modellierung.</p>
+  <p>Meine Einschätzung: Eine Beratungs-, Handwerks- oder Agentur-Website mit ein paar hundert Besuchern am Tag erreicht diese Schwellen nie. Sie trägt das rechtliche Risiko von Advanced, ohne die Modellierung zu bekommen. Für schlanke Websites ist <b>Basic die ehrlichere Wahl</b>. Advanced lohnt die Diskussion mit dem Datenschutzbeauftragten erst bei echtem Volumen.</p>
+
+  <h2>Wie sieht ein faires Cookie-Banner aus?</h2>
+  <p>Die deutschen Aufsichtsbehörden sind hier eindeutig, die Gerichte auch: Das OLG Köln hat im Januar 2024 auf Klage der Verbraucherzentrale NRW entschieden, dass „Ablehnen“ gleichwertig zu „Akzeptieren“ angeboten werden muss (6 U 80/23) — Verstöße können also von Verbraucherverbänden abgemahnt und eingeklagt werden. Das bayerische Landesamt für Datenschutzaufsicht hat rund 1.000 Websites mit einem eigenen Tool teils automatisiert geprüft und rund 350 beanstandet. Für dein Banner heißt das:</p>
+  <ul>
+    <li><b>„Ablehnen“ auf der ersten Ebene</b>, genauso groß und sichtbar wie „Alle akzeptieren“. Kein grauer Link, kein Umweg über „Einstellungen“.</li>
+    <li><b>Keine vorab angehakten Kategorien.</b> Notwendig ist notwendig, alles andere startet aus.</li>
+    <li><b>Klare Kategorien</b> statt 40 Einzelanbieter-Schalter: Notwendig, Statistik, Marketing reicht für die meisten Websites.</li>
+    <li><b>Widerruf jederzeit</b>, etwa über einen Link „Cookie-Einstellungen“ im Footer.</li>
+    <li><b>Nichts lädt vor der Entscheidung</b>, was eine Einwilligung braucht — ehrlicherweise inklusive der Frage, ob dein Tag Manager schon vorher laufen darf.</li>
+  </ul>
+  <p>Für kleine Websites muss die CMP kein teures SaaS-Abo sein. Eine schlanke, selbst gehostete Open-Source-Lösung wie <code>vanilla-cookieconsent</code> kann Kategorien, Widerruf und Consent-Mode-Signale — und passt gut zu einer <a class="inl" href="blog-website-sicherheit-wartung.html">statischen, wartungsarmen Website</a>. Was sie nicht kann: eine automatische Dokumentation für Prüfungen. Die bauen die großen Anbieter mit ein.</p>
+
+  <h2>Wie baue ich Consent Mode im Google Tag Manager ein?</h2>
+  <p>Der saubere Ablauf in fünf Schritten:</p>
+  <ul>
+    <li><b>1. Default vor allem anderen.</b> Ganz oben im <code>&lt;head&gt;</code>, noch vor dem GTM-Snippet, setzt du alle vier Signale auf <code>denied</code> (nur notwendige Speicherung auf <code>granted</code>). Ein kurzes <code>wait_for_update</code> gibt dem Banner Zeit, einen gespeicherten Status nachzuliefern.</li>
+    <li><b>2. Update aus dem Banner.</b> Wenn der Besucher entscheidet — oder eine frühere Entscheidung geladen wird —, sendet die CMP <code>gtag('consent','update', …)</code> mit den passenden Werten. Statistik steuert <code>analytics_storage</code>, Marketing die drei Werbe-Signale.</li>
+    <li><b>3. Consent-Prüfung im Tag Manager aktivieren.</b> In den Container-Einstellungen die Einwilligungsübersicht einschalten und jedem Tag hinterlegen, welche Einwilligung er braucht. Google-Tags kennen ihre Signale selbst; Fremd-Tags (Meta, LinkedIn, Hotjar) brauchen „zusätzliche Einwilligung erforderlich“.</li>
+    <li><b>4. Ein Event für die Entscheidung.</b> Die CMP schiebt nach der Einwilligung ein Event in den <code>dataLayer</code> (z. B. <code>cookie_consent_update</code>). Damit lösen Tags aus, die erst nach Zustimmung feuern dürfen — und zwar genau einmal pro Seite.</li>
+    <li><b>5. Testen.</b> Im Vorschau-Modus von GTM zeigt der Reiter „Consent“ für jedes Event den Default- und den Update-Status. Prüfe drei Fälle: ablehnen, zustimmen, später widerrufen.</li>
+  </ul>
+  <p>Typische Fehler aus der Praxis: der Default steht <b>nach</b> dem GTM-Snippet (dann feuern Tags im ersten Moment ohne Status), das Banner sendet nur die zwei alten v1-Signale, oder das Update kommt erst nach dem ersten Seitenaufruf an. Alle drei sieht man im Vorschau-Modus sofort — wenn man hinschaut.</p>
+
+  <h2>Welche Opt-in-Rate ist realistisch?</h2>
+  <p>Hier hilft ein unbequemer Blick in die Daten. Die belastbarste Zahl für den deutschsprachigen Raum stammt aus der <b>etracker Consent Study 2022</b> (275 Websites, rund 500 Millionen Sessions im ersten Halbjahr 2022):</p>
+  <ul>
+    <li><b>41 Prozent</b> Zustimmung im Schnitt über alle Traffic-Quellen.</li>
+    <li><b>50 Prozent</b> bei Bannern, die „Ablehnen“ auf die zweite Ebene verstecken.</li>
+    <li><b>17 Prozent</b> bei Bannern mit gleichwertigem Ablehnen-Button auf der ersten Ebene.</li>
+  </ul>
+  <p>Nebenbefund der Studie: 82 Prozent der untersuchten Banner waren rechtswidrig gestaltet. Die Studie ist älter, und Anbieter melden heute teils 60 bis 80 Prozent — meist für andere Märkte, andere Branchen oder mit anderer Messlogik. Und der Trend spricht nicht für dich: Laut Usercentrics-Report „State of Digital Trust“ 2026 (11.000 Befragte in sieben Ländern inklusive Deutschland, März 2026) klicken 48 Prozent seltener auf „Alle akzeptieren“ als vor drei Jahren.</p>
+  <p>Was bedeutet das praktisch? Mit einem fairen Banner siehst du in GA4 nur einen Teil deiner Besucher — bei kleinen Websites oft weniger als die Hälfte. Das ist kein Fehler im Setup, das ist die Realität. Plane damit, statt dich darüber zu wundern:</p>
+  <ul>
+    <li><b>Absolute Zahlen nicht mit früher vergleichen.</b> Ein Einbruch nach dem Banner-Umbau ist ein Messeffekt, kein Traffic-Verlust.</li>
+    <li><b>Mit Verhältnissen arbeiten.</b> Conversion-Raten und Trends unter Eingewilligten sind aussagekräftiger als Rohzahlen.</li>
+    <li><b>Ergebnisse dort zählen, wo sie entstehen.</b> Anfragen im Postfach, Termine in Calendly, Umsätze im Shop. Mehr dazu in <a class="inl" href="blog-attribution-2026.html">Attribution 2026</a>.</li>
+  </ul>
+  <p>Und nein: Die Rate durch ein verstecktes Ablehnen „optimieren“ ist keine Strategie, sondern eine Abmahnung mit Ansage. Was legitim hilft: ein ruhiges, verständliches Banner, kurze Texte, klare Kategorien — und eine Website, der man vertraut.</p>
+
+  <h2>Was hat das mit Meta-Pixel und CAPI zu tun?</h2>
+  <p>Mehr, als vielen lieb ist. <b>Meta liest die Google-Consent-Signale nicht.</b> Der Pixel wird separat gesteuert: offiziell über <code>fbq('consent','revoke')</code> vor dem <code>init</code> und <code>fbq('consent','grant')</code> nach der Zustimmung — oder, im Tag Manager, über einen Auslöser, der erst nach der Marketing-Einwilligung feuert. Ein „Meta Consent Mode“, wie ihn manche Anbieter bewerben, ist in Metas eigener Dokumentation nicht beschrieben.</p>
+  <p>Die <b>Conversions API</b> ändert daran nichts. Ein Server-Container verschiebt den <b>Weg</b> der Daten, nicht die Rechtsgrundlage. Wer keine Marketing-Einwilligung hat, schickt auch serverseitig keine Werbedaten an Meta. Technisch heißt das: Der Consent-Status muss mit jedem Event in den Server-Container wandern und dort den Meta-Tag steuern. Wie das konkret aussieht, steht in <a class="inl" href="blog-capi-gtm-setup.html">CAPI mit GTM</a>; den Überblick gibt <a class="inl" href="blog-tracking-capi-server-side.html">Tracking, CAPI und Consent</a>.</p>
+
+  <h2>Und die Cookie-Banner-Verordnung — sind Banner bald weg?</h2>
+  <p>Kurz: nein. Seit dem 1. April 2025 gilt die Einwilligungsverwaltungsverordnung (EinwV). Sie erlaubt anerkannte Dienste, bei denen Nutzer ihre Entscheidungen zentral hinterlegen. Im Oktober 2025 hat die BfDI mit <b>Consenter</b> erstmals einen solchen Dienst anerkannt (bekanntgegeben Anfang November 2025). Die Einbindung ist für Websitebetreiber aber <b>freiwillig</b>, und laut BfDI-Tätigkeitsbericht vom Mai 2026 war weiterhin nur dieser eine Dienst anerkannt. Auf EU-Ebene läuft der „Digital Omnibus“: Die Kommission hat ihn im November 2025 vorgeschlagen, der Rat hat im Oktober 2026 sein Verhandlungsmandat beschlossen — die Cookie-Regeln bleiben darin in der ePrivacy-Richtlinie, eine erneute Abfrage nach einer Ablehnung soll erst nach vier Monaten erlaubt sein. Das Parlament hat noch keine Position. Geltendes Recht ist davon nichts.</p>
+  <p>Für 2026 heißt das: Dein Banner bleibt. Bau es so, dass es auch die nächste Prüfung übersteht.</p>
+
+  <h2>Womit fange ich an?</h2>
+  <ul>
+    <li><b>1. Bestandsaufnahme.</b> Welche Tags laufen heute, und welche feuern schon vor der Entscheidung? Ein Blick in die Entwicklertools (Netzwerk-Tab, Seite ohne Zustimmung laden) reicht für den ersten Befund.</li>
+    <li><b>2. Banner fair machen.</b> Ablehnen auf der ersten Ebene, drei Kategorien, Widerruf im Footer.</li>
+    <li><b>3. Basic Mode sauber einrichten.</b> Default vor GTM, Update aus dem Banner, alle vier Signale.</li>
+    <li><b>4. Meta und Co. an dieselbe Entscheidung hängen.</b> Pixel, CAPI und alle Fremd-Tags hören auf die Marketing-Einwilligung.</li>
+    <li><b>5. Erwartungen neu kalibrieren.</b> Weniger Daten, dafür saubere. Entscheidungen auf Verhältnisse und echte Ergebnisse stützen.</li>
+  </ul>
+  <p>Consent Mode ist keine Wunderwaffe gegen Datenverlust. Er ist das, was ein ordentliches Setup im Jahr 2026 einfach haben muss. Die konkrete rechtliche Bewertung deiner Website gehört zu deinem Datenschutzbeauftragten oder Anwalt. <b>Keine Rechtsberatung.</b></p>
+
+  <div class="faq">
+    <h2>Häufige Fragen</h2>
+    <details><summary>Muss ich Consent Mode v2 nutzen?</summary><p>Wenn du Google Ads, GA4 oder andere Google-Dienste für Nutzer im EWR einsetzt und Messung, Remarketing oder Personalisierung brauchst: praktisch ja. Seit März 2024 setzt Google die EU User Consent Policy auch für die Messung durch und erwartet die Signale ad_user_data und ad_personalization. Fehlen sie, stehen Remarketing, Personalisierung und Teile der Messung nicht oder nur eingeschränkt zur Verfügung. Consent Mode ersetzt aber kein Cookie-Banner, er übersetzt nur dessen Ergebnis für Google.</p></details>
+    <details><summary>Basic oder Advanced Mode: Was soll ich wählen?</summary><p>Basic blockiert Google-Tags, bis eingewilligt wird; ohne Einwilligung fließen keine Daten. Advanced lädt die Tags vorher und sendet ohne Einwilligung cookielose Pings, die Google für Modellierung nutzt. Advanced liefert mehr Daten, ist in Deutschland aber rechtlich umstritten, weil auch cookielose Pings auf das Endgerät zugreifen können. Für kleine Websites ist Basic meist die nüchternere Wahl, zumal die Modellierung in GA4 erst ab rund 1.000 Nutzern pro Tag greift. Keine Rechtsberatung.</p></details>
+    <details><summary>Welche Opt-in-Rate ist realistisch?</summary><p>Das hängt stark vom Banner ab. In der etracker Consent Study 2022 (275 deutschsprachige Websites) lag die Zustimmung im Schnitt über alle Traffic-Quellen bei 41 Prozent, bei Bannern mit gleichwertigem Ablehnen-Button auf der ersten Ebene nur bei 17 Prozent. Herstellerzahlen von 60 Prozent und mehr beziehen sich oft auf andere Märkte oder andere Messweisen. Plane lieber mit der Hälfte deiner Besucher oder weniger als messbar.</p></details>
+    <details><summary>Gilt der Consent auch für Meta-Pixel und Conversions API?</summary><p>Ja. Meta liest die Google-Consent-Signale nicht selbst; der Pixel wird über fbq('consent','revoke') und fbq('consent','grant') oder über Tag-Manager-Auslöser gesteuert. Auch die Conversions API braucht für werbliche Zwecke eine Einwilligung, denn der Server ändert den Übertragungsweg, nicht die Rechtsgrundlage. Der Consent-Status muss also bis in den Server-Container durchgereicht werden. Keine Rechtsberatung.</p></details>
+  </div>
+
+  <div class="author-box">
+    <img src="assets/portrait-neutral.jpg" alt="Michael Schweikhardt">
+    <div class="t"><b>Michael Schweikhardt</b><p>25 Jahre an der Schnittstelle von Marketing, Produkt und KI. Baut Kampagnen, Produkte und eigene Tools — u. a. saatori. Richtet Tracking- und Consent-Setups (GTM, Consent Mode, Pixel, CAPI) für Marken und kleine Unternehmen ein.</p></div>
+  </div>
+</div></div></section>
+
+<section class="x-finale"><div class="wrap">
+  <div class="lbl">Kontakt</div>
+  <h2>Misst dein Tracking nur, was es darf — und das richtig?</h2>
+  <p>30 Minuten, unverbindlich — ich schaue mir Banner, Tag Manager und Consent-Signale an und sage ehrlich, wo es klemmt und was sich zuerst lohnt.</p>
+  <div class="akt">
+    <a class="btn" href="https://calendly.com/michael-schweikhardt/30min" target="_blank" rel="noopener">Erstgespräch buchen</a>
+    <span class="neben">oder direkt: <a href="mailto:michael@schweikhardt.de">michael@schweikhardt.de</a></span>
+  </div>
+</div></section>
+<footer><div class="wrap foot-i">
+  <div>© 2026 Michael Schweikhardt — Berlin</div>
+  <div><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="#" data-cc="show-preferencesModal">Cookie-Einstellungen</a> · <a href="https://www.linkedin.com/in/michael-schweikhardt-1a6b9b8" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Consent Mode Default (vor GTM) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
+<!-- CookieConsent (self-hosted CMP) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+<script defer src="/assets/consent/consent-init.js"></script>
+<title>Website-Sicherheit &amp; Wartung ohne Plugin-Chaos — Michael Schweikhardt</title>
+<meta name="description" content="Über 11.000 neue Sicherheitslücken im WordPress-Ökosystem in einem Jahr, 91 % davon in Plugins. Warum die Angriffsfläche das eigentliche Problem ist, was eine statische Seite besser macht und wo ihre Grenzen liegen. Stand November 2026.">
+<meta property="og:title" content="Website-Sicherheit &amp; Wartung ohne Plugin-Chaos">
+<meta property="og:description" content="Plugins, Updates, Backups: warum weniger Angriffsfläche mehr Sicherheit bringt als jedes Security-Plugin. Und wo statische Seiten an Grenzen stoßen.">
+<meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-website-sicherheit-wartung.png">
+<link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Website-Sicherheit & Wartung ohne Plugin-Chaos", "description": "Über 11.000 neue Sicherheitslücken im WordPress-Ökosystem in einem Jahr, 91 % davon in Plugins. Warum die Angriffsfläche das eigentliche Problem ist, was eine statische Seite besser macht und wo ihre Grenzen liegen. Stand November 2026.", "author": {"@type": "Person", "name": "Michael Schweikhardt", "url": "https://schweikhardt.de/"}, "publisher": {"@type": "Person", "name": "Michael Schweikhardt"}, "datePublished": "2026-11-11", "dateModified": "2026-11-11", "image": "https://schweikhardt.de/assets/cases/blog-website-sicherheit-wartung.png", "inLanguage": "de", "mainEntityOfPage": "https://schweikhardt.de/blog-website-sicherheit-wartung.html"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist WordPress unsicher?", "acceptedAnswer": {"@type": "Answer", "text": "Der Kern nicht grundsätzlich: Patchstack zählte 2025 nur sechs Lücken im WordPress-Core. Das Risiko kommt zu 91 % aus Plugins und zu 9 % aus Themes. Eine schlanke, gut gewartete WordPress-Seite mit automatischen Updates kann sicher betrieben werden. Eine Seite mit 30 Plugins und abgeschalteten Updates eher nicht."}}, {"@type": "Question", "name": "Brauche ich ein Security-Plugin?", "acceptedAnswer": {"@type": "Answer", "text": "Für eine WordPress-Seite ist eine Firewall-Lösung sinnvoll, ja. Sie ersetzt aber weder Updates noch das Aussortieren unnötiger Plugins. Und sie ist selbst Code, der gepflegt werden muss. Eine statische Seite braucht kein Security-Plugin, weil es kein serverseitiges System gibt, das geschützt werden müsste."}}, {"@type": "Question", "name": "Kann eine statische Website gehackt werden?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, aber an anderen Stellen. Angreifer zielen dann auf das Git-Konto, die Deploy-Zugangsdaten, das Domain-Konto oder auf eingebundene Fremdskripte. Mit Zwei-Faktor-Authentifizierung, gut geschützten Secrets und wenigen, selbst gehosteten Skripten ist das Risiko deutlich kleiner als bei einem CMS mit vielen Plugins."}}, {"@type": "Question", "name": "Wie oft sollte ich meine Website warten?", "acceptedAnswer": {"@type": "Answer", "text": "Bei WordPress laufen Sicherheitsupdates idealerweise automatisch und sofort, denn stark ausgenutzte Lücken werden im gewichteten Median schon nach rund fünf Stunden massenhaft angegriffen. Dazu ein monatlicher Blick auf Plugins, Backups und PHP-Version. Bei einer statischen Seite reicht ein Quartalscheck: Zugänge, Fremdskripte, Formular-Funktion."}}]}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZC6K2B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<nav><div class="wrap nav-i">
+  <a class="marke wortmarke" href="index.html"><span class="wm-b">Schweikhardt</span><span class="wm-r">Digital Concepts</span></a>
+  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü">
+  <label for="navtog" class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></label>
+  <div class="nav-r">
+    <a href="digital.html">Beratung</a>
+    <a href="paid-social.html">Marketing</a>
+    <a href="retro.html">Studio</a>
+    <a href="referenzen.html">Referenzen</a>
+    <a href="blog.html">Blog</a>
+    <a href="vita.html">Werdegang</a>
+    <a class="cta" href="https://calendly.com/michael-schweikhardt/30min" target="_blank" rel="noopener">Erstgespräch</a>
+  </div>
+</div></nav>
+
+<header class="x-hero"><div class="wrap article">
+  <a class="zurueck-s" href="blog.html">← Blog</a>
+  <div class="x-eyebrow">Webdesign &amp; KI · Deep-Dive</div>
+  <h1 class="x-h1">Website-Sicherheit &amp; Wartung <em>ohne Plugin-Chaos</em>: weniger Angriffsfläche schlägt jedes Security-Plugin</h1>
+  <div class="ameta">11. November 2026 · 8 Min. Lesezeit</div>
+  <div class="tagchips"><span class="tagchip">Webdesign &amp; KI</span><span class="tagchip">Deep-Dive</span></div>
+</div></header>
+
+<section class="x"><div class="wrap"><div class="article">
+  <div class="tldr">
+    <div class="l">Das Wichtigste in Kürze</div>
+    <p>Patchstack zählte für 2025 <b>11.334 neue Sicherheitslücken</b> im WordPress-Ökosystem, <b>91 % davon in Plugins</b>. Bei stark ausgenutzten Lücken vergingen im gewichteten Median nur <b>fünf Stunden</b> bis zur Massenausnutzung, und 46 % aller Lücken hatten bei Bekanntwerden noch keinen Patch. Heißt: Wer „einmal im Monat updatet“, ist strukturell zu spät. Der wirksamste Hebel ist deshalb nicht das nächste Security-Plugin, sondern <b>weniger Angriffsfläche</b>. Eine statische Seite hat keine Datenbank, kein Login und kein PHP, das man hacken könnte. Sie ist aber nicht unverwundbar: Die Angriffsfläche wandert zum <b>Git-Konto, zu Deploy-Zugangsdaten und zu eingebundenen Fremdskripten</b>. Und für Shops, Mitgliederbereiche und Redaktionsteams ohne Technikaffinität bleibt ein gepflegtes CMS die bessere Wahl.</p>
+  </div>
+
+  <h2>Wie groß ist das Plugin-Problem wirklich?</h2>
+  <p>Größer, als die meisten Inhaber ahnen. WordPress läuft laut W3Techs auf rund <b>39 % aller Websites</b> und 58 % aller Seiten mit erkennbarem CMS. Das macht es zum lohnendsten Ziel im Netz. Der Kern selbst ist dabei erstaunlich robust: Patchstack fand 2025 gerade einmal <b>sechs Lücken im WordPress-Core</b>, alle mit niedriger Priorität. Der Rest verteilt sich auf das Ökosystem drumherum: 91 % auf Plugins, 9 % auf Themes.</p>
+  <p>Drei Zahlen aus dem „State of WordPress Security in 2026“ sollten jedem zu denken geben, der eine WordPress-Seite „nebenbei“ betreibt:</p>
+  <ul>
+    <li><b>+42 %</b> neue Lücken gegenüber dem Vorjahr, bei den stark ausnutzbaren sogar +113 %.</li>
+    <li><b>5 Stunden</b> vergingen bei stark ausgenutzten Lücken im gewichteten Median bis zur Massenausnutzung. Etwa die Hälfte der Lücken mit hoher Auswirkung wurde innerhalb von 24 Stunden ausgenutzt.</li>
+    <li><b>46 %</b> der Lücken hatten zum Zeitpunkt der Veröffentlichung noch keinen Patch des Herstellers. Updaten hilft also nur, wenn es überhaupt ein Update gibt.</li>
+  </ul>
+  <p>Fairerweise: Patchstack verkauft Sicherheitslösungen für WordPress und hat ein Interesse an dramatischen Zahlen. Die Größenordnung deckt sich aber mit Wordfence, WPScan und den Wochenberichten von SolidWP. Ein Beispiel aus diesem Jahr: Das Statistik-Plugin Burst Statistics hatte im Mai eine Lücke, über die Angreifer ohne Login Admin-Konten übernehmen konnten. Wordfence blockierte nach der Veröffentlichung <b>über 7.400 Angriffe in 24 Stunden</b>, während ein großer Teil der rund 200.000 Installationen noch nicht auf die bereinigte Version 3.4.2 (12. Mai) aktualisiert war.</p>
+
+  <h2>Und wenn sogar der Core wackelt?</h2>
+  <p>Dann wird es ungemütlich. Im Juli 2026 wurde mit <b>„wp2shell“</b> eine Kette aus zwei Lücken im WordPress-Core bekannt (CVE-2026-63030 und CVE-2026-60137), mit der Angreifer ohne Login eigenen Code auf dem Server ausführen konnten. Keine Plugins nötig, betroffen waren die Versionen 6.9.0 bis 6.9.4 und 7.0.0 bis 7.0.1. WordPress lieferte am 17. Juli die Fixes 6.9.5 und 7.0.2 und schob sie per automatischem Update aus. Erste Angriffsversuche wurden laut Sicherheitsforschern innerhalb von Stunden beobachtet, in den Tagen danach tauchten Webshells und gestohlene Zugangsdaten auf. Auch der 6.8-Zweig hatte eine der beiden Lücken (behoben in 6.8.6). Wer WordPress betreibt: Version im Dashboard prüfen, nicht nur hoffen, dass das Auto-Update durchgelaufen ist.</p>
+  <p>Die gute Nachricht: Seiten mit aktivierten automatischen Core-Updates waren schnell sicher. Die schlechte: Wer Auto-Updates abgeschaltet hatte, „weil ein Update mal das Theme zerschossen hat“, stand offen da. Genau das ist der typische Zustand vieler Mittelstandsseiten.</p>
+
+  <h2>Warum hilft ein Security-Plugin nur begrenzt?</h2>
+  <p>Weil es das Problem mit mehr vom Problem bekämpft. Ein Security-Plugin ist selbst Code, der gepflegt werden muss und Lücken haben kann. Es hilft, und für eine WordPress-Seite gehört eine Firewall-Lösung dazu. Aber es ändert nichts an der Grundrechnung: <b>Jedes Plugin ist eine Tür.</b> Zwanzig Plugins sind zwanzig Türen, gepflegt von zwanzig Entwicklern, von denen manche ihr Projekt längst aufgegeben haben.</p>
+  <p>Auch auf den Hoster sollte man sich nicht blind verlassen. In einem Pentest von Patchstack blockierten die Schutzmaßnahmen getesteter Hoster (Firewalls, Cloudflare &amp; Co.) nur <b>12 % der Angriffe auf bekannte, aktiv ausgenutzte WordPress-Lücken</b>. Allgemeine Filter erkennen allgemeine Angriffe; die Logikfehler in einem Formular-Plugin sehen sie nicht.</p>
+
+  <h2>Was macht eine statische Seite anders?</h2>
+  <p>Sie streicht die Türen, statt sie zu bewachen. Eine statische Seite besteht aus fertigen HTML-, CSS- und Bilddateien. Es gibt <b>keine Datenbank</b>, in die man per SQL-Injection einbrechen könnte, <b>kein Admin-Login</b>, das man per Brute Force angreift, und <b>kein PHP</b>, das beim Seitenaufruf Code ausführt. Die gesamte Plugin-Kategorie der Sicherheitslücken fällt weg. Genau so läuft schweikhardt.de: Die Seite liegt in einem Git-Repository, wird mit KI gepflegt und per GitHub-Action auf den Webspace geschoben. Den Systemvergleich habe ich in <a class="inl" href="blog-cms-vs-claude-github.html">CMS vs. Claude + GitHub</a> ausführlich beschrieben.</p>
+  <p>Der Nebeneffekt für die Wartung ist mindestens so wichtig wie die Sicherheit: <b>Es gibt nichts zu updaten.</b> Kein Plugin-Update am Freitagnachmittag, keine PHP-Version, die ausläuft. Bei WordPress dagegen läuft ständig irgendwo eine Frist: PHP 8.2 etwa bekommt nur noch bis Ende 2026 Sicherheitsupdates. Wer das verpasst, betreibt seine Seite auf ungepatchter Software, ohne es zu merken.</p>
+
+  <h2>Ist eine statische Seite also unhackbar?</h2>
+  <p>Nein. Die Angriffsfläche wird kleiner, aber sie wandert. Wer auf statisch umsteigt, sollte diese vier Punkte ernst nehmen:</p>
+  <ul>
+    <li><b>Git-Konto absichern.</b> Wer Zugriff auf das Repository hat, kann die Seite verändern. Zwei-Faktor-Authentifizierung ist Pflicht, idealerweise mit Passkey oder Hardware-Schlüssel. GitHub verlangt 2FA inzwischen ohnehin von allen, die Code beitragen.</li>
+    <li><b>Deploy-Zugangsdaten schützen.</b> Die Zugangsdaten zum Webspace gehören in die verschlüsselten Secrets der Pipeline, nie in den Code. Ein eigener Deploy-Nutzer mit Rechten nur für das Webverzeichnis begrenzt den Schaden, falls doch etwas durchrutscht.</li>
+    <li><b>Fremdskripte im Blick behalten.</b> Jedes Skript, das von einem fremden Server nachgeladen wird, läuft mit vollen Rechten auf deiner Seite. Nachdem die Domain des Dienstes polyfill.io im Februar 2024 verkauft worden war, wurde im Juni bekannt, dass darüber Schadcode ausgeliefert wurde: Betroffen waren über 100.000 Websites, die das Skript eingebunden hatten, bestimmte Besucher wurden auf Betrugsseiten umgeleitet. Gegenmittel: Skripte selbst hosten oder Versionen fest pinnen, und die Liste der eingebundenen Dienste kurz halten. (Selbstkritisch: Auch auf dieser Seite steht das auf der Liste.)</li>
+    <li><b>Domain und DNS.</b> Wer das Konto beim Domain-Anbieter übernimmt, leitet die ganze Seite um. Auch hier: 2FA und eine Adresse, die du wirklich liest.</li>
+  </ul>
+  <p>Den Punkt mit den Secrets und dem Livegang habe ich im <a class="inl" href="blog-ki-website-qualitaetscheck.html">Qualitätscheck für KI-Websites</a> als Checkliste aufbereitet.</p>
+
+  <h2>Wie sieht ein vernünftiges Backup aus?</h2>
+  <p>Hier ist die statische Seite fast unfair im Vorteil: <b>Das Git-Repository ist das Backup.</b> Jede Änderung ist versioniert, jede alte Fassung mit einem Befehl wiederherstellbar, und eine Kopie liegt auf dem eigenen Rechner. Ein zusätzlicher Spiegel des Repositorys an einem zweiten Ort kostet nichts und schützt gegen den Verlust des Kontos.</p>
+  <p>Bei WordPress braucht es mehr Disziplin, weil Dateien <b>und</b> Datenbank gesichert werden müssen. Die bewährte 3-2-1-Regel: drei Kopien, auf zwei verschiedenen Medien, eine davon außerhalb des Hosters. Und der Teil, den fast alle vergessen: <b>einmal im Jahr die Wiederherstellung testen.</b> Ein Backup, das nie zurückgespielt wurde, ist ein Gerücht.</p>
+
+  <h2>Wo stößt die statische Seite an Grenzen?</h2>
+  <p>Ehrlicherweise an mehreren Stellen, und das sollte jeder wissen, bevor er umsteigt:</p>
+  <ul>
+    <li><b>Formulare.</b> Eine statische Seite kann Anfragen nicht selbst verarbeiten. Du brauchst einen Formular-Dienst oder eine kleine Serverless-Funktion, und damit wieder einen Drittanbieter mit eigener Angriffsfläche. Wie das sauber geht, steht in <a class="inl" href="blog-formulare-mini-apps-ohne-backend.html">Formulare &amp; Mini-Apps ohne Backend</a>.</li>
+    <li><b>Shops.</b> Warenkorb, Zahlung, Lagerbestand, Kundenkonten: Das ist Backend-Logik. Hier ist ein gehostetes Shopsystem (Shopify &amp; Co.) oder ein professionell betreutes WooCommerce die richtige Antwort, nicht ein statischer Bastelaufbau.</li>
+    <li><b>Mitgliederbereiche und Logins.</b> Sobald Nutzer sich anmelden, brauchst du Authentifizierung, Datenhaltung und damit wieder Wartung.</li>
+    <li><b>Redaktionsteams ohne Technikaffinität.</b> Wenn fünf Leute täglich Inhalte einpflegen, ist ein CMS mit Rechteverwaltung oft schlicht praktischer. Die KI-Pflege per Repository funktioniert gut für Inhaber, die selbst schreiben, weniger für ganze Teams.</li>
+  </ul>
+  <p>Für diese Fälle heißt die Antwort nicht „statisch“, sondern <b>„schlankes CMS, professionell gewartet“</b>: wenige, gut gepflegte Plugins, automatische Updates an, ein Wartungsvertrag mit klaren Reaktionszeiten. Was das kostet, steht im Artikel <a class="inl" href="blog-website-kosten-2026.html">Was kostet eine Website 2026 wirklich?</a></p>
+
+  <h2>Was sollte ich jetzt konkret tun?</h2>
+  <ul>
+    <li><b>1. Inventur.</b> Liste alle Plugins auf und frag bei jedem: Brauche ich das wirklich? Plugins, die seit über einem Jahr kein Update bekommen haben, sind ein Warnsignal.</li>
+    <li><b>2. Automatische Updates an.</b> Für den Core sowieso, für Plugins zumindest für die Sicherheitsupdates. Ein kaputtes Layout ist ärgerlich, eine gehackte Seite teurer.</li>
+    <li><b>3. Zugänge härten.</b> 2FA für WordPress-Admin, Hoster, Domain und Git. Alte Admin-Konten von Ex-Agenturen löschen.</li>
+    <li><b>4. Backup mit Wiederherstellungstest.</b> Einmal durchspielen, wie lange die Seite nach einem Totalausfall braucht.</li>
+    <li><b>5. Umstieg prüfen.</b> Wenn die Seite im Kern eine Visitenkarte mit Blog und Kontaktformular ist, ist eine statische Seite fast immer sicherer, schneller und billiger im Unterhalt. Wie der Betrieb dann aussieht, beschreibe ich in <a class="inl" href="blog-hosting-deployment-kleine-firmen.html">Hosting &amp; Deployment für kleine Firmen</a>.</li>
+  </ul>
+  <p>Die beste Sicherheitsmaßnahme ist am Ende unspektakulär: Code, der nicht existiert, muss nicht gepatcht werden.</p>
+
+  <div class="faq">
+    <h2>Häufige Fragen</h2>
+    <details><summary>Ist WordPress unsicher?</summary><p>Der Kern nicht grundsätzlich: Patchstack zählte 2025 nur sechs Lücken im WordPress-Core. Das Risiko kommt zu 91 % aus Plugins und zu 9 % aus Themes. Eine schlanke, gut gewartete WordPress-Seite mit automatischen Updates kann sicher betrieben werden. Eine Seite mit 30 Plugins und abgeschalteten Updates eher nicht.</p></details>
+    <details><summary>Brauche ich ein Security-Plugin?</summary><p>Für eine WordPress-Seite ist eine Firewall-Lösung sinnvoll, ja. Sie ersetzt aber weder Updates noch das Aussortieren unnötiger Plugins. Und sie ist selbst Code, der gepflegt werden muss. Eine statische Seite braucht kein Security-Plugin, weil es kein serverseitiges System gibt, das geschützt werden müsste.</p></details>
+    <details><summary>Kann eine statische Website gehackt werden?</summary><p>Ja, aber an anderen Stellen. Angreifer zielen dann auf das Git-Konto, die Deploy-Zugangsdaten, das Domain-Konto oder auf eingebundene Fremdskripte. Mit Zwei-Faktor-Authentifizierung, gut geschützten Secrets und wenigen, selbst gehosteten Skripten ist das Risiko deutlich kleiner als bei einem CMS mit vielen Plugins.</p></details>
+    <details><summary>Wie oft sollte ich meine Website warten?</summary><p>Bei WordPress laufen Sicherheitsupdates idealerweise automatisch und sofort, denn stark ausgenutzte Lücken werden im gewichteten Median schon nach rund fünf Stunden massenhaft angegriffen. Dazu ein monatlicher Blick auf Plugins, Backups und PHP-Version. Bei einer statischen Seite reicht ein Quartalscheck: Zugänge, Fremdskripte, Formular-Funktion.</p></details>
+  </div>
+
+  <div class="author-box">
+    <img src="assets/portrait-neutral.jpg" alt="Michael Schweikhardt">
+    <div class="t"><b>Michael Schweikhardt</b><p>25 Jahre an der Schnittstelle von Marketing, Produkt und KI. Baut Kampagnen, Produkte und eigene Tools — u. a. saatori. Betreibt schweikhardt.de als statische Seite im Git-Repo mit KI-Pflege.</p></div>
+  </div>
+</div></div></section>
+
+<section class="x-finale"><div class="wrap">
+  <div class="lbl">Kontakt</div>
+  <h2>Wie viele Türen hat deine Website offen?</h2>
+  <p>30 Minuten, unverbindlich: Ich schaue mir deine Seite an, zähle Plugins und Zugänge und sage ehrlich, ob Aufräumen reicht oder ein Umstieg auf statisch sinnvoller ist.</p>
+  <div class="akt">
+    <a class="btn" href="https://calendly.com/michael-schweikhardt/30min" target="_blank" rel="noopener">Erstgespräch buchen</a>
+    <span class="neben">oder direkt: <a href="mailto:michael@schweikhardt.de">michael@schweikhardt.de</a></span>
+  </div>
+</div></section>
+<footer><div class="wrap foot-i">
+  <div>© 2026 Michael Schweikhardt — Berlin</div>
+  <div><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="#" data-cc="show-preferencesModal">Cookie-Einstellungen</a> · <a href="https://www.linkedin.com/in/michael-schweikhardt-1a6b9b8" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>

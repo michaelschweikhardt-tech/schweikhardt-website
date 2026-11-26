@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Consent Mode Default (vor GTM) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
+<!-- CookieConsent (self-hosted CMP) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+<script defer src="/assets/consent/consent-init.js"></script>
+<title>Hosting &amp; Deployment für kleine Firmen: statische Seite vs. WordPress — Michael Schweikhardt</title>
+<meta name="description" content="Was kostet Hosting wirklich, wer macht Backups, wie kommt die Seite live — und wo lauern beim Umzug die Stolperfallen? Statische Seite mit Auto-Deploy gegen klassisches WordPress-Hosting, ehrlich verglichen. Stand November 2026.">
+<meta property="og:title" content="Hosting &amp; Deployment für kleine Firmen: statische Seite vs. WordPress">
+<meta property="og:description" content="Kosten, Wartung, Backups, Ladezeit und Umzugs-Stolperfallen: Auto-Deploy per GitHub-Action gegen klassisches WordPress-Hosting.">
+<meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-hosting-deployment-kleine-firmen.png">
+<link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hosting & Deployment für kleine Firmen: statische Seite vs. WordPress-Hosting","description":"Kosten, Wartung, Backups, Ladezeit und Umzugs-Stolperfallen: GitHub-Action-Deploy auf normales Webhosting gegen klassisches WordPress-Hosting, ehrlich verglichen.","author":{"@type":"Person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","name":"Michael Schweikhardt"},"datePublished":"2026-11-02","dateModified":"2026-11-02","image":"https://schweikhardt.de/assets/cases/blog-hosting-deployment-kleine-firmen.png","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-hosting-deployment-kleine-firmen.html"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Brauche ich für eine statische Website überhaupt spezielles Hosting?","acceptedAnswer":{"@type":"Answer","text":"Nein. Eine statische Seite besteht aus fertigen HTML-, CSS- und Bilddateien und läuft auf jedem normalen Webhosting, das Dateien ausliefert. Ein Einsteigerpaket reicht. Bei Strato beginnen die Tarife laut Preisseite bei 5 € im Monat (Laufzeit 12 Monate, Aktionsmonate möglich). PHP-Datenbanken oder WordPress-Spezialtarife brauchst du dafür nicht."}},{"@type":"Question","name":"Was kostet WordPress-Hosting im Vergleich?","acceptedAnswer":{"@type":"Answer","text":"Einsteiger-Tarife deutscher Anbieter liegen bei rund 5 bis 15 € im Monat. Wichtig ist der Preis nach der Aktion: Ein Tarif für 1 € im ersten Jahr kostet danach oft 9 € oder mehr. Spezialisierte Managed-WordPress-Anbieter starten deutlich höher, etwa bei 30 bis 35 $ im Monat. Dazu kommen Wartung und Updates, entweder als Zeit oder als Vertrag."}},{"@type":"Question","name":"Ist eine statische Seite sicherer als WordPress?","acceptedAnswer":{"@type":"Answer","text":"Die Angriffsfläche ist kleiner: keine Datenbank, kein Login-Bereich, keine Plugins auf dem Server. Laut Patchstack betrafen 91 % der 2025 gemeldeten WordPress-Schwachstellen Plugins, und 46 % hatten bei Veröffentlichung noch keinen Patch. Absolut sicher ist trotzdem nichts: Zugangsdaten, Drittanbieter-Skripte und das Repository müssen gesichert sein."}},{"@type":"Question","name":"Was muss ich beim Umzug auf neues Hosting beachten?","acceptedAnswer":{"@type":"Answer","text":"Backup vor dem Start, Liste aller alten URLs mit Weiterleitungen (301), und die Frage, was außer der Website noch im Webspace liegt: E-Mail-Postfächer, Apps in Unterordnern, Skripte. Wer die Domain behält und nur Inhalte im Webspace austauscht, lässt DNS und E-Mail unberührt. Bei einem Domain-Transfer brauchst du den Auth-Code des bisherigen Anbieters. Das ist keine Rechtsberatung."}}]}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZC6K2B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<nav><div class="wrap nav-i">
+  <a class="marke wortmarke" href="index.html"><span class="wm-b">Schweikhardt</span><span class="wm-r">Digital Concepts</span></a>
+  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü">
+  <label for="navtog" class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></label>
+  <div class="nav-r">
+    <a href="digital.html">Beratung</a>
+    <a href="paid-social.html">Marketing</a>
+    <a href="retro.html">Studio</a>
+    <a href="referenzen.html">Referenzen</a>
+    <a href="blog.html">Blog</a>
+    <a href="vita.html">Werdegang</a>
+    <a class="cta" href="https://calendly.com/michael-schweikhardt/30min" target="_blank" rel="noopener">Erstgespräch</a>
+  </div>
+</div></nav>
+
+<header class="x-hero"><div class="wrap article">
+  <a class="zurueck-s" href="blog.html">← Blog</a>
+  <div class="x-eyebrow">Webdesign &amp; KI · How-to</div>
+  <h1 class="x-h1">Hosting &amp; Deployment für kleine Firmen: <em>statische Seite</em> oder WordPress-Hosting?</h1>
+  <div class="ameta">2. November 2026 · 9 Min. Lesezeit</div>
+  <div class="tagchips"><span class="tagchip">Webdesign &amp; KI</span><span class="tagchip">How-to</span></div>
+</div></header>
+
+<section class="x"><div class="wrap"><div class="article">
+  <div class="tldr">
+    <div class="l">Das Wichtigste in Kürze</div>
+    <p>Eine statische Seite läuft auf <b>normalem Einsteiger-Hosting</b> (bei Strato ab 5 € im Monat), WordPress will einen Tarif mit PHP, Datenbank und Pflege dazu. Der Preisunterschied beim Hosting ist klein, der bei <b>Wartung und Risiko</b> nicht: Laut Patchstack hatten 46 % der 2025 gemeldeten WordPress-Lücken bei Veröffentlichung noch keinen Patch. Live geht meine Seite per <b>Push → GitHub-Action → SFTP</b>. Die Stolperfallen liegen nicht im Deploy, sondern im Umzug: Backup, Weiterleitungen und alles, was sonst noch im Webspace liegt.</p>
+  </div>
+
+  <h2>Was ist eigentlich der Unterschied beim Hosting?</h2>
+  <p>Eine <b>statische Seite</b> besteht aus fertigen Dateien. Der Server legt sie nur ab und liefert sie aus. Kein PHP, keine Datenbank, kein Login-Bereich. Eine <b>WordPress-Seite</b> baut dagegen bei jedem Aufruf Inhalte aus einer Datenbank zusammen, braucht eine passende PHP-Version und Updates für Core, Theme und Plugins. Das ist kein Werturteil, sondern Betriebsaufwand: Je mehr auf dem Server läuft, desto mehr muss jemand pflegen.</p>
+  <p>Warum ich die statische Variante für viele Firmenseiten vorziehe, steht im <a class="inl" href="blog-cms-vs-claude-github.html">Systemvergleich WordPress vs. Claude + GitHub</a>. Hier geht es um den Teil danach: Wo liegt die Seite, was kostet das, und wie kommt eine Änderung live?</p>
+
+  <h2>Was kostet Hosting für eine Firmenseite wirklich?</h2>
+  <p>Nimm als Beispiel Strato, weil dort meine Seite liegt. Laut Preisseite (Stand November 2026) beginnt <b>Hosting Starter bei 5 € im Monat</b> (50 GB, Laufzeit 12 Monate, erster Monat gratis, keine Einrichtungsgebühr); als Monatsvertrag sind es 6 € plus 10 € Einrichtung. Die WordPress-Tarife stehen bei 5 € (Basic), 9 € (Plus) und 15 € (Pro) als Preis nach der Aktion; der Standardpreis liegt jeweils etwas darüber. Ein automatisches Backup ist beim allgemeinen Webhosting enthalten, bei den WordPress-Tarifen prüfe das vor Vertragsabschluss.</p>
+  <p>Der Haken sind <b>Aktionspreise</b>. Ein Tarif für „1 € im ersten Jahr“ kostet im zweiten Jahr den Listenpreis. Bei Vergleichsanbietern ist der Sprung oft größer: SiteGround führt seinen Einsteigertarif regulär bei rund 16 € im Monat (netto, plus 19 % MwSt.); Einstiegsaktionen liegen deutlich darunter und gelten nur für die erste Laufzeit. Rechne deshalb immer mit dem <b>Preis ab Jahr zwei</b>.</p>
+  <p>Eine Drei-Jahres-Rechnung ohne Aktionsrabatt, nur Hosting:</p>
+  <ul>
+    <li><b>Einsteiger-Hosting (5 €/Monat):</b> 180 € in drei Jahren. Reicht für eine statische Seite.</li>
+    <li><b>WordPress-Hosting Plus/Pro (9–15 €/Monat):</b> 324–540 € in drei Jahren, je nach Tarif.</li>
+    <li><b>Managed WordPress (z. B. Kinsta ab ca. 35 $/Monat, bei Jahreszahlung ca. 29 $):</b> grob 1.050 $ in drei Jahren bei Jahreszahlung, dafür mit Backups, Support und Migration.</li>
+  </ul>
+  <p>Das sind Listenpreise, keine Angebote. Der eigentliche Unterschied entsteht aber nicht beim Hosting, sondern bei dem, was <b>um</b> das Hosting herum anfällt. Die vollständige Rechnung inklusive Wartung findest du im <a class="inl" href="blog-website-kosten-2026.html">Kostenvergleich</a>.</p>
+
+  <h2>Wer sichert, wer wartet, wer haftet?</h2>
+  <p>Bei einer statischen Seite ist die Antwort kurz: Es gibt kaum etwas zu warten. Kein Plugin kann veralten, keine Datenbank kann gehackt werden. Bei WordPress ist die Lage anders, und die Zahlen sind unbequem. Patchstack zählt für 2025 <b>11.334 neue Schwachstellen</b> im WordPress-Umfeld, 42 % mehr als im Vorjahr. <b>91 % davon betrafen Plugins</b>, nur 6 den Core. Und <b>46 % hatten bei Veröffentlichung keinen Patch</b>: Du kannst nicht „einfach updaten“, es gibt nichts zum Einspielen. Bei stark angegriffenen Lücken lag der gewichtete Median bis zur ersten Ausnutzung bei rund fünf Stunden.</p>
+  <p>Heißt das, WordPress ist unsicher? Nein. Es heißt: Wer WordPress betreibt, braucht ein <b>Update- und Notfallverfahren</b>, ob selbst oder per Wartungsvertrag. Wer das nicht will, spart sich mit einer statischen Seite die ganze Kategorie.</p>
+  <p><b>Backups</b> sind trotzdem ein Thema, nur anders. Bei mir gilt: Das Git-Repository ist die Versionshistorie (jede Änderung ein Commit, Rollback auf den letzten guten Stand), das Hosting-Backup ist die zweite Kopie. Zwei Kopien an zwei Orten sind besser als eine, und ein Backup, das du nie zurückgespielt hast, ist eine Hoffnung, kein Backup. Einmal im Jahr eine Wiederherstellung testen kostet eine Stunde.</p>
+
+  <h2>Wie kommt eine Änderung live?</h2>
+  <p>Bei WordPress meist per Klick im Backend oder per Dateiupload. Bei meiner Seite so:</p>
+  <ul>
+    <li><b>1. Änderung committen und pushen.</b> Alle Dateien liegen in einem Git-Repository bei GitHub.</li>
+    <li><b>2. Die GitHub-Action startet</b> und lädt die Dateien per SFTP auf das Strato-Hosting.</li>
+    <li><b>3. Zugangsdaten liegen als GitHub-Secrets</b>, nicht im Code. Wer das Repo sieht, sieht kein Passwort.</li>
+    <li><b>4. Der Upload ist rein additiv.</b> Es wird auf dem Server nichts gelöscht. Das ist Absicht, siehe nächster Abschnitt.</li>
+  </ul>
+  <p>Kosten dafür: kein zusätzlicher Dienst, nur Arbeitszeit für die einmalige Einrichtung. Die Pflege übernimmt in meinem Fall <a class="inl" href="blog-claude-code-fuer-nicht-entwickler.html">Claude Code</a>, die Abnahme bleibt bei mir. Der Ablauf des gesamten Umbaus steht im <a class="inl" href="blog-relaunch-mit-ki.html">Relaunch-Artikel</a>.</p>
+
+  <h2>Wo lauern die Stolperfallen beim Umzug?</h2>
+  <p>Aus eigener Erfahrung, nicht aus dem Lehrbuch. Beim Wechsel von WordPress auf die statische Seite hat nicht die Technik Ärger gemacht, sondern das, was im Webspace sonst noch lag:</p>
+  <ul>
+    <li><b>Der Webspace ist selten leer.</b> Bei mir lagen neben WordPress mehrere kleine Anwendungen in Unterordnern (Reporting-Tools, Apps). Die durften nicht angefasst werden. Deshalb: vorher inventarisieren, nur den Webroot-Inhalt tauschen, Auto-Deploy additiv halten.</li>
+    <li><b>DNS und E-Mail getrennt denken.</b> Wer die Domain behält und nur Dateien im Webspace tauscht, lässt DNS und Postfächer unberührt. Das senkt das Risiko drastisch. Ein Domain-Transfer zu einem anderen Anbieter ist ein eigener Schritt (Auth-Code vom bisherigen Anbieter nötig) und gehört nicht in dieselbe Nacht wie der Relaunch.</li>
+    <li><b>Backup vor dem ersten Löschen.</b> Und den Rollback-Plan aufschreiben: alte Dateien zurückspielen, neue entfernen.</li>
+    <li><b>Weiterleitungen.</b> Ändern sich URLs, brauchst du 301-Weiterleitungen, sonst laufen alte Adressen ins Leere. Das gilt auch beim Wechsel der Plattform. Die versteckte <code>.htaccess</code> im Root ist dafür der übliche Ort, und sie wird beim Aufräumen gern vergessen oder versehentlich mitgelöscht.</li>
+    <li><b>Zugänge und Eigentum.</b> Die Domain muss auf deinen Namen laufen, und du brauchst den Login zum Hosting. Wer das erst im Streitfall klärt, zahlt Lösegeld.</li>
+    <li><b>Vertragslaufzeit.</b> Viele Tarife laufen 12 Monate. Kündigungsfristen prüfen, bevor du beim neuen Anbieter einen zweiten Vertrag startest.</li>
+  </ul>
+
+  <h2>Und die Ladezeit?</h2>
+  <p>Eine statische Seite startet meist gut, weil der Server fertige Dateien ausliefert, statt Seiten zusammenzubauen. Garantiert ist das nicht: Unkomprimierte Bilder und Skripte von Drittanbietern bremsen jede Seite. Als „gut“ gelten bei den Core Web Vitals ein Largest Contentful Paint von höchstens 2,5 Sekunden, eine Interaction to Next Paint von höchstens 200 Millisekunden und ein Cumulative Layout Shift von höchstens 0,1 (am 75. Perzentil). Bei WordPress hilft Caching, kostet aber wieder Pflege. Das Thema vertiefe ich im geplanten Qualitätscheck für KI-Websites.</p>
+
+  <h2>Wann ist klassisches WordPress-Hosting trotzdem richtig?</h2>
+  <p>Wenn du Dinge brauchst, die Server-Logik verlangen, oder wenn die Pflege nicht bei dir liegen soll:</p>
+  <ul>
+    <li><b>Shop, Mitgliederbereich, Buchung mit eigener Logik:</b> Datenbank und Server nötig, eine statische Seite ist die falsche Basis.</li>
+    <li><b>Mehrere Redakteure ohne Technik-Affinität:</b> Ein CMS mit Rollen und Vorschau schlägt Git und Prompts.</li>
+    <li><b>Niemand will Verantwortung für Updates und Notfälle:</b> Dann ist Managed Hosting mit Backups, Support und Migration sein Geld wert. Das ist keine Schwäche, sondern ein Kauf von Ruhe.</li>
+  </ul>
+  <p>Mein Fazit: Für die klassische Firmenseite mit Leistungen, Referenzen und Blog reicht Einsteiger-Hosting plus Auto-Deploy, und du sparst dir Plugin-Roulette. Aber du übernimmst die Abnahme: Seite im Browser prüfen, Formulare testen, wissen, wo das Backup liegt. Wer das nicht leisten will, braucht jemanden, der es tut, egal bei welchem System.</p>
+
+  <div class="faq">
+    <h2>Häufige Fragen</h2>
+    <details><summary>Brauche ich für eine statische Website überhaupt spezielles Hosting?</summary><p>Nein. Eine statische Seite besteht aus fertigen HTML-, CSS- und Bilddateien und läuft auf jedem normalen Webhosting, das Dateien ausliefert. Ein Einsteigerpaket reicht. Bei Strato beginnen die Tarife laut Preisseite bei 5 € im Monat (Laufzeit 12 Monate, Aktionsmonate möglich). PHP-Datenbanken oder WordPress-Spezialtarife brauchst du dafür nicht.</p></details>
+    <details><summary>Was kostet WordPress-Hosting im Vergleich?</summary><p>Einsteiger-Tarife deutscher Anbieter liegen bei rund 5 bis 15 € im Monat. Wichtig ist der Preis nach der Aktion: Ein Tarif für 1 € im ersten Jahr kostet danach oft 9 € oder mehr. Spezialisierte Managed-WordPress-Anbieter starten deutlich höher, etwa bei 30 bis 35 $ im Monat. Dazu kommen Wartung und Updates, entweder als Zeit oder als Vertrag.</p></details>
+    <details><summary>Ist eine statische Seite sicherer als WordPress?</summary><p>Die Angriffsfläche ist kleiner: keine Datenbank, kein Login-Bereich, keine Plugins auf dem Server. Laut Patchstack betrafen 91 % der 2025 gemeldeten WordPress-Schwachstellen Plugins, und 46 % hatten bei Veröffentlichung noch keinen Patch. Absolut sicher ist trotzdem nichts: Zugangsdaten, Drittanbieter-Skripte und das Repository müssen gesichert sein.</p></details>
+    <details><summary>Was muss ich beim Umzug auf neues Hosting beachten?</summary><p>Backup vor dem Start, Liste aller alten URLs mit Weiterleitungen (301), und die Frage, was außer der Website noch im Webspace liegt: E-Mail-Postfächer, Apps in Unterordnern, Skripte. Wer die Domain behält und nur Inhalte im Webspace austauscht, lässt DNS und E-Mail unberührt. Bei einem Domain-Transfer brauchst du den Auth-Code des bisherigen Anbieters. Das ist keine Rechtsberatung.</p></details>
+  </div>
+
+  <div class="author-box">
+    <img src="assets/portrait-neutral.jpg" alt="Michael Schweikhardt">
+    <div class="t"><b>Michael Schweikhardt</b><p>25 Jahre an der Schnittstelle von Marketing, Produkt und KI. Baut Kampagnen, Produkte und eigene Tools — u. a. saatori. Pflegt die eigene Website mit KI und Git statt mit Plugin-Zoo.</p></div>
+  </div>
+</div></div></section>
+
+<section class="x-finale"><div class="wrap">
+  <div class="lbl">Kontakt</div>
+  <h2>Hosting-Umzug geplant oder überfällig?</h2>
+  <p>30 Minuten, unverbindlich — ich schaue mir dein aktuelles Setup an und sage ehrlich, ob ein Wechsel lohnt, was dabei schiefgehen kann und was du vorher sichern solltest.</p>
+  <div class="akt">
+    <a class="btn" href="https://calendly.com/michael-schweikhardt/30min" target="_blank" rel="noopener">Erstgespräch buchen</a>
+    <span class="neben">oder direkt: <a href="mailto:michael@schweikhardt.de">michael@schweikhardt.de</a></span>
+  </div>
+</div></section>
+<footer><div class="wrap foot-i">
+  <div>© 2026 Michael Schweikhardt — Berlin</div>
+  <div><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="#" data-cc="show-preferencesModal">Cookie-Einstellungen</a> · <a href="https://www.linkedin.com/in/michael-schweikhardt-1a6b9b8" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Consent Mode Default (vor GTM) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
+<!-- CookieConsent (self-hosted CMP) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+<script defer src="/assets/consent/consent-init.js"></script>
+<title>CAPI mit GTM: Setup-Walkthrough für den Server-Container — Michael Schweikhardt</title>
+<meta name="description" content="Meta Conversions API mit Server-Side GTM einrichten: Hosting (Stape oder Cloud Run), Server-Container, Meta-Tag, Deduplizierung per event_id, Testen und typische Fehler. Praxis-Walkthrough Stand 2026.">
+<meta property="og:title" content="CAPI mit GTM: Setup-Walkthrough für den Server-Container">
+<meta property="og:description" content="Hosting, Container, Meta-Tag, event_id-Deduplizierung, Testen und die typischen Fehler — der Schritt-für-Schritt-Weg zur sauberen Conversions API.">
+<meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-capi-gtm-setup.png">
+<link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"CAPI mit GTM: Setup-Walkthrough für den Server-Container","description":"Meta Conversions API mit Server-Side GTM einrichten: Hosting, Server-Container, Meta-Tag, Deduplizierung per event_id, Testen und typische Fehler.","author":{"@type":"Person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","name":"Michael Schweikhardt"},"datePublished":"2026-10-21","dateModified":"2026-10-21","image":"https://schweikhardt.de/assets/cases/blog-capi-gtm-setup.png","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-capi-gtm-setup.html"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Brauche ich für die Conversions API zwingend einen Server-Container?","acceptedAnswer":{"@type":"Answer","text":"Nein. Meta bietet Partner-Integrationen und eine Direktanbindung an, auch ein Gateway ist möglich. Ein Server-Container in Google Tag Manager lohnt sich, wenn du ohnehin mehrere Ziele (Meta, GA4, Google Ads) bedienen, Daten vor dem Versand kontrollieren und die Messung auf einer eigenen Subdomain betreiben willst. Für eine einzelne Seite mit überschaubarem Setup kann eine Partner-Integration reichen."}},{"@type":"Question","name":"Was kostet ein Server-Container im Monat?","acceptedAnswer":{"@type":"Answer","text":"Bei Stape gibt es einen kostenlosen Plan mit 10.000 Requests im Monat; bezahlte Pläne starten laut Preisseite bei rund 17 bis 20 US-Dollar für 500.000 Requests. Selbst auf der Google Cloud betreiben ist für die Produktion mit mindestens zwei bis drei Instanzen grob im Bereich von 90 bis 120 US-Dollar pro Monat anzusetzen (Herstellerschätzung, abhängig von Traffic und Region), zuzüglich Betriebsaufwand."}},{"@type":"Question","name":"Warum werden meine Events doppelt gezählt?","acceptedAnswer":{"@type":"Answer","text":"Meist, weil Pixel und Conversions API nicht dieselbe event_id tragen oder die Event-Namen abweichen. Meta dedupliziert nur, wenn eventID (Pixel) und event_id (Server) sowie Event-Name übereinstimmen und beide Events innerhalb von 48 Stunden bei derselben Pixel-ID eingehen. Generierst du die ID im Browser und auf dem Server getrennt zufällig, passen die Werte nie zusammen."}},{"@type":"Question","name":"Ersetzt die Conversions API die Einwilligung?","acceptedAnswer":{"@type":"Answer","text":"Nein. Server-seitiges Tracking ändert den Übertragungsweg, nicht die Rechtsgrundlage. Wer keine Einwilligung hat, darf auch serverseitig keine einwilligungspflichtigen Daten an Meta senden. Der Consent-Status muss bis in den Server-Container durchgereicht und dort respektiert werden. Das ist keine Rechtsberatung — für die konkrete Ausgestaltung gehört ein Datenschutzbeauftragter oder Anwalt dazu."}}]}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZC6K2B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<nav><div class="wrap nav-i">
+  <a class="marke wortmarke" href="index.html"><span class="wm-b">Schweikhardt</span><span class="wm-r">Digital Concepts</span></a>
+  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü">
+  <label for="navtog" class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></label>
+  <div class="nav-r">
+    <a href="digital.html">Beratung</a>
+    <a href="paid-social.html">Marketing</a>
+    <a href="retro.html">Studio</a>
+    <a href="referenzen.html">Referenzen</a>
+    <a href="blog.html">Blog</a>
+    <a href="vita.html">Werdegang</a>
+    <a class="cta" href="https://calendly.com/michael-schweikhardt/30min" target="_blank" rel="noopener">Erstgespräch</a>
+  </div>
+</div></nav>
+
+<header class="x-hero"><div class="wrap article">
+  <a class="zurueck-s" href="blog.html">← Blog</a>
+  <div class="x-eyebrow">Analytics &amp; Tracking · How-to</div>
+  <h1 class="x-h1"><em>CAPI mit GTM:</em> Setup-Walkthrough für den Server-Container</h1>
+  <div class="ameta">21. Oktober 2026 · 10 Min. Lesezeit</div>
+  <div class="tagchips"><span class="tagchip">Analytics &amp; Tracking</span><span class="tagchip">How-to</span></div>
+</div></header>
+
+<section class="x"><div class="wrap"><div class="article">
+  <div class="tldr">
+    <div class="l">Das Wichtigste in Kürze</div>
+    <p>Die Conversions API über einen <b>Server-Container im Google Tag Manager</b> besteht aus fünf Bausteinen: <b>Hosting</b> (Stape oder Google Cloud), <b>Server-Container</b> auf eigener Subdomain, ein <b>Datenstrom vom Browser</b> zum Server, der <b>Meta-CAPI-Tag</b> und eine <b>gemeinsame event_id</b> für die Deduplizierung. Wer die ID getrennt im Browser und auf dem Server würfelt, zählt doppelt — das ist der häufigste Fehler. Dieser Artikel ist der Praxis-Teil; den Überblick zum Warum findest du in <a class="inl" href="blog-tracking-capi-server-side.html">Tracking, CAPI und Consent</a>. Datenschutz-Hinweis: keine Rechtsberatung.</p>
+  </div>
+
+  <h2>Was muss stehen, bevor ich anfange?</h2>
+  <p>Fünf Dinge. Ohne sie baust du auf Sand:</p>
+  <ul>
+    <li><b>Ein sauberer Web-Container.</b> Pixel-Events (<code>PageView</code>, <code>ViewContent</code>, <code>AddToCart</code>, <code>Purchase</code> bzw. <code>Lead</code>) kommen aus einem aufgeräumten Web-GTM, idealerweise über eine durchdachte Datenschicht.</li>
+    <li><b>Zugriff auf den Events Manager</b> mit deiner Pixel-ID — und die Möglichkeit, dort einen <b>Zugriffstoken</b> für die Conversions API zu erzeugen.</li>
+    <li><b>Eine Subdomain</b> für den Server-Container, zum Beispiel <code>metrics.deine-domain.de</code>. Eigene Subdomain heißt: Die Messung läuft First-Party, nicht über fremde Hosts.</li>
+    <li><b>Ein funktionierendes Consent-Setup.</b> Der Einwilligungsstatus muss im Web-Container vorhanden sein und später durchgereicht werden (siehe unten).</li>
+    <li><b>Eine Definition, was ein Event bedeutet.</b> Klingt banal, scheitert aber ständig: Was ist bei dir ein <code>Lead</code>? Die Anfrage, das qualifizierte Gespräch, der Kauf?</li>
+  </ul>
+
+  <h2>Stape oder Google Cloud Run — wo hoste ich den Server?</h2>
+  <p>Der Server-Container ist eine kleine Anwendung, die irgendwo laufen muss. Zwei gängige Wege:</p>
+  <p><b>Stape</b> ist ein auf Server-GTM spezialisierter Hoster. Es gibt einen kostenlosen Plan mit <b>10.000 Requests pro Monat</b>; der Pro-Plan startet laut Preisseite bei rund <b>17–20 US-Dollar für 500.000 Requests</b> (17 bei Jahreszahlung). Wichtig: Stape zählt <b>Requests am Container</b>, nicht deine GA4-Events — der Unterschied kann in der Praxis erheblich sein, also Verbrauch im Blick behalten. Und: Erreicht ein Free-Container sein Limit, wird er deaktiviert und setzt sich nicht automatisch im nächsten Zyklus zurück; du musst dann auf einen bezahlten Plan wechseln.</p>
+  <p><b>Google Cloud Run</b> ist der „offizielle" Weg und gibt dir volle Kontrolle. Dafür trägst du Betrieb und Kosten selbst. Für die Produktion empfiehlt Google je nach Seite <b>mindestens zwei bis drei Instanzen</b> (die Angaben in Googles Doku sind nicht einheitlich); Stape rechnet mit rund <b>90–120 US-Dollar im Monat</b> aufwärts (Herstellerschätzung, ohne Logging und ohne deine Arbeitszeit). Eine einzelne Instanz taugt nicht für den Produktivbetrieb: Fällt sie aus oder wird aktualisiert, reißt dein Tracking ab.</p>
+  <p>Meine Faustregel: <b>Kleine und mittlere Seiten starten mit Stape</b> — weniger Betrieb, planbare Kosten. Cloud Run lohnt sich, wenn du ohnehin in der Google Cloud arbeitest, strenge Vorgaben zu Hosting und Region hast oder sehr hohe Volumina fährst. Und: Rechne die Request-Zahlen vorher grob durch, bevor das Free-Kontingent im zweiten Monat platzt.</p>
+
+  <h2>Wie lege ich den Server-Container an?</h2>
+  <p>Der Ablauf ist bei beiden Hostern ähnlich:</p>
+  <ul>
+    <li><b>1. Server-Container erzeugen.</b> Im Tag Manager einen neuen Container vom Typ „Server" anlegen. Du erhältst eine Container-Konfiguration, die der Hoster braucht.</li>
+    <li><b>2. Hosting bereitstellen.</b> Bei Stape über deren Oberfläche, bei Google über den automatischen Einrichtungsassistenten oder manuell in Cloud Run.</li>
+    <li><b>3. Eigene Subdomain verbinden.</b> DNS-Einträge setzen, bis die Domain auf den Server zeigt. Das ist der Schritt, der aus „Server-Tracking" erst ein <b>First-Party-Setup</b> macht.</li>
+    <li><b>4. Den GA4-Client prüfen.</b> Im Server-Container empfängt ein Client die Anfragen aus dem Browser. Der GA4-Client ist der häufigste Weg, um Daten aus dem Web-Container entgegenzunehmen.</li>
+  </ul>
+  <p>Danach ruft die Subdomain einen Statusbildschirm des Containers auf — dann läuft der Server.</p>
+
+  <h2>Wie kommen die Events vom Browser zum Server?</h2>
+  <p>Im <b>Web-Container</b> sendest du deine Events nicht mehr nur direkt an Meta, sondern zusätzlich an deinen Server. Der häufigste Weg: Ein GA4-Tag (bzw. eine Konfiguration) mit der Server-URL deiner Subdomain als Transportweg; Alternative ist ein Data Tag mit passendem Data Client. Dein Server-Container nimmt das Event entgegen, reichert es an und verteilt es.</p>
+  <p>Zwei Dinge sind an dieser Stelle entscheidend:</p>
+  <p><b>Erstens die event_id.</b> Erzeuge die ID <b>einmal</b> — im Browser, beim Auslösen des Events — und gib sie sowohl an das Meta-Pixel als auch an den Server weiter. Bei einem Kauf eignet sich die Bestellnummer, bei einem Lead ein eindeutiger String pro Absendevorgang. Das Pixel bekommt sie als <code>eventID</code> im vierten Argument des <code>fbq('track', …)</code>-Aufrufs.</p>
+  <p><b>Zweitens die Kundendaten.</b> Für gute Zuordnung braucht Meta Identifikatoren: gehashte E-Mail-Adresse, Telefonnummer, Namen — dazu die Cookies <code>fbp</code> und <code>fbc</code> sowie IP-Adresse und User-Agent. Schick nur, was du mit Einwilligung erhoben hast.</p>
+
+  <h2>Wie baue ich den Meta-CAPI-Tag?</h2>
+  <p>Im Server-Container legst du einen Tag für die Conversions API an — aus der Template-Galerie des Tag Managers (verbreitet ist zum Beispiel die Vorlage von Stape; prüfe bei jeder Vorlage den Herausgeber). Die wichtigsten Felder:</p>
+  <ul>
+    <li><b>Pixel-ID und API-Zugriffstoken</b> aus dem Events Manager. Den Token behandelst du wie ein Passwort — nicht in Screenshots, nicht in Tickets.</li>
+    <li><b>Event-Name:</b> entweder aus dem eingehenden Event übernehmen („Inherit from client“ mit Auto-Mapping auf Standard-Events) oder manuell überschreiben und auf die Meta-Standardnamen (<code>Purchase</code>, <code>Lead</code> …) setzen. Manuell ist mehr Arbeit, aber nachvollziehbarer.</li>
+    <li><b>Event-ID:</b> aus dem Datenstrom übernehmen — die ID, die du im Browser erzeugt hast.</li>
+    <li><b>Aktionsquelle und URL:</b> Für Web-Events ist die Quell-URL (<code>event_source_url</code>) Pflicht.</li>
+    <li><b>Nutzerdaten:</b> E-Mail, Telefon, Name und weitere Felder normalisieren und mit SHA-256 hashen. Nicht gehasht werden <code>fbp</code>, <code>fbc</code>, IP-Adresse und User-Agent; bei <code>external_id</code> ist Hashing empfohlen, aber nicht Pflicht.</li>
+    <li><b>Auslöser:</b> der Tag feuert, wenn der Client das passende Event empfängt — und nur dann, wenn der Consent-Status es erlaubt.</li>
+  </ul>
+  <p>Gute Vorlagen übernehmen Normalisierung und Hashing automatisch. Verlass dich trotzdem nicht blind darauf: Telefonnummern ohne Ländervorwahl sind der Klassiker für kaputte Match-Daten.</p>
+
+  <h2>Wie funktioniert die Deduplizierung genau?</h2>
+  <p>Wenn Pixel <b>und</b> Conversions API dasselbe Ereignis melden — was empfehlenswert ist (redundantes Setup) —, muss Meta erkennen, dass es dasselbe ist. Der empfohlene Weg: Die <code>eventID</code> des Pixels entspricht der <code>event_id</code> der API, und der Event-Name ist identisch. Meta verwirft dann Duplikate, wenn beide Events für dieselbe Pixel-ID <b>innerhalb von 48 Stunden</b> eingehen; gerechnet ab dem ersten Event mit dieser ID. Gibt es nur eine Quelle (nur Browser oder nur Server), dedupliziert Meta nichts.</p>
+  <p>Es gibt einen Rückfallweg über <code>event_name</code> plus <code>fbp</code> oder <code>external_id</code>. Der ist schwächer: Er funktioniert in der Regel nur, wenn das Browser-Event zuerst eintrifft. Verlass dich nicht darauf, wenn du es sauber haben willst.</p>
+  <p>Wie du merkst, dass es klemmt: Im Events Manager tauchen Käufe doppelt auf, oder die Zahl der Käufe weicht deutlich von deinem Shopsystem ab. Mehr zur Einordnung solcher Abweichungen in <a class="inl" href="blog-attribution-2026.html">Attribution 2026</a>.</p>
+
+  <p>Kleiner Realitätscheck: Meta bietet inzwischen auch eine Ein-Klick-Einrichtung der Conversions API auf eigener Infrastruktur an, vor allem für Werbetreibende ohne CAPI. Partner- und eigene Server-Setups bleiben davon unberührt. Wer keinen Bedarf an Kontrolle und Multi-Ziel-Betrieb hat, sollte diesen Weg nüchtern prüfen, bevor er einen Server aufsetzt.</p>
+
+  <h2>Wie teste ich, ob alles läuft?</h2>
+  <p>Teste in dieser Reihenfolge, nicht erst am Ende:</p>
+  <ul>
+    <li><b>1. Vorschau-Modus beider Container.</b> Im Web-Container siehst du, ob das Event mit <code>event_id</code> gefeuert wird; im Server-Container, ob der Client es annimmt und der Meta-Tag ausgelöst wird.</li>
+    <li><b>2. „Test-Events" im Events Manager.</b> Dort erscheinen Browser- und Server-Variante nebeneinander. Du siehst, ob sie als dedupliziert markiert werden.</li>
+    <li><b>3. Diagnose-Bereich.</b> Fehlende Parameter, nicht deduplizierte Doppelungen, falsche Formate stehen hier im Klartext.</li>
+    <li><b>4. Abgleich nach einer Woche.</b> Käufe laut Events Manager gegen echte Bestellungen im Shop oder CRM. Große Lücken in beide Richtungen sind ein Hinweis auf fehlende Events oder kaputte Deduplizierung.</li>
+  </ul>
+  <p>Und prüfe die <b>Event Match Quality</b>: Meta bewertet jedes Server-Event (aktuell nur Web-Events) auf einer Skala von 0 bis 10. Eine feste Zielmarke veröffentlicht Meta nicht — das praktische Ziel lautet: alle Identifikatoren senden, die du rechtmäßig hast.</p>
+
+  <h2>Welche Fehler sehe ich am häufigsten?</h2>
+  <ul>
+    <li><b>Zwei getrennte Zufalls-IDs.</b> Browser und Server erzeugen jeweils ihre eigene ID. Ergebnis: nie ein Match, alles doppelt.</li>
+    <li><b>Abweichende Event-Namen.</b> <code>Purchase</code> im Pixel, <code>purchase</code> oder <code>order_completed</code> am Server. Meta vergleicht den Namen, nicht deine Absicht.</li>
+    <li><b>Veraltete Events.</b> Der Zeitstempel eines Events darf höchstens sieben Tage alt sein; schon ein älteres Event kann die gesamte Anfrage scheitern lassen. Batch-Uploads deshalb nicht verschleppen — Server-Events am besten zeitnah senden.</li>
+    <li><b>Fehlende Quell-URL.</b> Web-Events ohne <code>event_source_url</code> werden abgelehnt oder schlecht zugeordnet.</li>
+    <li><b>Falsches Hashing.</b> Unnormalisierte E-Mails (Großbuchstaben, Leerzeichen) oder gehashte <code>fbp</code>/<code>fbc</code> ruinieren die Zuordnung.</li>
+    <li><b>Consent vergessen.</b> Der Server schickt, was ankommt — auch ohne Einwilligung. Dazu gleich mehr.</li>
+    <li><b>Request-Budget gerissen.</b> Beim Free-Plan reichen 10.000 Requests im Monat für eine aktive Seite nicht lange — und bei Erreichen des Limits wird der Container deaktiviert.</li>
+  </ul>
+
+  <h2>Und der Datenschutz? Gilt Consent auch serverseitig?</h2>
+  <p>Ja. Ein Server-Container ändert den <b>Weg</b> der Daten, nicht die <b>Rechtsgrundlage</b>. Wer keine Einwilligung hat, darf auch serverseitig keine einwilligungspflichtigen Daten an Meta weitergeben. Technisch heißt das: Der Consent-Status aus dem Cookie-Banner muss mit dem Event zum Server wandern und dort die Auslösung des Meta-Tags steuern. Das Pixel im Browser und die API auf dem Server müssen sich an dieselbe Entscheidung halten.</p>
+  <p>Ein Vorteil bleibt: Auf dem eigenen Server entscheidest <b>du</b>, welche Felder das Haus verlassen. Das ist ein Gewinn an Kontrolle, kein Freifahrtschein. Die konkrete Ausgestaltung — Rechtsgrundlage, Auftragsverarbeitung, Hosting-Region — gehört zu deinem Datenschutzbeauftragten oder Anwalt. <b>Keine Rechtsberatung.</b></p>
+
+  <h2>Womit fange ich an?</h2>
+  <p>Realistische Reihenfolge:</p>
+  <ul>
+    <li><b>1. Ein Event, ein Ziel.</b> Starte mit dem wichtigsten Ereignis (Kauf oder Lead) und nur Meta als Ziel. Erweitern kannst du später.</li>
+    <li><b>2. Event-ID zuerst bauen.</b> Bevor du irgendeinen Tag anlegst, steht die Regel: Eine ID, einmal erzeugt, an Pixel und Server weitergereicht.</li>
+    <li><b>3. Stape-Free zum Testen.</b> Nicht jeder Test braucht gleich eine Cloud-Rechnung.</li>
+    <li><b>4. Eine Woche beobachten.</b> Dann gegen echte Bestellungen abgleichen, bevor du darauf Budget-Entscheidungen oder <a class="inl" href="blog-deckungsbeitrag-statt-roas.html">Deckungsbeitrag-Rechnungen</a> stützt.</li>
+  </ul>
+  <p>Server-seitiges Tracking ist kein Selbstzweck. Es lohnt sich, wenn Messlücken Geld kosten — und es lohnt sich nur, wenn die Daten danach sauberer sind als vorher.</p>
+
+  <div class="faq">
+    <h2>Häufige Fragen</h2>
+    <details><summary>Brauche ich für die Conversions API zwingend einen Server-Container?</summary><p>Nein. Meta bietet Partner-Integrationen und eine Direktanbindung an, auch ein Gateway ist möglich. Ein Server-Container in Google Tag Manager lohnt sich, wenn du ohnehin mehrere Ziele (Meta, GA4, Google Ads) bedienen, Daten vor dem Versand kontrollieren und die Messung auf einer eigenen Subdomain betreiben willst. Für eine einzelne Seite mit überschaubarem Setup kann eine Partner-Integration reichen.</p></details>
+    <details><summary>Was kostet ein Server-Container im Monat?</summary><p>Bei Stape gibt es einen kostenlosen Plan mit 10.000 Requests im Monat; bezahlte Pläne starten laut Preisseite bei rund 17 bis 20 US-Dollar für 500.000 Requests. Selbst auf der Google Cloud betreiben ist für die Produktion mit mindestens zwei bis drei Instanzen grob im Bereich von 90 bis 120 US-Dollar pro Monat anzusetzen (Herstellerschätzung, abhängig von Traffic und Region), zuzüglich Betriebsaufwand.</p></details>
+    <details><summary>Warum werden meine Events doppelt gezählt?</summary><p>Meist, weil Pixel und Conversions API nicht dieselbe event_id tragen oder die Event-Namen abweichen. Meta dedupliziert nur, wenn eventID (Pixel) und event_id (Server) sowie Event-Name übereinstimmen und beide Events innerhalb von 48 Stunden bei derselben Pixel-ID eingehen. Generierst du die ID im Browser und auf dem Server getrennt zufällig, passen die Werte nie zusammen.</p></details>
+    <details><summary>Ersetzt die Conversions API die Einwilligung?</summary><p>Nein. Server-seitiges Tracking ändert den Übertragungsweg, nicht die Rechtsgrundlage. Wer keine Einwilligung hat, darf auch serverseitig keine einwilligungspflichtigen Daten an Meta senden. Der Consent-Status muss bis in den Server-Container durchgereicht und dort respektiert werden. Das ist keine Rechtsberatung — für die konkrete Ausgestaltung gehört ein Datenschutzbeauftragter oder Anwalt dazu.</p></details>
+  </div>
+
+  <div class="author-box">
+    <img src="assets/portrait-neutral.jpg" alt="Michael Schweikhardt">
+    <div class="t"><b>Michael Schweikhardt</b><p>25 Jahre an der Schnittstelle von Marketing, Produkt und KI. Baut Kampagnen, Produkte und eigene Tools — u. a. saatori. Richtet Tracking-Setups (Pixel, CAPI, Server-GTM) für D2C-Marken ein.</p></div>
+  </div>
+</div></div></section>
+
+<section class="x-finale"><div class="wrap">
+  <div class="lbl">Kontakt</div>
+  <h2>Zählt dein Tracking, was wirklich passiert?</h2>
+  <p>30 Minuten, unverbindlich — ich schaue mir dein Setup an (Pixel, CAPI, Deduplizierung, Consent) und sage ehrlich, wo Daten verloren gehen und was sich zuerst lohnt.</p>
+  <div class="akt">
+    <a class="btn" href="https://calendly.com/michael-schweikhardt/30min" target="_blank" rel="noopener">Erstgespräch buchen</a>
+    <span class="neben">oder direkt: <a href="mailto:michael@schweikhardt.de">michael@schweikhardt.de</a></span>
+  </div>
+</div></section>
+<footer><div class="wrap foot-i">
+  <div>© 2026 Michael Schweikhardt — Berlin</div>
+  <div><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="#" data-cc="show-preferencesModal">Cookie-Einstellungen</a> · <a href="https://www.linkedin.com/in/michael-schweikhardt-1a6b9b8" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>

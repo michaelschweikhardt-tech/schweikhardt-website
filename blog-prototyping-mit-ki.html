@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Consent Mode Default (vor GTM) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
+<!-- CookieConsent (self-hosted CMP) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+<script defer src="/assets/consent/consent-init.js"></script>
+<title>Prototyping mit KI: vom Briefing zum klickbaren Prototyp an einem Nachmittag — Michael Schweikhardt</title>
+<meta name="description" content="Prototyping mit KI: Wie du mit Claude, v0, Lovable &amp; Co. an einem Nachmittag vom Briefing zum klickbaren Prototyp kommst, wann er reicht, wann sauber neu gebaut werden muss und welche Fallen warten. Stand Oktober 2026.">
+<meta property="og:title" content="Prototyping mit KI: vom Briefing zum klickbaren Prototyp an einem Nachmittag">
+<meta property="og:description" content="Vorgehen, Tools, Feedbackschleifen mit Kunden und die Frage, wann ein Prototyp reicht — und wann nicht.">
+<meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-prototyping-mit-ki.png">
+<link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Prototyping mit KI: vom Briefing zum klickbaren Prototyp an einem Nachmittag","description":"Wie du mit KI-Tools an einem Nachmittag vom Briefing zum klickbaren Prototyp kommst, wann ein Prototyp reicht, wann sauber neu gebaut werden muss und welche Fallen warten.","author":{"@type":"Person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","name":"Michael Schweikhardt"},"datePublished":"2026-10-26","dateModified":"2026-10-26","image":"https://schweikhardt.de/assets/cases/blog-prototyping-mit-ki.png","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-prototyping-mit-ki.html"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kann ich mit KI wirklich an einem Nachmittag einen klickbaren Prototyp bauen?","acceptedAnswer":{"@type":"Answer","text":"Ja, wenn das Briefing steht. Ein klickbarer Prototyp mit drei bis fünf Screens, Beispieltexten und Navigation ist mit Tools wie Claude, v0, Lovable oder Bolt in wenigen Stunden machbar. Die Zeit geht nicht ins Bauen, sondern ins Klären: Ziel, Zielgruppe, Kernfluss. Ohne diese Klärung produziert die KI schnell etwas, das hübsch aussieht und das Falsche zeigt."}},{"@type":"Question","name":"Wann reicht ein KI-Prototyp, und wann muss ich sauber neu bauen?","acceptedAnswer":{"@type":"Answer","text":"Ein Prototyp reicht, um eine Idee zu zeigen, Feedback einzuholen und Entscheidungen zu treffen. Neu gebaut werden muss, sobald echte Nutzerdaten, Logins, Zahlungen oder dauerhafter Betrieb ins Spiel kommen. Auch bei Wartbarkeit, Barrierefreiheit und Performance ist ein Prototyp meist nur eine Skizze. Faustregel: Alles, was Kundendaten anfasst, gehört nicht ungeprüft live."}},{"@type":"Question","name":"Was kostet KI-Prototyping?","acceptedAnswer":{"@type":"Answer","text":"Die Tools selbst kosten typischerweise zwischen null und etwa 25 bis 30 US-Dollar pro Monat; die Preise und Kontingente ändern sich laufend, also vor dem Start beim Anbieter prüfen. Der größere Posten ist deine Zeit für Briefing und Feedbackrunden. Plane für ein Projekt einen halben bis ganzen Tag Arbeit statt mehrerer Wochen Konzeptphase ein."}},{"@type":"Question","name":"Was sind die häufigsten Fehler beim Prototyping mit KI?","acceptedAnswer":{"@type":"Answer","text":"Erstens ohne Briefing loslegen. Zweitens den Prototyp für das Endprodukt halten und ungeprüft veröffentlichen. Drittens Kunden einen polierten Prototyp zeigen, ohne zu erklären, was nur Attrappe ist, was zu falschen Erwartungen an Aufwand und Termin führt. Viertens Feedback ungefiltert in Prompts kippen, bis die KI sich im Kreis dreht."}}]}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZC6K2B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<nav><div class="wrap nav-i">
+  <a class="marke wortmarke" href="index.html"><span class="wm-b">Schweikhardt</span><span class="wm-r">Digital Concepts</span></a>
+  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü">
+  <label for="navtog" class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></label>
+  <div class="nav-r">
+    <a href="digital.html">Beratung</a>
+    <a href="paid-social.html">Marketing</a>
+    <a href="retro.html">Studio</a>
+    <a href="referenzen.html">Referenzen</a>
+    <a href="blog.html">Blog</a>
+    <a href="vita.html">Werdegang</a>
+    <a class="cta" href="https://calendly.com/michael-schweikhardt/30min" target="_blank" rel="noopener">Erstgespräch</a>
+  </div>
+</div></nav>
+
+<header class="x-hero"><div class="wrap article">
+  <a class="zurueck-s" href="blog.html">← Blog</a>
+  <div class="x-eyebrow">Webdesign &amp; KI · How-to</div>
+  <h1 class="x-h1">Prototyping mit KI: <em>vom Briefing zum klickbaren Prototyp</em> an einem Nachmittag</h1>
+  <div class="ameta">26. Oktober 2026 · 7 Min. Lesezeit</div>
+  <div class="tagchips"><span class="tagchip">Webdesign &amp; KI</span><span class="tagchip">How-to</span></div>
+</div></header>
+
+<section class="x"><div class="wrap"><div class="article">
+  <div class="tldr">
+    <div class="l">Das Wichtigste in Kürze</div>
+    <p>Ein klickbarer Prototyp ist mit KI in <b>Stunden statt Wochen</b> machbar. Der Engpass ist nicht das Bauen, sondern das <b>Briefing</b>. Ein Prototyp ist <b>ein Denkwerkzeug, kein Produkt</b>: Er reicht, um eine Idee zu zeigen und Entscheidungen zu treffen. Sobald <b>echte Daten, Logins oder Zahlungen</b> ins Spiel kommen, muss sauber neu gebaut oder zumindest gründlich geprüft werden. Wer das vorher klärt, spart sich die teuerste Überraschung des Projekts.</p>
+  </div>
+
+  <h2>Was ist ein KI-Prototyp eigentlich — und was nicht?</h2>
+  <p>Ein Prototyp ist eine <b>anfassbare Behauptung</b>: „So könnte es aussehen und sich anfühlen." Buttons klicken, Seiten wechseln, ein Formular ausfüllen. Dahinter steckt meist nichts: keine Datenbank, kein Mail-Versand, keine echte Logik. Genau das ist der Punkt. Du willst herausfinden, <b>ob die Idee trägt</b>, bevor du Geld in die Umsetzung steckst.</p>
+  <p>Neu ist die Geschwindigkeit. Früher kostete ein klickbarer Entwurf ein Designteam und ein paar Wochen. Heute baut dir ein KI-Tool aus einem guten Absatz Text eine lauffähige Oberfläche. Das ist ein echter Fortschritt. Es ist aber auch eine Falle, denn <b>was fertig aussieht, wirkt fertig</b>, auch wenn es das nicht ist.</p>
+
+  <h2>Welche Tools taugen dafür?</h2>
+  <p>Die Landschaft ändert sich schneller, als ein Blogartikel altern kann. Deshalb die Einordnung nach Typ, nicht nach Feature-Liste:</p>
+  <ul>
+    <li><b>Claude.</b> Ideal für den schnellen ersten Wurf direkt im Chat: Webseite oder kleine App beschreiben, Ergebnis ansehen, per Anweisung nachschärfen. Stark, wenn du das Konzept noch denkst, während du baust.</li>
+    <li><b>v0 (Vercel).</b> Erzeugt Oberflächen als React-/Next.js-Code, gut für Layouts und Komponenten; inzwischen lassen sich auch Backend-Logik, Datenbanken und APIs anbinden. Es gibt einen kleinen Gratis-Einstieg (Startguthaben und Tageslimit), bezahlt wird laut Preisseite ab 30 US-Dollar pro Nutzer und Monat.</li>
+    <li><b>Lovable und Bolt.</b> Bauen auf Wunsch auch Anmeldung und Datenbank mit: Lovable setzt dafür auf Supabase (inzwischen als „Lovable Cloud" gebündelt), Bolt bringt eigene Datenbanken mit. Das macht Prototypen „echter" — und die Prüfung später wichtiger. Beide starten bei etwa 25 US-Dollar im Monat und begrenzen die Nutzung über Credits bzw. Tokens.</li>
+  </ul>
+  <p>Meine ehrliche Meinung: Für die <b>Konzeptphase</b> ist das Tool zweitrangig. Wichtiger ist, dass du eines beherrschst, statt vier anzutesten. Preise und Kontingente ändern sich häufig: Stand Oktober 2026 sind das Richtwerte, die du bitte direkt beim Anbieter prüfst.</p>
+
+  <h2>Wie läuft der Nachmittag konkret ab?</h2>
+  <p>Ein Ablauf, der in der Praxis funktioniert — die Zeitangaben sind grobe Erfahrungswerte, kein Versprechen:</p>
+  <ul>
+    <li><b>1. Briefing in einer Seite (ca. 45 Min.).</b> Wer nutzt das? Welche eine Aufgabe soll gelöst werden? Welche drei bis fünf Screens braucht der Kernfluss? Welche Texte, welcher Ton, welche Farben? Das ist der wichtigste Schritt. Wer hier schludert, bezahlt später mit Prompt-Runden.</li>
+    <li><b>2. Erster Wurf (ca. 30 Min.).</b> Briefing ins Tool, Ergebnis ansehen. Nicht perfektionieren, sondern prüfen: Stimmt die Struktur?</li>
+    <li><b>3. Gezielt nachschärfen (ca. 90 Min.).</b> Immer eine Änderung pro Anweisung, mit konkretem Bezug („Der Button im Header soll …"). Vage Wünsche wie „moderner" erzeugen Zufall.</li>
+    <li><b>4. Auf dem Handy testen (ca. 20 Min.).</b> Die meisten Prototypen werden am Desktop gebaut und am Handy gezeigt. Das böse Erwachen kommt dann beim Kunden.</li>
+    <li><b>5. Zeigen und Feedback einholen (ab ca. 30 Min.).</b> Siehe nächster Abschnitt.</li>
+  </ul>
+
+  <h2>Wie zeige ich einen Prototyp, ohne falsche Erwartungen zu wecken?</h2>
+  <p>Das ist die eigentliche Kunst. Ein poliertes Ergebnis nach einem Nachmittag verführt zum Gedanken: „Dann ist die fertige Seite ja nächste Woche online." Ist sie nicht. Drei Regeln helfen:</p>
+  <ul>
+    <li><b>Sag vorher, was Attrappe ist.</b> „Das Formular verschickt noch nichts, die Texte sind Platzhalter, die Produktbilder sind KI-Beispiele."</li>
+    <li><b>Frag nach Entscheidungen, nicht nach Geschmack.</b> „Soll der Kunde zuerst den Preis oder das Beispiel sehen?" bringt mehr als „Gefällt es dir?".</li>
+    <li><b>Sammle Feedback gebündelt.</b> Eine Runde, eine Liste, dann eine Überarbeitung. Wer jeden Zuruf sofort in den Prompt kippt, bekommt ein Flickwerk, das sich irgendwann selbst widerspricht.</li>
+  </ul>
+  <p>Dasselbe Prinzip zieht sich durch meinen eigenen <a class="inl" href="blog-relaunch-mit-ki.html">Relaunch mit KI</a>: Die KI übernimmt das Bauen, Konzept, Ton und Abnahme bleiben Menschenarbeit.</p>
+
+  <h2>Wann reicht der Prototyp — und wann muss ich sauber neu bauen?</h2>
+  <p>Ein Prototyp reicht, wenn es darum geht, <b>zu überzeugen, zu lernen oder zu entscheiden</b>: Pitch, Konzeptabnahme, Nutzertest mit einer Handvoll Leuten, interne Abstimmung. Sauber neu (oder zumindest mit Profi-Review) gebaut werden muss, sobald einer dieser Punkte zutrifft:</p>
+  <ul>
+    <li><b>Echte Nutzerdaten</b> werden gespeichert (Kontakte, Bestellungen, Konten). Sicherheitslücken sind bei KI-generiertem Code ein belegtes Risiko: Laut Veracode (2025) fielen 45 % der KI-generierten Codebeispiele bei Sicherheitstests durch, und bei rund 10 % der geprüften Lovable-Apps fehlten 2025 Zugriffsregeln in der Datenbank (CVE-2025-48757). Vor dem Livegang prüfen lassen.</li>
+    <li><b>Zahlungen oder Logins</b> sind im Spiel. Hier kein Experiment, hier Fachleute.</li>
+    <li><b>Dauerbetrieb</b> ist geplant. Wer pflegt den Code in einem Jahr, wenn das Tool die Plattform gewechselt hat oder das Abo ausgelaufen ist?</li>
+    <li><b>Qualitätsanforderungen</b> wie Barrierefreiheit, Ladezeit, SEO und Rechtstexte sind relevant. Ein Prototyp erfüllt sie meist nicht von selbst — mehr dazu im Artikel zum <a class="inl" href="blog-website-kosten-2026.html">Kostenvergleich für Websites</a>, wo die Folgekosten ehrlich mitgerechnet sind.</li>
+  </ul>
+  <p>Eine pragmatische Mitte gibt es auch: Bei einer einfachen Firmenwebsite ohne Datenbank kann aus dem Prototyp mit gründlicher Überarbeitung die echte Seite werden — als statische Seite im Repo, wie in <a class="inl" href="blog-cms-vs-claude-github.html">CMS oder Claude + GitHub</a> beschrieben. Entscheidend ist, dass du diese Überarbeitung <b>einplanst</b> und nicht hoffst, dass sie unnötig ist.</p>
+
+  <h2>Welche Fallen kosten am meisten?</h2>
+  <ul>
+    <li><b>Ohne Briefing starten.</b> Dann baut die KI das Naheliegende, nicht das Richtige.</li>
+    <li><b>Der „Fast-fertig"-Irrtum.</b> Die letzten 20 Prozent (Fehlerfälle, Mobile, Rechtliches, Tracking) sind die Hälfte der Arbeit.</li>
+    <li><b>Lock-in.</b> Manche Tools koppeln Hosting und Datenbank an die eigene Plattform. Vor dem Start klären: Lassen sich Code und Daten exportieren, und kann ich sie woanders betreiben?</li>
+    <li><b>Kontingent verbrannt.</b> Wer im Kreis promptet, verbraucht Credits, ohne weiterzukommen. Nach drei erfolglosen Anläufen: Briefing schärfen, neu starten.</li>
+    <li><b>Datenschutz vergessen.</b> Echte Kundendaten gehören nicht in Prompts und Test-Prototypen. Mit Beispieldaten arbeiten. (Keine Rechtsberatung — bei Unsicherheit Datenschutzbeauftragte fragen.)</li>
+  </ul>
+  <p>Wer aus dem Prototyp einen funktionierenden Ablauf machen will, etwa einen <a class="inl" href="blog-ki-funnel-lead-generierung.html">Funnel vom Lead Magnet bis zur E-Mail-Strecke</a>, braucht danach zusätzlich Tracking, Messung und Qualitätskontrolle.</p>
+
+  <div class="faq">
+    <h2>Häufige Fragen</h2>
+    <details><summary>Kann ich mit KI wirklich an einem Nachmittag einen klickbaren Prototyp bauen?</summary><p>Ja, wenn das Briefing steht. Ein klickbarer Prototyp mit drei bis fünf Screens, Beispieltexten und Navigation ist mit Tools wie Claude, v0, Lovable oder Bolt in wenigen Stunden machbar. Die Zeit geht nicht ins Bauen, sondern ins Klären: Ziel, Zielgruppe, Kernfluss. Ohne diese Klärung produziert die KI schnell etwas, das hübsch aussieht und das Falsche zeigt.</p></details>
+    <details><summary>Wann reicht ein KI-Prototyp, und wann muss ich sauber neu bauen?</summary><p>Ein Prototyp reicht, um eine Idee zu zeigen, Feedback einzuholen und Entscheidungen zu treffen. Neu gebaut werden muss, sobald echte Nutzerdaten, Logins, Zahlungen oder dauerhafter Betrieb ins Spiel kommen. Auch bei Wartbarkeit, Barrierefreiheit und Performance ist ein Prototyp meist nur eine Skizze. Faustregel: Alles, was Kundendaten anfasst, gehört nicht ungeprüft live.</p></details>
+    <details><summary>Was kostet KI-Prototyping?</summary><p>Die Tools selbst kosten typischerweise zwischen null und etwa 25 bis 30 US-Dollar pro Monat; die Preise und Kontingente ändern sich laufend, also vor dem Start beim Anbieter prüfen. Der größere Posten ist deine Zeit für Briefing und Feedbackrunden. Plane für ein Projekt einen halben bis ganzen Tag Arbeit statt mehrerer Wochen Konzeptphase ein.</p></details>
+    <details><summary>Was sind die häufigsten Fehler beim Prototyping mit KI?</summary><p>Erstens ohne Briefing loslegen. Zweitens den Prototyp für das Endprodukt halten und ungeprüft veröffentlichen. Drittens Kunden einen polierten Prototyp zeigen, ohne zu erklären, was nur Attrappe ist, was zu falschen Erwartungen an Aufwand und Termin führt. Viertens Feedback ungefiltert in Prompts kippen, bis die KI sich im Kreis dreht.</p></details>
+  </div>
+
+  <div class="author-box">
+    <img src="assets/portrait-neutral.jpg" alt="Michael Schweikhardt">
+    <div class="t"><b>Michael Schweikhardt</b><p>25 Jahre an der Schnittstelle von Marketing, Produkt und KI. Baut Kampagnen, Produkte und eigene Tools — u. a. saatori. Betreibt die eigene Website als KI-gepflegte statische Seite.</p></div>
+  </div>
+</div></div></section>
+
+<section class="x-finale"><div class="wrap">
+  <div class="lbl">Kontakt</div>
+  <h2>Du hast eine Idee, aber noch kein Bild davon?</h2>
+  <p>30 Minuten, unverbindlich — wir klären dein Briefing, und ich sage ehrlich, ob ein Prototyp reicht oder gleich sauber gebaut werden sollte.</p>
+  <div class="akt">
+    <a class="btn" href="https://calendly.com/michael-schweikhardt/30min" target="_blank" rel="noopener">Erstgespräch buchen</a>
+    <span class="neben">oder direkt: <a href="mailto:michael@schweikhardt.de">michael@schweikhardt.de</a></span>
+  </div>
+</div></section>
+<footer><div class="wrap foot-i">
+  <div>© 2026 Michael Schweikhardt — Berlin</div>
+  <div><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="#" data-cc="show-preferencesModal">Cookie-Einstellungen</a> · <a href="https://www.linkedin.com/in/michael-schweikhardt-1a6b9b8" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Consent Mode Default (vor GTM) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
+<!-- CookieConsent (self-hosted CMP) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+<script defer src="/assets/consent/consent-init.js"></script>
+<title>Formulare, Buchungen &amp; Mini-Apps ohne Backend — Michael Schweikhardt</title>
+<meta name="description" content="Kontaktformular, Calendly, Webhooks und Serverless-Funktionen: was eine Firmenwebsite wirklich braucht, was sich mit KI schnell bauen lässt und welche Datenschutz-Fallen lauern. Stand 2026.">
+<meta property="og:title" content="Formulare, Buchungen und Mini-Apps ohne Backend">
+<meta property="og:description" content="Kontaktformular, Calendly, Webhooks, Serverless: was eine Firmenwebsite wirklich braucht und wo die Datenschutz-Fallen liegen.">
+<meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-formulare-mini-apps-ohne-backend.png">
+<link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Formulare, Buchungen und Mini-Apps ohne Backend", "description": "Kontaktformular, Calendly, Webhooks und Serverless-Funktionen: was eine Firmenwebsite wirklich braucht, was sich mit KI schnell bauen lässt und welche Datenschutz-Fallen lauern. Stand 2026.", "author": {"@type": "Person", "name": "Michael Schweikhardt", "url": "https://schweikhardt.de/"}, "publisher": {"@type": "Person", "name": "Michael Schweikhardt"}, "datePublished": "2026-11-09", "dateModified": "2026-11-09", "image": "https://schweikhardt.de/assets/cases/blog-formulare-mini-apps-ohne-backend.png", "inLanguage": "de", "mainEntityOfPage": "https://schweikhardt.de/blog-formulare-mini-apps-ohne-backend.html"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Brauche ich für ein Kontaktformular einen eigenen Server?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Bei einer statischen Seite reicht ein Formular-Dienst (Formspree, Web3Forms & Co.), eine kleine Serverless-Funktion oder schlicht ein mailto-Link. Ein eigenes Backend brauchst du erst, wenn du Daten selbst speichern, auswerten oder mit Logik verknüpfen willst."}}, {"@type": "Question", "name": "Ist Calendly auf meiner Website DSGVO-konform?", "acceptedAnswer": {"@type": "Answer", "text": "Das lässt sich nicht pauschal beantworten. Calendly verarbeitet Daten laut eigenem Data Processing Addendum in den USA und weiteren Drittländern, ist unter dem EU-US Data Privacy Framework selbstzertifiziert und sichert zusätzlich mit Standardvertragsklauseln ab. Eine EU-Datenresidenz-Option ist in den Calendly-Dokumenten nicht beschrieben. Du brauchst einen Auftragsverarbeitungsvertrag, einen Eintrag in der Datenschutzerklärung und am besten einen Link statt eines eingebetteten Widgets. Das ist keine Rechtsberatung."}}, {"@type": "Question", "name": "Was kostet ein Formular ohne Backend?", "acceptedAnswer": {"@type": "Answer", "text": "Meist nichts oder wenig. Formspree bietet 50 Einsendungen pro Monat kostenlos, Web3Forms 250; bezahlt ab 15 bzw. 12 US-Dollar im Monat. Cloudflare Workers erlauben im Free-Plan 100.000 Aufrufe pro Tag. Für eine normale Firmenwebsite mit ein paar Anfragen pro Woche reicht das locker. Teuer wird es erst bei Volumen, Auswertung oder Integrationen."}}, {"@type": "Question", "name": "Wie schütze ich mein Formular vor Spam, ohne CAPTCHA-Frust?", "acceptedAnswer": {"@type": "Answer", "text": "Beginne mit einem Honeypot, einem für Menschen unsichtbaren Feld, das Bots ausfüllen. Das lädt nichts von Dritten und genügt oft. Reicht es nicht, ist Cloudflare Turnstile eine kostenlose Option ohne klassisches Rätsel, bringt aber ein Skript eines Drittanbieters mit, das in die Datenschutzerklärung gehört."}}]}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZC6K2B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<nav><div class="wrap nav-i">
+  <a class="marke wortmarke" href="index.html"><span class="wm-b">Schweikhardt</span><span class="wm-r">Digital Concepts</span></a>
+  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü">
+  <label for="navtog" class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></label>
+  <div class="nav-r">
+    <a href="digital.html">Beratung</a>
+    <a href="paid-social.html">Marketing</a>
+    <a href="retro.html">Studio</a>
+    <a href="referenzen.html">Referenzen</a>
+    <a href="blog.html">Blog</a>
+    <a href="vita.html">Werdegang</a>
+    <a class="cta" href="https://calendly.com/michael-schweikhardt/30min" target="_blank" rel="noopener">Erstgespräch</a>
+  </div>
+</div></nav>
+
+<header class="x-hero"><div class="wrap article">
+  <a class="zurueck-s" href="blog.html">← Blog</a>
+  <div class="x-eyebrow">Webdesign &amp; KI · How-to</div>
+  <h1 class="x-h1">Formulare, Buchungen und Mini-Apps <em>ohne Backend</em>: was eine Firmenwebsite wirklich braucht</h1>
+  <div class="ameta">9. November 2026 · 8 Min. Lesezeit</div>
+  <div class="tagchips"><span class="tagchip">Webdesign &amp; KI</span><span class="tagchip">How-to</span></div>
+</div></header>
+
+<section class="x"><div class="wrap"><div class="article">
+  <div class="tldr">
+    <div class="l">Das Wichtigste in Kürze</div>
+    <p>Eine statische Firmenwebsite braucht <b>kein eigenes Backend</b>, um Anfragen zu empfangen oder Termine zu vergeben. Für 90 % der Fälle reichen ein <b>Formular-Dienst</b> (kostenlos bis wenige Euro), ein <b>Buchungslink</b> und im Zweifel ein <b>mailto-Link</b>. Eine <b>Serverless-Funktion</b> lohnt, sobald du Logik brauchst. Die eigentliche Falle ist nicht die Technik, sondern der <b>Datenschutz</b>: Jeder externe Dienst ist ein Auftragsverarbeiter, oft mit Sitz oder Servern in den USA. Und KI baut dir das Formular in zehn Minuten, die Datenschutzerklärung dazu aber nicht.</p>
+  </div>
+
+  <h2>Was braucht eine Firmenwebsite eigentlich wirklich?</h2>
+  <p>Weniger, als Agenturen gern verkaufen. Eine Firmenwebsite hat in der Regel genau drei Aufgaben jenseits von Text und Bildern: <b>Anfragen entgegennehmen</b>, <b>Termine vergeben</b> und vielleicht <b>eine Kleinigkeit berechnen oder zeigen</b> (Preisrechner, Check, Quiz). Alles drei geht ohne WordPress, ohne Datenbank und ohne eigenen Server. Das ist der Kern der Idee hinter <a class="inl" href="blog-cms-vs-claude-github.html">statischen Seiten mit KI-Pflege</a>: Was nicht existiert, kann nicht kaputtgehen und nicht gehackt werden.</p>
+  <p>Die ehrliche Gegenrechnung: Sobald Besucher sich einloggen, Daten dauerhaft speichern oder bezahlen sollen, brauchst du Backend-Logik. Dann ist ein Shop-System oder ein Entwickler die richtige Antwort, nicht ein Formular-Hack. Alles darunter ist Spielwiese.</p>
+
+  <h2>Wie bekomme ich ein Kontaktformular auf eine statische Seite?</h2>
+  <p>Es gibt vier Wege, vom einfachsten zum flexibelsten:</p>
+  <ul>
+    <li><b>mailto-Link.</b> Ein Klick öffnet das Mailprogramm des Besuchers. Null Technik, null Datenverarbeitung über deine Seite. Der Haken: Wer nur Webmail nutzt und keinen Mailclient eingerichtet hat, dem passiert nichts. Für B2B-Seiten, deren Besucher ohnehin Outlook offen haben, ist das erstaunlich oft genug.</li>
+    <li><b>Formular-Dienst.</b> Dein HTML-Formular schickt die Daten an einen Dienst, der sie dir per Mail weiterreicht. Formspree bietet laut Preisseite <b>50 Einsendungen pro Monat</b> kostenlos, Web3Forms <b>250</b>. Wer mehr braucht, zahlt bei Formspree ab 15 US-Dollar im Monat (bei jährlicher Zahlung effektiv 10) für 200 Einsendungen, bei Web3Forms 12 US-Dollar für 20.000. Für eine Firmenwebsite mit ein paar Anfragen pro Woche ist das mehr als genug.</li>
+    <li><b>Serverless-Funktion.</b> Ein paar Zeilen Code, die bei Bedarf laufen, zum Beispiel ein Cloudflare Worker. Der Free-Plan erlaubt <b>100.000 Aufrufe pro Tag</b> bei 10 Millisekunden CPU-Zeit pro Aufruf, der Bezahlplan startet bei <b>5 US-Dollar im Monat</b>. Das reicht, um Daten zu prüfen, Spam zu filtern und die Mail selbst zu verschicken oder in ein CRM zu schreiben.</li>
+    <li><b>Direkt ins CRM oder Tool.</b> Viele Systeme (Newsletter-Tools, CRMs) bringen fertige Formulare zum Einbetten mit. Bequem, aber es ist wieder ein Drittanbieter mehr.</li>
+  </ul>
+  <p>Meine Faustregel: <b>mailto</b>, wenn du wenige, hochwertige Anfragen willst. <b>Formular-Dienst</b>, wenn die Hürde für Besucher niedrig sein soll. <b>Serverless</b>, sobald du etwas tun willst, das ein Formular-Dienst nicht kann. Wie viel Reibung ein Formular auf der Seite kostet, steht im Artikel zu <a class="inl" href="blog-landingpage-cro.html">Landingpage &amp; CRO</a>: Jedes zusätzliche Pflichtfeld kostet Anfragen.</p>
+
+  <h2>Was ist mit Terminbuchung?</h2>
+  <p>Hier rate ich zu <b>Kaufen statt Bauen</b>. Ein Buchungs-Tool wie Calendly erledigt Zeitzonen, Kalenderabgleich, Erinnerungen und Absagen. Das selbst zu bauen ist ein klassischer Fall von „sieht einfach aus, ist es nicht". Die Einbindung ist trivial: ein Link oder ein Button. Auf dieser Seite buche ich Erstgespräche genau so.</p>
+  <p>Der Preis ist Datenschutz. Laut Calendlys Data Processing Addendum erfolgt die Verarbeitung <b>in den USA und weiteren Drittländern</b>; Calendly ist unter dem <b>EU-US Data Privacy Framework</b> selbstzertifiziert, ersatzweise gelten Standardvertragsklauseln. Das Hosting liegt in US-Rechenzentren, eine EU-Datenresidenz-Option ist in den Calendly-Dokumenten nicht beschrieben (Stand November 2026). Praktisch heißt das: Auftragsverarbeitungsvertrag abschließen, Calendly in der Datenschutzerklärung nennen und lieber <b>verlinken als einbetten</b>. Ein Link lädt erst etwas von Calendly, wenn jemand ihn wirklich anklickt; ein eingebettetes Widget lädt es sofort bei jedem Seitenaufruf. Wie du den Consent-Teil sauber löst, steht im Artikel zu <a class="inl" href="blog-tracking-capi-server-side.html">Tracking, CAPI und Consent</a>.</p>
+
+  <h2>Wann lohnt eine Serverless-Funktion?</h2>
+  <p>Sobald dein Formular mehr tun soll als „Mail schicken". Typische Fälle: Eingaben serverseitig prüfen, Spam filtern, Anfragen an ein CRM weiterreichen, Bestätigungsmails verschicken, einen kleinen Preisrechner mit geheimen Faktoren betreiben. Statt eines Servers, der rund um die Uhr läuft und gewartet werden muss, läuft ein kurzer Code-Schnipsel nur, wenn jemand ihn aufruft.</p>
+  <p>Das ist genau das, was KI gut kann: Du beschreibst „nimm das Formular, prüf die Felder, schick eine Mail und lege eine Zeile in meinem CRM an", und Claude oder ein vergleichbares Modell liefert die zwanzig Zeilen Code samt Anleitung zum Veröffentlichen. Was die KI <b>nicht</b> liefert: das Urteil, ob du die Funktion überhaupt brauchst, und die Prüfung, ob sie sicher ist. Geheime Schlüssel gehören nie in den Seitencode (siehe <a class="inl" href="blog-ki-website-qualitaetscheck.html">Qualitätscheck vor dem Livegang</a>), und jede Funktion, die Mails verschickt, braucht Missbrauchsschutz, sonst wird sie zur Spam-Schleuder.</p>
+  <p>Wo die Funktion läuft, ist zweitrangig. Wer seine Seite ohnehin per GitHub-Action deployt, wie ich in <a class="inl" href="blog-hosting-deployment-kleine-firmen.html">Hosting &amp; Deployment für kleine Firmen</a> beschrieben habe, kann die Funktion beim selben oder einem zweiten Anbieter laufen lassen.</p>
+
+  <h2>Wie schütze ich mein Formular vor Spam?</h2>
+  <p>Ein ungeschütztes Formular ist nach wenigen Wochen im Internet bekannt. Drei Stufen, aufsteigend:</p>
+  <ul>
+    <li><b>Honeypot.</b> Ein zusätzliches Feld, das Menschen nicht sehen, Bots aber ausfüllen. Wird es befüllt, wird die Anfrage verworfen. Lädt nichts von Dritten, kostet nichts und stoppt die einfachen Bots. Stärkere Bots überlisten es.</li>
+    <li><b>Turnstile statt CAPTCHA.</b> Cloudflare Turnstile ist im Free-Plan kostenlos (unbegrenzte Challenges) und kommt ohne klassisches Rätsel aus: je nach Modus gar keine Interaktion oder nur bei auffälligen Besuchern eine Checkbox. Cloudflare sagt, Turnstile greife nicht auf Formulareingaben zu. Es lädt aber ein Skript von einem Drittanbieter, das du in der Datenschutzerklärung nennen solltest. Ob dafür zusätzlich eine Einwilligung nötig ist, ist eine Rechtsfrage, die ich nicht für dich beantworte.</li>
+    <li><b>Serverseitige Prüfung.</b> Längenlimits, Linkfilter, Rate-Limit pro IP. Das geht nur mit einer Funktion, ist aber der wirksamste Schutz.</li>
+  </ul>
+  <p>Mein Vorgehen: Honeypot zuerst, nachrüsten nur, wenn der Spam wirklich kommt. Wer Besucher präventiv mit Rätseln quält, verliert echte Anfragen, siehe oben.</p>
+
+  <h2>Welche Datenschutz-Fallen gibt es?</h2>
+  <p>Hier geht es nicht um Panik, sondern um Handwerk. Die Strato-FAQ zu Kontaktformularen fasst die Grundregeln gut zusammen: Rechtsgrundlage ist bei normalen Anfragen das berechtigte Interesse (Art. 6 Abs. 1 lit. f DSGVO), bei Vertragsanbahnung zusätzlich lit. b. Eine Einwilligung ist für eine reine Anfrage nicht nötig. Nur <b>Datensparsamkeit</b> ist gefragt: Pflichtfeld nur für E-Mail <b>oder</b> Telefon, nicht beides; Name und Anrede freiwillig. Daten löschen, sobald die Anfrage erledigt ist und keine Aufbewahrungspflicht greift. Neben dem Senden-Button gehört ein Hinweis mit Link zur Datenschutzerklärung. Eine Checkbox ist nur nötig, wenn du zusätzlich Newsletter oder Werbung willst, dann als Opt-in.</p>
+  <p>Die echten Fallen sitzen eine Ebene tiefer:</p>
+  <ul>
+    <li><b>Externer Dienst = Auftragsverarbeiter.</b> Formspree, Calendly, Turnstile: Wer weisungsgebunden Daten in deinem Auftrag verarbeitet, braucht einen Auftragsverarbeitungsvertrag (Art. 28 Abs. 3 DSGVO). Die meisten Anbieter stellen ihn zum Abschluss bereit. Du musst ihn abschließen und ablegen.</li>
+    <li><b>Drittland USA.</b> Die Datenübermittlung stützt sich meist auf das EU-US Data Privacy Framework. Das Gericht der EU hat die Klage dagegen am 3. September 2025 abgewiesen; das Rechtsmittel beim EuGH war nach meinem Kenntnisstand im November 2026 noch anhängig. Heißt: Es hält derzeit, aber es ist nicht in Beton gegossen. Wer es einfach haben will, wählt Anbieter mit EU-Servern, wo es sie gibt.</li>
+    <li><b>Verschlüsselung.</b> Das Formular muss über HTTPS laufen. Bei einer statischen Seite ist das heute Standard, aber prüfe es.</li>
+    <li><b>Zustellung.</b> Formular-Dienste verschicken Mails in eigenem Namen. Ein Absender mit deiner Domain ohne passendes SPF/DKIM landet im Spam. Üblich: die Absenderadresse des Dienstes nutzen und die Adresse des Besuchers als Antwortadresse (Reply-To) setzen. Mehr zu Authentifizierung im Artikel zu <a class="inl" href="blog-email-crm-2026.html">E-Mail &amp; CRM 2026</a>.</li>
+  </ul>
+  <p><i>Hinweis: Das ist keine Rechtsberatung, sondern meine Praxiserfahrung. Die Datenschutzerklärung deiner Seite sollte jemand mit Rechtskenntnis oder ein geprüfter Generator liefern, nicht ein KI-Entwurf.</i></p>
+
+  <h2>Was lässt sich mit KI schnell bauen, was nicht?</h2>
+  <p><b>Schnell:</b> Formular-HTML mit Validierung, Honeypot, Danke-Seite, die Serverless-Funktion, kleine Rechner und Checks, die Anbindung ans CRM per Webhook. Das ist ein Nachmittag, oft eine Stunde.</p>
+  <p><b>Nicht ersetzbar:</b> die Entscheidung, welche Daten du überhaupt brauchst, der Auftragsverarbeitungsvertrag, die Datenschutzerklärung, der Test auf echten Geräten und der Blick auf das, was nach dem Absenden passiert (landet die Mail? kommt der Eintrag im CRM an?). Teste dein Formular wie ein Besucher und danach wie ein Bot. Und einmal im Quartal prüfen, ob es noch funktioniert, denn stille Formulare sind die teuersten.</p>
+
+  <h2>Wie entscheide ich, was ich brauche?</h2>
+  <ul>
+    <li><b>1. Mailto-Link</b> reicht, wenn du wenige, qualifizierte B2B-Anfragen willst.</li>
+    <li><b>2. Formular-Dienst plus Honeypot</b> für die meisten Firmenseiten.</li>
+    <li><b>3. Buchungs-Tool per Link</b> statt eigener Terminlogik.</li>
+    <li><b>4. Serverless-Funktion</b> erst, wenn ein konkreter Bedarf da ist: Prüfung, CRM, Rechner.</li>
+    <li><b>5. Echtes Backend</b>, sobald Login, Speicherung oder Zahlung ins Spiel kommen.</li>
+  </ul>
+  <p>Und egal, welche Stufe: Auftragsverarbeitungsvertrag, Datenschutzerklärung und Testlauf gehören zum Livegang, nicht zum „später". Das ist der Teil, den kein Prompt für dich erledigt.</p>
+
+  <div class="faq">
+    <h2>Häufige Fragen</h2>
+    <details><summary>Brauche ich für ein Kontaktformular einen eigenen Server?</summary><p>Nein. Bei einer statischen Seite reicht ein Formular-Dienst (Formspree, Web3Forms & Co.), eine kleine Serverless-Funktion oder schlicht ein mailto-Link. Ein eigenes Backend brauchst du erst, wenn du Daten selbst speichern, auswerten oder mit Logik verknüpfen willst.</p></details>
+    <details><summary>Ist Calendly auf meiner Website DSGVO-konform?</summary><p>Das lässt sich nicht pauschal beantworten. Calendly verarbeitet Daten laut eigenem Data Processing Addendum in den USA und weiteren Drittländern, ist unter dem EU-US Data Privacy Framework selbstzertifiziert und sichert zusätzlich mit Standardvertragsklauseln ab. Eine EU-Datenresidenz-Option ist in den Calendly-Dokumenten nicht beschrieben. Du brauchst einen Auftragsverarbeitungsvertrag, einen Eintrag in der Datenschutzerklärung und am besten einen Link statt eines eingebetteten Widgets. Das ist keine Rechtsberatung.</p></details>
+    <details><summary>Was kostet ein Formular ohne Backend?</summary><p>Meist nichts oder wenig. Formspree bietet 50 Einsendungen pro Monat kostenlos, Web3Forms 250; bezahlt ab 15 bzw. 12 US-Dollar im Monat. Cloudflare Workers erlauben im Free-Plan 100.000 Aufrufe pro Tag. Für eine normale Firmenwebsite mit ein paar Anfragen pro Woche reicht das locker. Teuer wird es erst bei Volumen, Auswertung oder Integrationen.</p></details>
+    <details><summary>Wie schütze ich mein Formular vor Spam, ohne CAPTCHA-Frust?</summary><p>Beginne mit einem Honeypot, einem für Menschen unsichtbaren Feld, das Bots ausfüllen. Das lädt nichts von Dritten und genügt oft. Reicht es nicht, ist Cloudflare Turnstile eine kostenlose Option ohne klassisches Rätsel, bringt aber ein Skript eines Drittanbieters mit, das in die Datenschutzerklärung gehört.</p></details>
+  </div>
+
+  <div class="author-box">
+    <img src="assets/portrait-neutral.jpg" alt="Michael Schweikhardt">
+    <div class="t"><b>Michael Schweikhardt</b><p>25 Jahre an der Schnittstelle von Marketing, Produkt und KI. Baut Kampagnen, Produkte und eigene Tools — u. a. saatori. Betreibt schweikhardt.de als statische Seite im Git-Repo mit KI-Pflege.</p></div>
+  </div>
+</div></div></section>
+
+<section class="x-finale"><div class="wrap">
+  <div class="lbl">Kontakt</div>
+  <h2>Welches Formular braucht deine Seite wirklich?</h2>
+  <p>30 Minuten, unverbindlich: Ich schaue mir an, was deine Website tun soll, und sage ehrlich, was davon ohne Backend geht und wo es sich nicht lohnt, zu basteln.</p>
+  <div class="akt">
+    <a class="btn" href="https://calendly.com/michael-schweikhardt/30min" target="_blank" rel="noopener">Erstgespräch buchen</a>
+    <span class="neben">oder direkt: <a href="mailto:michael@schweikhardt.de">michael@schweikhardt.de</a></span>
+  </div>
+</div></section>
+<footer><div class="wrap foot-i">
+  <div>© 2026 Michael Schweikhardt — Berlin</div>
+  <div><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="#" data-cc="show-preferencesModal">Cookie-Einstellungen</a> · <a href="https://www.linkedin.com/in/michael-schweikhardt-1a6b9b8" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>

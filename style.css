@@ -734,3 +734,4 @@ html[data-skin="collage"] .fin-portrait::after{display:none}
 html[data-skin="collage"] .x-finale.with-portrait .wrap{grid-template-columns:1fr .8fr}
 html[data-skin="collage"] .x-finale.with-portrait .fin-portrait{order:2}
 @media(max-width:820px){html[data-skin="collage"] .x-finale.with-portrait .wrap{grid-template-columns:1fr}}
+@media(min-width:821px){html[data-skin="collage"] .hx-h1{font-size:clamp(36px,4.1vw,64px)}html[data-skin="collage"] .hx-h1 .row{white-space:nowrap}}

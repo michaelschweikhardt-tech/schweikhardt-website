@@ -580,3 +580,8 @@ section.x{padding:92px 0 0}
 
 /* Bilder mit width/height-Attributen behalten ihr Seitenverhältnis */
 :where(img[width][height]){height:auto}
+
+/* Startseite: drei Rollen nebeneinander */
+.blocks.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.blocks.three{grid-template-columns:1fr}}
+.reflist .row .ds a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);margin-left:6px;white-space:nowrap}

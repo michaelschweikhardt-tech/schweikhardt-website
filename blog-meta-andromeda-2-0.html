@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(d){var s=null;try{var q=new URLSearchParams(location.search).get('skin');if(q){localStorage.setItem('skin',q);var u=new URL(location.href);u.searchParams.delete('skin');history.replaceState(null,'',u)}s=localStorage.getItem('skin')}catch(e){}if(s==='collage')d.setAttribute('data-skin','collage');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-skin-set]');if(!b)return;var v=b.getAttribute('data-skin-set');try{localStorage.setItem('skin',v)}catch(e){}if(v==='collage')d.setAttribute('data-skin','collage');else d.removeAttribute('data-skin')})})(document.documentElement);</script>
+<script>(function(d){var s=null;try{var q=new URLSearchParams(location.search).get('skin');if(q){localStorage.setItem('skin',q);var u=new URL(location.href);u.searchParams.delete('skin');history.replaceState(null,'',u)}s=localStorage.getItem('skin')}catch(e){}if(s!=='classic')d.setAttribute('data-skin','collage');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-skin-set]');if(!b)return;var v=b.getAttribute('data-skin-set');try{localStorage.setItem('skin',v)}catch(e){}if(v==='collage')d.setAttribute('data-skin','collage');else d.removeAttribute('data-skin')})})(document.documentElement);</script>
 <!-- Consent Mode Default (vor GTM) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
@@ -11,9 +11,9 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];function g(){if(w.__gtm)return;w.__gtm=1;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}function t(){setTimeout(g,4000);}if(d.readyState==='complete')t();else w.addEventListener('load',t);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,g,{once:true,passive:true});});})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
 <!-- CookieConsent (self-hosted CMP) -->
-<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261202k" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261202k"></noscript>
-<script defer src="/assets/consent/cookieconsent.umd.js?v=20261202k"></script>
-<script defer src="/assets/consent/consent-init.js?v=20261202k"></script>
+<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261203a" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261203a"></noscript>
+<script defer src="/assets/consent/cookieconsent.umd.js?v=20261203a"></script>
+<script defer src="/assets/consent/consent-init.js?v=20261203a"></script>
 <title>Meta Andromeda 2.0: was sich im Algorithmus wirklich geändert hat — Michael Schweikhardt</title>
 <meta name="description" content="Meta hat im Oktober 2026 die nächste Generation von Andromeda beschrieben: jede infrage kommende Anzeige wird bewertet, 300-mal weniger Rechenaufwand, +2,4 % Conversions. Was das für Kampagnen, Creatives und Budget bedeutet — und welche Mythen kursieren.">
 <meta property="og:title" content="Meta Andromeda 2.0: was sich im Algorithmus wirklich geändert hat">
@@ -22,7 +22,8 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
 <link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-400.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261202k">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/reenie-beanie-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261203a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BlogPosting","headline":"Meta Andromeda 2.0: was sich im Algorithmus wirklich geändert hat","description":"Meta hat im Oktober 2026 die nächste Generation von Andromeda beschrieben: jede infrage kommende Anzeige wird bewertet, 300-mal weniger Rechenaufwand, +2,4 % Conversions. Was das für Kampagnen, Creatives und Budget bedeutet — und welche Mythen kursieren.","author":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt"},"datePublished":"2026-11-26","dateModified":"2026-11-26","image":"https://schweikhardt.de/assets/cases/blog-meta-andromeda-2-0.png","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-meta-andromeda-2-0.html"}
 </script>

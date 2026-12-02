@@ -8,11 +8,11 @@
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
 gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];function g(){if(w.__gtm)return;w.__gtm=1;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}function t(){setTimeout(g,4000);}if(d.readyState==='complete')t();else w.addEventListener('load',t);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,g,{once:true,passive:true});});})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
 <!-- CookieConsent (self-hosted CMP) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
-<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
-<script defer src="/assets/consent/consent-init.js"></script>
+<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261202" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261202"></noscript>
+<script defer src="/assets/consent/cookieconsent.umd.js?v=20261202"></script>
+<script defer src="/assets/consent/consent-init.js?v=20261202"></script>
 <title>Meta Andromeda 2.0: was sich im Algorithmus wirklich geändert hat — Michael Schweikhardt</title>
 <meta name="description" content="Meta hat im Oktober 2026 die nächste Generation von Andromeda beschrieben: jede infrage kommende Anzeige wird bewertet, 300-mal weniger Rechenaufwand, +2,4 % Conversions. Was das für Kampagnen, Creatives und Budget bedeutet — und welche Mythen kursieren.">
 <meta property="og:title" content="Meta Andromeda 2.0: was sich im Algorithmus wirklich geändert hat">
@@ -20,20 +20,32 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
 <meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-meta-andromeda-2-0.png">
 <link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261202">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Meta Andromeda 2.0: was sich im Algorithmus wirklich geändert hat", "description": "Meta hat im Oktober 2026 die nächste Generation von Andromeda beschrieben: jede infrage kommende Anzeige wird bewertet, 300-mal weniger Rechenaufwand, +2,4 % Conversions. Was das für Kampagnen, Creatives und Budget bedeutet — und welche Mythen kursieren.", "author": {"@type": "Person", "name": "Michael Schweikhardt", "url": "https://schweikhardt.de/"}, "publisher": {"@type": "Person", "name": "Michael Schweikhardt"}, "datePublished": "2026-11-26", "dateModified": "2026-11-26", "image": "https://schweikhardt.de/assets/cases/blog-meta-andromeda-2-0.png", "inLanguage": "de", "mainEntityOfPage": "https://schweikhardt.de/blog-meta-andromeda-2-0.html"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Meta Andromeda 2.0: was sich im Algorithmus wirklich geändert hat","description":"Meta hat im Oktober 2026 die nächste Generation von Andromeda beschrieben: jede infrage kommende Anzeige wird bewertet, 300-mal weniger Rechenaufwand, +2,4 % Conversions. Was das für Kampagnen, Creatives und Budget bedeutet — und welche Mythen kursieren.","author":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt"},"datePublished":"2026-11-26","dateModified":"2026-11-26","image":"https://schweikhardt.de/assets/cases/blog-meta-andromeda-2-0.png","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-meta-andromeda-2-0.html"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist Meta Andromeda 2.0?", "acceptedAnswer": {"@type": "Answer", "text": "„Andromeda 2.0“ ist ein Branchenbegriff, kein Meta-Produktname. Gemeint ist die neue Generation von Metas Anzeigen-Vorauswahl (Retrieval), die Meta am 28. Oktober 2026 im Engineering-Blog beschrieben hat. Andromeda entscheidet, welche wenigen Tausend Anzeigen aus dem riesigen Bestand für eine Person überhaupt in die Auktion kommen. Die neue Version bewertet jede infrage kommende Anzeige, braucht laut Meta rund 300-mal weniger Rechenoperationen pro Abfrage und schafft über eine Milliarde Anzeigen pro Sekunde."}}, {"@type": "Question", "name": "Muss ich wegen Andromeda 2.0 meine Kampagnen umbauen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Es gibt keinen Schalter, keinen neuen Kampagnentyp und kein offizielles Rollout-Datum. Andromeda arbeitet im Hintergrund. Wer bereits mit flacher Struktur, breitem Targeting und wirklich unterschiedlichen Creative-Konzepten arbeitet, muss nichts ändern. Wer noch viele kleine, fein geschnittene Anzeigengruppen betreibt, sollte konsolidieren — das galt aber schon für Andromeda 1."}}, {"@type": "Question", "name": "Analysiert Andromeda jetzt meine Bilder und Videos?", "acceptedAnswer": {"@type": "Answer", "text": "Laut Metas Engineering-Beitrag nicht in dieser Form. Der Text beschreibt Nutzersignale, Anzeigen-Embeddings, Kontext und von Sprachmodellen abgeleitete semantische Merkmale — von Bild-, Video- oder Audioanalyse ist dort keine Rede. Dass Meta Anzeigeninhalte grundsätzlich auswertet, ist plausibel und für andere Systeme dokumentiert. „Andromeda 2.0 schaut sich jetzt jedes Video an“ ist trotzdem eine Agentur-Zuspitzung, keine Meta-Aussage."}}, {"@type": "Question", "name": "Meine Kosten pro Kauf sind gestiegen. Liegt das an Andromeda?", "acceptedAnswer": {"@type": "Answer", "text": "Wahrscheinlich nicht. Meta nennt für Andromeda seit 2025 durchschnittlich +2,4 % Conversions auf Facebook — das ist eine Verbesserung im niedrigen einstelligen Bereich, kein Erdbeben. Prüfe zuerst die üblichen Verdächtigen: zurückgesetzte Lernphase nach großen Änderungen, ermüdete Creatives, Budget-Pacing, Saison (Black Friday treibt die Auktionspreise) und Messprobleme im Tracking."}}]}
+</script>
+<link rel="canonical" href="https://schweikhardt.de/blog-meta-andromeda-2-0.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://schweikhardt.de/blog-meta-andromeda-2-0.html">
+<meta property="og:site_name" content="Schweikhardt Digital Concepts">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-11-26">
+<meta property="article:modified_time" content="2026-11-26">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://schweikhardt.de/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://schweikhardt.de/blog.html"},{"@type":"ListItem","position":3,"name":"Meta Andromeda 2.0: was sich im Algorithmus wirklich geändert hat","item":"https://schweikhardt.de/blog-meta-andromeda-2-0.html"}]}
 </script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZC6K2B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav><div class="wrap nav-i">
   <a class="marke wortmarke" href="index.html"><span class="wm-b">Schweikhardt</span><span class="wm-r">Digital Concepts</span></a>
-  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü">
-  <label for="navtog" class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></label>
+  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü öffnen">
+  <label for="navtog" class="burger"><span></span><span></span><span></span></label>
   <div class="nav-r">
     <a href="digital.html">Beratung</a>
     <a href="paid-social.html">Marketing</a>
@@ -116,7 +128,7 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
   </div>
 
   <div class="author-box">
-    <img src="assets/portrait-neutral.jpg" alt="Michael Schweikhardt">
+    <img loading="lazy" decoding="async" width="560" height="700" src="assets/portrait-neutral.webp" alt="Michael Schweikhardt">
     <div class="t"><b>Michael Schweikhardt</b><p>25 Jahre an der Schnittstelle von Marketing, Produkt und KI. Baut Kampagnen, Produkte und eigene Tools — u. a. saatori. Betreut Meta-Ads- und Paid-Social-Programme für D2C-Marken.</p></div>
   </div>
 </div></div></section>

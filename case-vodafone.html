@@ -8,21 +8,36 @@
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
 gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];function g(){if(w.__gtm)return;w.__gtm=1;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}function t(){setTimeout(g,4000);}if(d.readyState==='complete')t();else w.addEventListener('load',t);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,g,{once:true,passive:true});});})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
 <!-- CookieConsent (self-hosted CMP) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
-<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
-<script defer src="/assets/consent/consent-init.js"></script>
+<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261202" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261202"></noscript>
+<script defer src="/assets/consent/cookieconsent.umd.js?v=20261202"></script>
+<script defer src="/assets/consent/consent-init.js?v=20261202"></script>
 <title>App Developer Portal für Vodafone — Michael Schweikhardt</title>
+<meta name="description" content="Das „Developer Ingestion Portal&quot; war eines meiner komplexesten Projekte: eine Plattform, über die App-Entwickler ihre Apps in den Vodafone-eigenen …">
 <link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261202">
+<link rel="canonical" href="https://schweikhardt.de/case-vodafone.html">
+<meta property="og:title" content="App Developer Portal für Vodafone">
+<meta property="og:description" content="Das „Developer Ingestion Portal&quot; war eines meiner komplexesten Projekte: eine Plattform, über die App-Entwickler ihre Apps in den Vodafone-eigenen …">
+<meta property="og:image" content="https://schweikhardt.de/assets/cases/vodafone.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://schweikhardt.de/case-vodafone.html">
+<meta property="og:site_name" content="Schweikhardt Digital Concepts">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://schweikhardt.de/"},{"@type":"ListItem","position":2,"name":"Referenzen","item":"https://schweikhardt.de/referenzen.html"},{"@type":"ListItem","position":3,"name":"App Developer Portal für Vodafone","item":"https://schweikhardt.de/case-vodafone.html"}]}
+</script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZC6K2B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav><div class="wrap nav-i">
   <a class="marke wortmarke" href="index.html"><span class="wm-b">Schweikhardt</span><span class="wm-r">Digital Concepts</span></a>
-  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü">
-  <label for="navtog" class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></label>
+  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü öffnen">
+  <label for="navtog" class="burger"><span></span><span></span><span></span></label>
   <div class="nav-r">
     <a href="digital.html">Beratung</a>
     <a href="paid-social.html">Marketing</a>
@@ -39,16 +54,16 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
   <h1 class="x-h1">App Developer Portal für <em>Vodafone</em></h1>
   <div class="case-meta"><span>Kunde: <b>Vodafone</b></span><span>Agentur: <b>Digiden</b></span><span>Jahr: <b>2012</b></span></div>
 </div></header>
-<section class="x"><div class="wrap"><img class="case-img" src="assets/cases/vodafone.jpg" alt="App Developer Portal für Vodafone"></div></section>
+<section class="x"><div class="wrap"><img fetchpriority="high" decoding="async" width="1024" height="768" class="case-img" src="assets/cases/vodafone.webp" alt="App Developer Portal für Vodafone"></div></section>
 <section class="x"><div class="wrap">
 <div class="prose"><p>Das „Developer Ingestion Portal" war eines meiner komplexesten Projekte: eine Plattform, über die App-Entwickler ihre Apps in den Vodafone-eigenen App-Store hochladen und für einen weltweiten Markt konfigurieren konnten.</p><p>Anspruchsvoll war nicht nur die Software, sondern auch das Zusammenspiel eines <b>30-köpfigen internationalen Teams</b> (DE/UK/IT/IL) und das laufende Anforderungs- und Änderungsmanagement. Kurz vor Go-Live wurde das Projekt strategisch abgebrochen.</p></div>
   <div class="blocks" style="margin-top:34px">
-    <div class="block"><h3>Meine Leistungen</h3><ul><li>Konzeption</li><li>Projektmanagement (Design, Front-/Backend, Dienstleister, QS)</li><li>Product Owner im Scrum-Team</li></ul></div>
-    <div class="block"><h3>Herausforderungen</h3><ul><li>Internationales Team</li><li>Komplexe, häufig wechselnde Anforderungen</li><li>Mehrsprachigkeit, Währungen, Märkte</li><li>Intuitive Nutzerführung durch einen komplexen Prozess</li></ul></div>
+    <div class="block"><h2>Meine Leistungen</h2><ul><li>Konzeption</li><li>Projektmanagement (Design, Front-/Backend, Dienstleister, QS)</li><li>Product Owner im Scrum-Team</li></ul></div>
+    <div class="block"><h2>Herausforderungen</h2><ul><li>Internationales Team</li><li>Komplexe, häufig wechselnde Anforderungen</li><li>Mehrsprachigkeit, Währungen, Märkte</li><li>Intuitive Nutzerführung durch einen komplexen Prozess</li></ul></div>
   </div>
 </div></section>
 <section class="x"><div class="wrap">
-  <div class="case-gallery"><img src="assets/cases/vodafone-2.jpg" alt="Vodafone DIP Dashboard"><img src="assets/cases/vodafone-3.jpg" alt="Vodafone DIP Dashboard"><img src="assets/cases/vodafone-4.jpg" alt="Vodafone DIP Login"></div>
+  <div class="case-gallery"><img loading="lazy" decoding="async" width="768" height="531" src="assets/cases/vodafone-2.webp" alt="Vodafone DIP Dashboard"><img loading="lazy" decoding="async" width="768" height="671" src="assets/cases/vodafone-3.webp" alt="Vodafone DIP Dashboard"><img loading="lazy" decoding="async" width="768" height="524" src="assets/cases/vodafone-4.webp" alt="Vodafone DIP Login"></div>
 </div></section>
 <section class="x-finale"><div class="wrap">
   <div class="lbl">Ähnliches Vorhaben?</div>

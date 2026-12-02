@@ -8,11 +8,11 @@
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
 gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];function g(){if(w.__gtm)return;w.__gtm=1;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}function t(){setTimeout(g,4000);}if(d.readyState==='complete')t();else w.addEventListener('load',t);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,g,{once:true,passive:true});});})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
 <!-- CookieConsent (self-hosted CMP) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
-<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
-<script defer src="/assets/consent/consent-init.js"></script>
+<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261202" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261202"></noscript>
+<script defer src="/assets/consent/cookieconsent.umd.js?v=20261202"></script>
+<script defer src="/assets/consent/consent-init.js?v=20261202"></script>
 <title>Creative Fatigue unter Andromeda: wann eine Anzeige stirbt und wie man es früh erkennt — Michael Schweikhardt</title>
 <meta name="description" content="Unter Andromeda ermüden nicht einzelne Anzeigen, sondern ganze Konzepte. Was Metas Hinweise „Creative limited“ und „Creative fatigue“ bedeuten, welche Frühwarnsignale vorher anschlagen und wie ein Refresh-Rhythmus in Wellen aussieht.">
 <meta property="og:title" content="Creative Fatigue unter Andromeda: wann eine Anzeige stirbt und wie man es früh erkennt">
@@ -20,20 +20,32 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
 <meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-creative-fatigue-andromeda.png">
 <link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261202">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Creative Fatigue unter Andromeda: wann eine Anzeige stirbt und wie man es früh erkennt", "description": "Unter Andromeda ermüden nicht einzelne Anzeigen, sondern ganze Konzepte. Was Metas Hinweise „Creative limited“ und „Creative fatigue“ bedeuten, welche Frühwarnsignale vorher anschlagen und wie ein Refresh-Rhythmus in Wellen aussieht.", "author": {"@type": "Person", "name": "Michael Schweikhardt", "url": "https://schweikhardt.de/"}, "publisher": {"@type": "Person", "name": "Michael Schweikhardt"}, "datePublished": "2026-11-27", "dateModified": "2026-11-27", "image": "https://schweikhardt.de/assets/cases/blog-creative-fatigue-andromeda.png", "inLanguage": "de", "mainEntityOfPage": "https://schweikhardt.de/blog-creative-fatigue-andromeda.html"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Creative Fatigue unter Andromeda: wann eine Anzeige stirbt und wie man es früh erkennt","description":"Unter Andromeda ermüden nicht einzelne Anzeigen, sondern ganze Konzepte. Was Metas Hinweise „Creative limited“ und „Creative fatigue“ bedeuten, welche Frühwarnsignale vorher anschlagen und wie ein Refresh-Rhythmus in Wellen aussieht.","author":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt"},"datePublished":"2026-11-27","dateModified":"2026-11-27","image":"https://schweikhardt.de/assets/cases/blog-creative-fatigue-andromeda.png","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-creative-fatigue-andromeda.html"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was bedeuten „Creative limited“ und „Creative fatigue“ im Werbeanzeigenmanager?", "acceptedAnswer": {"@type": "Answer", "text": "Beides sind Hinweise in der Spalte Auslieferung. Meta vergleicht die Kosten pro Ergebnis mit Anzeigen, die du früher geschaltet hast, und berücksichtigt, wie oft deine Zielgruppe dasselbe Bild oder Video zuletzt gesehen hat — auch in anderen Kampagnen. „Creative limited“ heißt: höher, aber unter dem Doppelten. „Creative fatigue“ heißt: mindestens doppelt so hoch. Die Diagnose gibt es nur für Anzeigengruppen mit einem Creative. Meta selbst nennt keine feste Frequenzschwelle. Das Label ist ein Spätindikator: Wenn es erscheint, läuft die Ermüdung meist schon eine Weile."}}, {"@type": "Question", "name": "Ab welcher Frequenz ist eine Anzeige ermüdet?", "acceptedAnswer": {"@type": "Answer", "text": "Es gibt keinen offiziellen Grenzwert. Eine hohe Frequenz allein ist kein Problem, solange Klickrate und Kosten pro Ergebnis stabil bleiben — Retargeting kommt oft gut mit deutlich höheren Frequenzen zurecht. Kritisch wird es, wenn die Frequenz steigt und gleichzeitig Hook Rate und Klickrate fallen. Für Neukundenkampagnen nennen Praktiker wie Triple Whale etwa 2,5 bis 3 als Warnsignal — als Hinweis zum Hinschauen, nicht als Abschaltgrenze."}}, {"@type": "Question", "name": "Wie oft brauche ich neue Creatives?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt vom Verhältnis aus Budget und Zielgruppengröße ab, nicht vom Kalender. Wer viel Budget auf eine kleine Zielgruppe gibt, verbraucht Motive in Tagen bis wenigen Wochen, wer wenig ausgibt, oft erst in Monaten. Pauschale Zahlen wie „Anzeigen leben unter Andromeda nur 14 Tage“ stammen aus Blogs und von Tool-Anbietern, nicht von Meta. Bewährt hat sich ein fester Rhythmus: alle zwei bis vier Wochen eine kleine Welle neuer Konzepte, Gewinner laufen weiter."}}, {"@type": "Question", "name": "Hilft es, eine ermüdete Anzeige zu duplizieren?", "acceptedAnswer": {"@type": "Answer", "text": "Kaum. Ein Duplikat ist für Meta im Kern dieselbe Anzeige: Zu ähnliche Creatives gelten laut Meta als Variationen desselben Creatives, Kontakte mit demselben Bild oder Video werden kampagnenübergreifend mitgezählt, und die Menschen, die das Motiv schon zu oft gesehen haben, sind dieselben. Dazu startet das Duplikat ohne die gesammelten Lerndaten. Besser: die bewährte Kernbotschaft mit einem neuen Einstieg (Hook), neuem Format oder neuer Person neu erzählen."}}]}
+</script>
+<link rel="canonical" href="https://schweikhardt.de/blog-creative-fatigue-andromeda.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://schweikhardt.de/blog-creative-fatigue-andromeda.html">
+<meta property="og:site_name" content="Schweikhardt Digital Concepts">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-11-27">
+<meta property="article:modified_time" content="2026-11-27">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://schweikhardt.de/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://schweikhardt.de/blog.html"},{"@type":"ListItem","position":3,"name":"Creative Fatigue unter Andromeda: wann eine Anzeige stirbt und wie man es früh erkennt","item":"https://schweikhardt.de/blog-creative-fatigue-andromeda.html"}]}
 </script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZC6K2B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav><div class="wrap nav-i">
   <a class="marke wortmarke" href="index.html"><span class="wm-b">Schweikhardt</span><span class="wm-r">Digital Concepts</span></a>
-  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü">
-  <label for="navtog" class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></label>
+  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü öffnen">
+  <label for="navtog" class="burger"><span></span><span></span><span></span></label>
   <div class="nav-r">
     <a href="digital.html">Beratung</a>
     <a href="paid-social.html">Marketing</a>
@@ -121,7 +133,7 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
   </div>
 
   <div class="author-box">
-    <img src="assets/portrait-neutral.jpg" alt="Michael Schweikhardt">
+    <img loading="lazy" decoding="async" width="560" height="700" src="assets/portrait-neutral.webp" alt="Michael Schweikhardt">
     <div class="t"><b>Michael Schweikhardt</b><p>25 Jahre an der Schnittstelle von Marketing, Produkt und KI. Baut Kampagnen, Produkte und eigene Tools — u. a. saatori. Betreut Meta-Ads- und Paid-Social-Programme für D2C-Marken.</p></div>
   </div>
 </div></div></section>

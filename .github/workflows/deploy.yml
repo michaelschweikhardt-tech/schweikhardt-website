@@ -23,6 +23,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # git-Historie für lastmod in sitemap.xml
+
+      - name: SEO-Build (sitemap.xml, llms.txt, canonical, Blog-JSON-LD)
+        run: python3 tools/seo-build.py
 
       - name: Publish-Verzeichnis bauen (nur Live-Dateien)
         run: |
@@ -36,6 +41,7 @@ jobs:
             --exclude 'CHANGELOG.md' \
             --exclude 'GITHUB-STRATO-DEPLOY.md' \
             --exclude 'design-manual.html' \
+            --exclude 'tools' \
             --exclude 'CNAME' \
             --exclude '.DS_Store' \
             --exclude '/oona/' \

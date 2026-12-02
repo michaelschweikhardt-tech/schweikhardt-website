@@ -8,11 +8,11 @@
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
 gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];function g(){if(w.__gtm)return;w.__gtm=1;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}function t(){setTimeout(g,4000);}if(d.readyState==='complete')t();else w.addEventListener('load',t);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,g,{once:true,passive:true});});})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
 <!-- CookieConsent (self-hosted CMP) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
-<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
-<script defer src="/assets/consent/consent-init.js"></script>
+<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261202" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261202"></noscript>
+<script defer src="/assets/consent/cookieconsent.umd.js?v=20261202"></script>
+<script defer src="/assets/consent/consent-init.js?v=20261202"></script>
 <title>Attribution 2026: Last-Click ist tot — was jetzt zählt — Michael Schweikhardt</title>
 <meta name="description" content="Warum Last-Click-Attribution 2026 täuscht — und was stattdessen zählt: datengetriebene Attribution, Incrementality-Tests und Marketing-Mix-Modeling. Pragmatisch für den Mittelstand. Stand Oktober 2026.">
 <meta property="og:title" content="Attribution 2026: Last-Click ist tot — was jetzt zählt">
@@ -20,20 +20,32 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
 <meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-attribution-2026.png">
 <link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261202">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"Attribution 2026: Last-Click ist tot — was jetzt zählt","description":"Warum Last-Click-Attribution 2026 täuscht und welche Alternativen es gibt: datengetriebene Attribution, Incrementality-Tests und Marketing-Mix-Modeling — pragmatisch für den Mittelstand.","author":{"@type":"Person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","name":"Michael Schweikhardt"},"datePublished":"2026-10-05","dateModified":"2026-10-05","image":"https://schweikhardt.de/assets/cases/blog-attribution-2026.png","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-attribution-2026.html"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Attribution 2026: Last-Click ist tot — was jetzt zählt","description":"Warum Last-Click-Attribution 2026 täuscht und welche Alternativen es gibt: datengetriebene Attribution, Incrementality-Tests und Marketing-Mix-Modeling — pragmatisch für den Mittelstand.","author":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt"},"datePublished":"2026-10-05","dateModified":"2026-10-05","image":"https://schweikhardt.de/assets/cases/blog-attribution-2026.png","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-attribution-2026.html"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist Last-Click-Attribution 2026 wirklich tot?","acceptedAnswer":{"@type":"Answer","text":"Als alleinige Entscheidungsgrundlage ja. Last-Click schreibt den Erfolg dem letzten Klick zu und ignoriert alles davor — es belohnt Marke, Retargeting und Suche und unterschätzt Kanäle, die Nachfrage erst wecken. Als Gegenprobe ist sie weiter nützlich, aber sie sollte nicht mehr allein entscheiden, wo dein Budget hingeht."}},{"@type":"Question","name":"Was ist der Unterschied zwischen Attribution und Incrementality?","acceptedAnswer":{"@type":"Answer","text":"Attribution verteilt Conversions, die ohnehin passiert sind, auf Kanäle. Incrementality fragt: Wie viele davon wären ohne die Werbung nicht passiert? Das lässt sich nur per Experiment mit Kontrollgruppe beantworten, etwa Holdout- oder Geo-Tests. Attribution ist Buchhaltung, Incrementality ist Kausalität."}},{"@type":"Question","name":"Brauche ich als Mittelständler Marketing-Mix-Modeling?","acceptedAnswer":{"@type":"Answer","text":"Nicht zwingend. MMM lohnt sich, wenn du mehrere Kanäle parallel mit relevantem Budget fährst, auch Offline, und mindestens ein bis zwei Jahre saubere Daten hast. Mit Open-Source-Tools wie Googles Meridian oder Metas Robyn ist der Einstieg lizenzfrei, braucht aber Datenkompetenz. Für viele kleinere Setups reichen zunächst ein sauberes Tracking, ein Lift-Test pro Quartal und der Blick auf den Deckungsbeitrag."}},{"@type":"Question","name":"Wie lange sollte ein Incrementality-Test laufen?","acceptedAnswer":{"@type":"Answer","text":"Als Faustregel zwei bis vier Wochen mit sauber dimensionierter Kontrollgruppe, bei kleinem Volumen oder langen Kaufzyklen länger — sonst rauscht das Ergebnis. Der Test sollte außerdem nicht von Aktionen, Saison oder Budgetwechseln überlagert werden. Ein Test, der zu früh abgebrochen wird, liefert nur eine hübsche Zufallszahl."}}]}
+</script>
+<link rel="canonical" href="https://schweikhardt.de/blog-attribution-2026.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://schweikhardt.de/blog-attribution-2026.html">
+<meta property="og:site_name" content="Schweikhardt Digital Concepts">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-05">
+<meta property="article:modified_time" content="2026-10-05">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://schweikhardt.de/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://schweikhardt.de/blog.html"},{"@type":"ListItem","position":3,"name":"Attribution 2026: Last-Click ist tot — was jetzt zählt","item":"https://schweikhardt.de/blog-attribution-2026.html"}]}
 </script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZC6K2B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav><div class="wrap nav-i">
   <a class="marke wortmarke" href="index.html"><span class="wm-b">Schweikhardt</span><span class="wm-r">Digital Concepts</span></a>
-  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü">
-  <label for="navtog" class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></label>
+  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü öffnen">
+  <label for="navtog" class="burger"><span></span><span></span><span></span></label>
   <div class="nav-r">
     <a href="digital.html">Beratung</a>
     <a href="paid-social.html">Marketing</a>
@@ -100,7 +112,7 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
   </div>
 
   <div class="author-box">
-    <img src="assets/portrait-neutral.jpg" alt="Michael Schweikhardt">
+    <img loading="lazy" decoding="async" width="560" height="700" src="assets/portrait-neutral.webp" alt="Michael Schweikhardt">
     <div class="t"><b>Michael Schweikhardt</b><p>25 Jahre an der Schnittstelle von Marketing, Produkt und KI. Baut Kampagnen, Produkte und eigene Tools — u. a. saatori. Betreut Tracking-, Reporting- und Paid-Social-Setups für D2C-Marken.</p></div>
   </div>
 </div></div></section>

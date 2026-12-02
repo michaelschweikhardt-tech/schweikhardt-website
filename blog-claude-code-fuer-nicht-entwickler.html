@@ -8,11 +8,11 @@
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
 gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];function g(){if(w.__gtm)return;w.__gtm=1;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}function t(){setTimeout(g,4000);}if(d.readyState==='complete')t();else w.addEventListener('load',t);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,g,{once:true,passive:true});});})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
 <!-- CookieConsent (self-hosted CMP) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
-<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
-<script defer src="/assets/consent/consent-init.js"></script>
+<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261202" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261202"></noscript>
+<script defer src="/assets/consent/cookieconsent.umd.js?v=20261202"></script>
+<script defer src="/assets/consent/consent-init.js?v=20261202"></script>
 <title>Claude Code für Nicht-Entwickler: was geht, was nicht — Michael Schweikhardt</title>
 <meta name="description" content="Claude Code ohne Programmierkenntnisse: Was Inhaber und Agenturen damit wirklich erledigen, was es kostet, wo die Risiken liegen und wann du doch einen Entwickler brauchst. Ehrliche Einordnung, Stand Oktober 2026.">
 <meta property="og:title" content="Claude Code für Nicht-Entwickler: was geht, was nicht">
@@ -20,20 +20,32 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
 <meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-claude-code-fuer-nicht-entwickler.png">
 <link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261202">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Claude Code für Nicht-Entwickler: was geht, was nicht", "description": "Claude Code ohne Programmierkenntnisse: Was Inhaber und Agenturen damit wirklich erledigen, was es kostet, wo die Risiken liegen und wann du doch einen Entwickler brauchst. Ehrliche Einordnung, Stand Oktober 2026.", "author": {"@type": "Person", "name": "Michael Schweikhardt", "url": "https://schweikhardt.de/"}, "publisher": {"@type": "Person", "name": "Michael Schweikhardt"}, "datePublished": "2026-10-30", "dateModified": "2026-10-30", "image": "https://schweikhardt.de/assets/cases/blog-claude-code-fuer-nicht-entwickler.png", "inLanguage": "de", "mainEntityOfPage": "https://schweikhardt.de/blog-claude-code-fuer-nicht-entwickler.html"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Claude Code für Nicht-Entwickler: was geht, was nicht","description":"Claude Code ohne Programmierkenntnisse: Was Inhaber und Agenturen damit wirklich erledigen, was es kostet, wo die Risiken liegen und wann du doch einen Entwickler brauchst. Ehrliche Einordnung, Stand Oktober 2026.","author":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt"},"datePublished":"2026-10-30","dateModified":"2026-10-30","image":"https://schweikhardt.de/assets/cases/blog-claude-code-fuer-nicht-entwickler.png","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-claude-code-fuer-nicht-entwickler.html"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Muss ich programmieren können, um Claude Code zu nutzen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, aber du musst lesen und prüfen können, was passiert. Claude Code arbeitet mit normaler Sprache: Du beschreibst das Ziel, es liest Dateien, schreibt Änderungen und führt Befehle aus. Ohne Programmierkenntnisse kommst du bei Texten, Seiten, Daten und Automatisierungen weit. Die Grenze ist nicht das Tippen von Code, sondern das Beurteilen: Ob eine Änderung sicher, wartbar und richtig ist, musst du oder jemand mit Erfahrung entscheiden."}}, {"@type": "Question", "name": "Was kostet Claude Code?", "acceptedAnswer": {"@type": "Answer", "text": "Es gibt zwei Wege: ein Abo (Pro für 20 US-Dollar im Monat, Max ab 100 US-Dollar; Claude Code ist in allen kostenpflichtigen Tarifen enthalten) oder Abrechnung nach Verbrauch über die API. Das Abo hat Limits pro 5-Stunden-Fenster plus Wochenlimit, die API hat keine feste Obergrenze und wird nach Tokens berechnet. Für den Einstieg reicht meist das kleinste Abo; wer täglich stundenlang damit arbeitet, landet schnell bei einem höheren Tarif. Preise ändern sich — vor dem Abschluss die aktuelle Preisseite von Anthropic prüfen."}}, {"@type": "Question", "name": "Ist Claude Code sicher für meine Firmendaten?", "acceptedAnswer": {"@type": "Answer", "text": "Nur so sicher, wie du es einrichtest. Claude Code kann auf alles zugreifen, was dein Benutzerkonto lesen darf — inklusive Passwortdateien, wenn du sie im Arbeitsordner liegen lässt. Sperr-Regeln schützen nur Claudes Datei-Werkzeuge, echten Schutz bietet die Sandbox. Deshalb: nur mit einem klar abgegrenzten Projektordner arbeiten, keine Zugangsdaten dort ablegen, Rückfragen nicht pauschal wegklicken und vor jedem größeren Lauf den Stand sichern. Datenschutzfragen (z. B. personenbezogene Daten) gehören in eine eigene Prüfung — keine Rechtsberatung."}}, {"@type": "Question", "name": "Wann brauche ich trotzdem einen Entwickler?", "acceptedAnswer": {"@type": "Answer", "text": "Sobald Geld, Logins oder fremde Daten im Spiel sind: Shops mit Bezahlung, Mitgliederbereiche, Systeme mit Kundendaten, Schnittstellen zu bestehender Software. Auch für Architekturentscheidungen und das Prüfen sicherheitsrelevanter Änderungen ist ein Mensch mit Erfahrung günstiger als der Schaden danach. Gute Zusammenarbeit sieht so aus: Du baust und testest vor, der Entwickler prüft und härtet nach."}}]}
+</script>
+<link rel="canonical" href="https://schweikhardt.de/blog-claude-code-fuer-nicht-entwickler.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://schweikhardt.de/blog-claude-code-fuer-nicht-entwickler.html">
+<meta property="og:site_name" content="Schweikhardt Digital Concepts">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-30">
+<meta property="article:modified_time" content="2026-10-30">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://schweikhardt.de/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://schweikhardt.de/blog.html"},{"@type":"ListItem","position":3,"name":"Claude Code für Nicht-Entwickler: was geht, was nicht","item":"https://schweikhardt.de/blog-claude-code-fuer-nicht-entwickler.html"}]}
 </script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZC6K2B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav><div class="wrap nav-i">
   <a class="marke wortmarke" href="index.html"><span class="wm-b">Schweikhardt</span><span class="wm-r">Digital Concepts</span></a>
-  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü">
-  <label for="navtog" class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></label>
+  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü öffnen">
+  <label for="navtog" class="burger"><span></span><span></span><span></span></label>
   <div class="nav-r">
     <a href="digital.html">Beratung</a>
     <a href="paid-social.html">Marketing</a>
@@ -116,7 +128,7 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
   </div>
 
   <div class="author-box">
-    <img src="assets/portrait-neutral.jpg" alt="Michael Schweikhardt">
+    <img loading="lazy" decoding="async" width="560" height="700" src="assets/portrait-neutral.webp" alt="Michael Schweikhardt">
     <div class="t"><b>Michael Schweikhardt</b><p>25 Jahre an der Schnittstelle von Marketing, Produkt und KI. Baut Kampagnen, Produkte und eigene Tools — u. a. saatori — und pflegt die eigene Website mit Claude und GitHub.</p></div>
   </div>
 </div></div></section>

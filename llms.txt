@@ -1,0 +1,62 @@
+# Schweikhardt Digital Concepts — Michael Schweikhardt
+
+> Berliner Berater mit 25 Jahren Erfahrung an der Schnittstelle von digitalem Projekt-/Produktmanagement und Performance-Marketing. Schwerpunkte: Meta Ads und Paid Social für D2C-Marken (optimiert auf Deckungsbeitrag), Creative-Testing, Tracking/Conversions API/Consent Mode, E-Mail-Marketing & CRM, KI-gestützte Workflows und Websites. Referenzen u. a. BMW, Vodafone, DB Schenker, Universal Music, gigmit.
+
+Kontakt: michael@schweikhardt.de · Erstgespräch: https://calendly.com/michael-schweikhardt/30min · LinkedIn: https://www.linkedin.com/in/michael-schweikhardt-1a6b9b8
+
+## Leistungen
+
+- [Digitale Beratung, Projekt- & Produktmanagement](https://schweikhardt.de/digital.html): Digitale Projekte und Produkte von der Konzeption bis zur Abnahme: Anforderungsmanagement, Produktmanagement, Umsetzungssteuerung und KI-gestützte Prozesse.
+- [Performance Marketing & Paid Social](https://schweikhardt.de/paid-social.html): Paid Social, Creatives und E-Mail-Marketing für D2C-Marken und Plattformen — optimiert auf Deckungsbeitrag. Inklusive eigenem Creative-Reporting (saatori).
+- [Vintage Studio — Retro- & KI-Creative](https://schweikhardt.de/retro.html): Retro- und KI-Creative: Musik, Fotografie, Video und Editorial mit Vintage-Charakter — KI-gestützt produziert, für unverwechselbare Ads und Markenmomente.
+
+## Über mich und Referenzen
+
+- [Werdegang](https://schweikhardt.de/vita.html): Werdegang: vom Art Director über digitale Produktentwicklung (BMW, Vodafone, DB Schenker, Universal Music) und CMO bis zu Beratung, Marketing und KI. 25+ Jahre.
+- [Referenzen & Kunden](https://schweikhardt.de/referenzen.html): Ausgewählte Arbeiten nach Disziplin: Konzern-Digitalprojekte (BMW, Vodafone, DB Schenker, Universal Music), Performance-Marketing, Email/CRM und Produkt/Growth.
+
+## Blog (Fachartikel, neueste zuerst)
+
+- [Performance-Marketing-Planung 2027: Budget, Tests und KPIs mit Meta-Fokus](https://schweikhardt.de/blog-planung-2027.html): Budget rückwärts aus dem Deckungsbeitrag, ein Creative-Testkalender pro Quartal und die KPIs, die wirklich in den Monatsbericht gehören.
+- [Lernphase & Budget skalieren bei Meta 2026, ohne alles zurückzusetzen](https://schweikhardt.de/blog-meta-lernphase-skalieren.html): Was laut Meta die Lernphase neu startet, wie viel Budget du pro Anzeigengruppe wirklich brauchst und wie du skalierst, ohne jedes Mal von vorn zu lernen.
+- [Creative Fatigue unter Andromeda: wann eine Anzeige stirbt und wie man es früh erkennt](https://schweikhardt.de/blog-creative-fatigue-andromeda.html): Was Metas Hinweise „Creative limited“ und „Creative fatigue“ wirklich messen, welche Frühwarnsignale vorher anschlagen und warum zehn Varianten kein Refresh sind.
+- [Meta Andromeda 2.0: was sich im Algorithmus wirklich geändert hat](https://schweikhardt.de/blog-meta-andromeda-2-0.html): Was Meta im Oktober 2026 an seiner Anzeigen-Vorauswahl geändert hat, was nur Agentur-Folklore ist und warum du deine Kampagnen nicht umbauen musst.
+- [Website-Texte und -Bilder mit KI: ohne KI-Geruch](https://schweikhardt.de/blog-website-texte-bilder-ki.html): Markenstimme statt Floskeln, ein Redaktionsprozess, der funktioniert, und was bei KI-Bildern und dem AI Act rechtlich gilt.
+- [Consent Mode v2 für schlanke Websites: Banner, GTM und ehrliche Opt-in-Raten](https://schweikhardt.de/blog-consent-mode-v2.html): Basic oder Advanced, faire Cookie-Banner, das GTM-Setup in fünf Schritten und realistische Zustimmungsraten, plus was das für Meta-Pixel und CAPI heißt.
+- [Lead-Qualifizierung & Scoring im automatisierten Funnel](https://schweikhardt.de/blog-lead-scoring-funnel.html): Formularfragen, Scoring auf zwei Achsen, Routing und CRM-Übergabe: wie kleine Teams gute Leads schneller erkennen, und wo Automatisierung sie verprellt.
+- [Website-Sicherheit & Wartung ohne Plugin-Chaos](https://schweikhardt.de/blog-website-sicherheit-wartung.html): 91 % der WordPress-Lücken stecken in Plugins. Warum weniger Angriffsfläche mehr bringt als jedes Security-Plugin, und wo statische Seiten an Grenzen stoßen.
+- [Formulare, Buchungen und Mini-Apps ohne Backend](https://schweikhardt.de/blog-formulare-mini-apps-ohne-backend.html): Kontaktformular, Calendly, Serverless und Spam-Schutz: was eine Firmenwebsite wirklich braucht und wo die Datenschutz-Fallen liegen.
+- [KI-generierte Websites: der Qualitätscheck vor dem Livegang](https://schweikhardt.de/blog-ki-website-qualitaetscheck.html): Barrierefreiheit, Core Web Vitals, SEO/AEO, Rechtstexte, Consent und Mobile: sechs Prüfpunkte, bevor eine KI-Seite live geht.
+- [Hosting & Deployment für kleine Firmen: statische Seite oder WordPress-Hosting?](https://schweikhardt.de/blog-hosting-deployment-kleine-firmen.html): Was Hosting wirklich kostet, wer sichert und wartet, wie eine Änderung per Push live geht und wo beim Umzug die Stolperfallen lauern.
+- [Claude Code für Nicht-Entwickler: was geht, was nicht](https://schweikhardt.de/blog-claude-code-fuer-nicht-entwickler.html): Was Inhaber und Agenturen mit Claude Code ohne Programmierkenntnisse erledigen, was es kostet, wo die Risiken liegen und wann ein Entwickler Pflicht bleibt.
+- [Prototyping mit KI: vom Briefing zum klickbaren Prototyp an einem Nachmittag](https://schweikhardt.de/blog-prototyping-mit-ki.html): Ablauf, Tools, Feedbackrunden mit Kunden und die Frage, wann ein Prototyp reicht und wann sauber neu gebaut werden muss.
+- [CAPI mit GTM: Setup-Walkthrough für den Server-Container](https://schweikhardt.de/blog-capi-gtm-setup.html): Hosting, Server-Container, Meta-Tag, event_id-Deduplizierung und die typischen Fehler — der Praxisweg zur sauberen Conversions API.
+- [Vollautomatisierter Funnel mit KI: vom Lead Magnet zur E-Mail-Strecke](https://schweikhardt.de/blog-ki-funnel-lead-generierung.html): Was KI im Funnel baut, wo der Mensch prüfen muss und wie du in 48 Stunden von der Idee zur laufenden Lead-Strecke kommst.
+- [CMS oder Claude + GitHub: WordPress, Baukasten oder statische Seite mit KI-Pflege?](https://schweikhardt.de/blog-cms-vs-claude-github.html): Ehrlicher Systemvergleich: Kosten, Sicherheit, Tempo, Kontrolle — und wann WordPress die bessere Wahl bleibt.
+- [Website-Relaunch mit KI: schnell und günstig für kleine Unternehmen](https://schweikhardt.de/blog-relaunch-mit-ki.html): Ablauf, Zeitstrahl, Kosten und Qualitätskontrolle am Beispiel der eigenen Seite — und was der Mensch weiter selbst leisten muss.
+- [Was kostet eine Website 2026 wirklich? Agentur, Freelancer, Baukasten oder KI](https://schweikhardt.de/blog-website-kosten-2026.html): Der ehrliche Kostenvergleich für kleine Unternehmen — inklusive der Folgekosten, die in Angeboten gern fehlen.
+- [Attribution 2026: Last-Click ist tot — was jetzt zählt](https://schweikhardt.de/blog-attribution-2026.html): Plattformen und Last-Click rechnen sich die Verkäufe schön. Was stattdessen trägt: Incrementality-Tests, Marketing-Mix-Modeling und der Deckungsbeitrag.
+- [Landingpage & CRO: warum guter Traffic an schlechten Seiten stirbt](https://schweikhardt.de/blog-landingpage-cro.html): Die beste Kampagne verpufft an einer schwachen Seite. Message-Match, Above-the-fold, Ladezeit und Reibung — die Hebel nach dem Klick.
+- [KI-Automatisierung im Marketing: wo Agenten wirklich Hebel bringen](https://schweikhardt.de/blog-ki-automatisierung-workflows.html): „KI-Agent" ist oft nur ein Etikett. Was 2026 wirklich autonom läuft, wo es an Governance scheitert und ein echter Workflow vom Produktbild zum fertigen Reel.
+- [Creative-Testing-System: Gewinner finden statt raten](https://schweikhardt.de/blog-creative-testing-system.html): Welche Variablen du testest, wie viel Budget ein Test wirklich braucht und welche Statistik-Fallen dich Gewinner kosten — Creative-Testing als System statt Bauchgefühl.
+- [Meta-Ads 2026: Advantage+ & Andromeda — wie viel Steuerung bleibt?](https://schweikhardt.de/blog-meta-advantage-andromeda-2026.html): Metas KI sucht die Zielgruppe inzwischen selbst — das Creative ist das neue Targeting. Was du noch steuerst, wo Advantage+ gewinnt und wo es Budget verbrennt.
+- [E-Mail & CRM 2026: der Kanal mit dem höchsten Deckungsbeitrag](https://schweikhardt.de/blog-email-crm-2026.html): E-Mail ist nicht tot — sie ist dein profitabelster Kanal, wenn drei Dinge stimmen: Zustellbarkeit, die richtige Kennzahl und Flows statt Kampagnen. Der ehrliche Stand 2026.
+- [KI-Creatives, die nicht nach KI aussehen](https://schweikhardt.de/blog-ki-creatives-authentisch.html): Sobald jemand „das ist KI" denkt, kippt die Klickrate. Wie du KI-Creatives führst, damit es nicht auffällt — Tools 2026, Workflow, gezielte Imperfektion.
+- [Sauber messen trotz iOS und Consent: CAPI und Server-Side erklärt](https://schweikhardt.de/blog-tracking-capi-server-side.html): Reines Browser-Tracking verliert 30–50 % der Conversions. Wie du mit Pixel + Conversions API, Deduplizierung und Server-Side trotzdem sauber misst — Stand 2026.
+- [Was ist AEO und GEO? Und wie Marken in KI-Antworten auftauchen](https://schweikhardt.de/blog-was-ist-aeo-und-geo.html): Immer mehr Menschen bekommen Antworten direkt von KI statt einer Linkliste. Wie deine Marke dort auftaucht — AEO und GEO ohne Buzzword-Bingo erklärt.
+- [Warum ich mir mein Reporting-Tool selbst gebaut habe](https://schweikhardt.de/blog-reporting-tool.html): Der Ads Manager zeigt nicht, was zählt. Wie aus einer Kundenanforderung von SofaConcerts ein eigenes Creative-Reporting (saatori) wurde — und was es misst.
+- [Hook Rate & Hold Rate: Creatives lesen wie ein Analyst](https://schweikhardt.de/blog-hook-hold-rate.html): Warum die ersten zwei Sekunden über deinen Ad-Erfolg entscheiden — und wie du mit zwei Kennzahlen erkennst, welches Creative skaliert und welches nicht.
+- [Deckungsbeitrag statt ROAS — die Kennzahl, die wirklich zählt](https://schweikhardt.de/blog-deckungsbeitrag-statt-roas.html): ROAS sieht gut aus und führt trotzdem in die Verlustzone. Welche Kennzahl du stattdessen brauchst — inklusive der einfachen Rechnung dahinter.
+
+## Cases
+
+- [Mobile Car Configurator für BMW](https://schweikhardt.de/case-bmw.html): 2012 habe ich eine Zwischenlösung entwickelt, die den BMW Car Configurator mobil nutzbar machte. Die „mobile Garage" generierte aus den Desktop-Daten …
+- [Website-Relaunch für DB Schenker](https://schweikhardt.de/case-db-schenker.html): Relaunch der internationalen Konzern-Website von DB Schenker — auf Basis umfangreicher Anforderungen aus verschiedenen Ressorts sowie dem vorgegebenen …
+- [E-Mail-Marketing für gaiastore.com](https://schweikhardt.de/case-gaiastore.html): gaia bietet konsequent nachhaltige Produkte an — u. a. Bienenwachstücher aus der eigenen Hamburger Manufaktur — und weiteres, das einen plastikfreien …
+- [Marketing für gigmit — die Gig-Suchmaschine](https://schweikhardt.de/case-gigmit-cmo.html): gigmit.com ist eine Plattform für Musiker und Veranstalter — Matchmaking und Marktplatz in einem. Als CMO (07/2014–03/2018) habe ich die …
+- [E-Mail-Marketing & Marketing-Automation für gigmit](https://schweikhardt.de/case-gigmit-email.html): Die Booking-Plattform gigmit.com bietet Künstlern Premium-Abos („gigmit Pro", „gigmit gold"). Aufgabe war die Lead-Qualifizierung für das Sales-Team …
+- [Paid Social / Facebook Ads für gigmit.com](https://schweikhardt.de/case-gigmit-paidsocial.html): Strategisches Ziel war die Gewinnung möglichst vieler Musiker-Registrierungen für die Plattform. Facebook- und Instagram-Anzeigen funktionierten dafür …
+- [Jazz Echo — iPad-Magazin für Universal Music](https://schweikhardt.de/case-jazzecho.html): Aus dem Print-Magazin der Jazz-Abteilung von Universal Music habe ich eine iPad-App entwickelt: das vierteljährliche Magazin plus eine große …
+- [Performance Marketing für Masshoff Drums](https://schweikhardt.de/case-masshoff-marketing.html): Masshoff Drums produziert hochwertige, hochpreisige Custom-Schlagzeuge. Mit der Gestaltung diverser Werbemaßnahmen — Social-Media-Anzeigen und Mailings …
+- [Website-Relaunch für Masshoff Drums](https://schweikhardt.de/case-masshoff-website.html): Neben umfangreichen Werbemaßnahmen habe ich den Website-Relaunch komplett in Eigenregie umgesetzt — von Konzept und Design bis zur technischen …
+- [App Developer Portal für Vodafone](https://schweikhardt.de/case-vodafone.html): Das „Developer Ingestion Portal" war eines meiner komplexesten Projekte: eine Plattform, über die App-Entwickler ihre Apps in den Vodafone-eigenen …

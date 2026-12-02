@@ -8,11 +8,11 @@
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
 gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];function g(){if(w.__gtm)return;w.__gtm=1;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}function t(){setTimeout(g,4000);}if(d.readyState==='complete')t();else w.addEventListener('load',t);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,g,{once:true,passive:true});});})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
 <!-- CookieConsent (self-hosted CMP) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
-<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
-<script defer src="/assets/consent/consent-init.js"></script>
+<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261202" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261202"></noscript>
+<script defer src="/assets/consent/cookieconsent.umd.js?v=20261202"></script>
+<script defer src="/assets/consent/consent-init.js?v=20261202"></script>
 <title>Formulare, Buchungen &amp; Mini-Apps ohne Backend — Michael Schweikhardt</title>
 <meta name="description" content="Kontaktformular, Calendly, Webhooks und Serverless-Funktionen: was eine Firmenwebsite wirklich braucht, was sich mit KI schnell bauen lässt und welche Datenschutz-Fallen lauern. Stand 2026.">
 <meta property="og:title" content="Formulare, Buchungen und Mini-Apps ohne Backend">
@@ -20,20 +20,32 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
 <meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-formulare-mini-apps-ohne-backend.png">
 <link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261202">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Formulare, Buchungen und Mini-Apps ohne Backend", "description": "Kontaktformular, Calendly, Webhooks und Serverless-Funktionen: was eine Firmenwebsite wirklich braucht, was sich mit KI schnell bauen lässt und welche Datenschutz-Fallen lauern. Stand 2026.", "author": {"@type": "Person", "name": "Michael Schweikhardt", "url": "https://schweikhardt.de/"}, "publisher": {"@type": "Person", "name": "Michael Schweikhardt"}, "datePublished": "2026-11-09", "dateModified": "2026-11-09", "image": "https://schweikhardt.de/assets/cases/blog-formulare-mini-apps-ohne-backend.png", "inLanguage": "de", "mainEntityOfPage": "https://schweikhardt.de/blog-formulare-mini-apps-ohne-backend.html"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Formulare, Buchungen und Mini-Apps ohne Backend","description":"Kontaktformular, Calendly, Webhooks und Serverless-Funktionen: was eine Firmenwebsite wirklich braucht, was sich mit KI schnell bauen lässt und welche Datenschutz-Fallen lauern. Stand 2026.","author":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt"},"datePublished":"2026-11-09","dateModified":"2026-11-09","image":"https://schweikhardt.de/assets/cases/blog-formulare-mini-apps-ohne-backend.png","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-formulare-mini-apps-ohne-backend.html"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Brauche ich für ein Kontaktformular einen eigenen Server?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Bei einer statischen Seite reicht ein Formular-Dienst (Formspree, Web3Forms & Co.), eine kleine Serverless-Funktion oder schlicht ein mailto-Link. Ein eigenes Backend brauchst du erst, wenn du Daten selbst speichern, auswerten oder mit Logik verknüpfen willst."}}, {"@type": "Question", "name": "Ist Calendly auf meiner Website DSGVO-konform?", "acceptedAnswer": {"@type": "Answer", "text": "Das lässt sich nicht pauschal beantworten. Calendly verarbeitet Daten laut eigenem Data Processing Addendum in den USA und weiteren Drittländern, ist unter dem EU-US Data Privacy Framework selbstzertifiziert und sichert zusätzlich mit Standardvertragsklauseln ab. Eine EU-Datenresidenz-Option ist in den Calendly-Dokumenten nicht beschrieben. Du brauchst einen Auftragsverarbeitungsvertrag, einen Eintrag in der Datenschutzerklärung und am besten einen Link statt eines eingebetteten Widgets. Das ist keine Rechtsberatung."}}, {"@type": "Question", "name": "Was kostet ein Formular ohne Backend?", "acceptedAnswer": {"@type": "Answer", "text": "Meist nichts oder wenig. Formspree bietet 50 Einsendungen pro Monat kostenlos, Web3Forms 250; bezahlt ab 15 bzw. 12 US-Dollar im Monat. Cloudflare Workers erlauben im Free-Plan 100.000 Aufrufe pro Tag. Für eine normale Firmenwebsite mit ein paar Anfragen pro Woche reicht das locker. Teuer wird es erst bei Volumen, Auswertung oder Integrationen."}}, {"@type": "Question", "name": "Wie schütze ich mein Formular vor Spam, ohne CAPTCHA-Frust?", "acceptedAnswer": {"@type": "Answer", "text": "Beginne mit einem Honeypot, einem für Menschen unsichtbaren Feld, das Bots ausfüllen. Das lädt nichts von Dritten und genügt oft. Reicht es nicht, ist Cloudflare Turnstile eine kostenlose Option ohne klassisches Rätsel, bringt aber ein Skript eines Drittanbieters mit, das in die Datenschutzerklärung gehört."}}]}
+</script>
+<link rel="canonical" href="https://schweikhardt.de/blog-formulare-mini-apps-ohne-backend.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://schweikhardt.de/blog-formulare-mini-apps-ohne-backend.html">
+<meta property="og:site_name" content="Schweikhardt Digital Concepts">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-11-09">
+<meta property="article:modified_time" content="2026-11-09">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://schweikhardt.de/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://schweikhardt.de/blog.html"},{"@type":"ListItem","position":3,"name":"Formulare, Buchungen und Mini-Apps ohne Backend: was eine Firmenwebsite wirklich braucht","item":"https://schweikhardt.de/blog-formulare-mini-apps-ohne-backend.html"}]}
 </script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZC6K2B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav><div class="wrap nav-i">
   <a class="marke wortmarke" href="index.html"><span class="wm-b">Schweikhardt</span><span class="wm-r">Digital Concepts</span></a>
-  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü">
-  <label for="navtog" class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></label>
+  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü öffnen">
+  <label for="navtog" class="burger"><span></span><span></span><span></span></label>
   <div class="nav-r">
     <a href="digital.html">Beratung</a>
     <a href="paid-social.html">Marketing</a>
@@ -125,7 +137,7 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
   </div>
 
   <div class="author-box">
-    <img src="assets/portrait-neutral.jpg" alt="Michael Schweikhardt">
+    <img loading="lazy" decoding="async" width="560" height="700" src="assets/portrait-neutral.webp" alt="Michael Schweikhardt">
     <div class="t"><b>Michael Schweikhardt</b><p>25 Jahre an der Schnittstelle von Marketing, Produkt und KI. Baut Kampagnen, Produkte und eigene Tools — u. a. saatori. Betreibt schweikhardt.de als statische Seite im Git-Repo mit KI-Pflege.</p></div>
   </div>
 </div></div></section>

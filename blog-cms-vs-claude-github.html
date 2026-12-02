@@ -8,11 +8,11 @@
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
 gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];function g(){if(w.__gtm)return;w.__gtm=1;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}function t(){setTimeout(g,4000);}if(d.readyState==='complete')t();else w.addEventListener('load',t);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,g,{once:true,passive:true});});})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
 <!-- CookieConsent (self-hosted CMP) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
-<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
-<script defer src="/assets/consent/consent-init.js"></script>
+<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261202" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261202"></noscript>
+<script defer src="/assets/consent/cookieconsent.umd.js?v=20261202"></script>
+<script defer src="/assets/consent/consent-init.js?v=20261202"></script>
 <title>CMS oder Claude + GitHub: WordPress vs. statische Seite mit KI — Michael Schweikhardt</title>
 <meta name="description" content="WordPress, Baukasten oder statische Seite im Git-Repo mit KI-Pflege? Ehrlicher Vergleich: Kosten, Sicherheit, Tempo, Kontrolle — und die Grenzen. Mit Praxis von schweikhardt.de.">
 <meta property="og:title" content="CMS oder Claude + GitHub: WordPress vs. statische Seite mit KI-Pflege">
@@ -20,19 +20,31 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
 <meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-cms-vs-claude-github.png">
 <link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-400.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261202">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "CMS oder Claude + GitHub: WordPress, Baukasten oder statische Seite mit KI-Pflege?", "description": "WordPress und Baukasten gegen eine statische Seite im Git-Repo mit KI-Pflege: Kosten, Sicherheit, Tempo, Kontrolle — und wann das CMS die bessere Wahl bleibt. Mit Praxis von schweikhardt.de.", "author": {"@type": "Person", "name": "Michael Schweikhardt", "url": "https://schweikhardt.de/"}, "publisher": {"@type": "Person", "name": "Michael Schweikhardt"}, "datePublished": "2026-10-16", "dateModified": "2026-10-16", "image": "https://schweikhardt.de/assets/cases/blog-cms-vs-claude-github.png", "inLanguage": "de", "mainEntityOfPage": "https://schweikhardt.de/blog-cms-vs-claude-github.html"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"CMS oder Claude + GitHub: WordPress, Baukasten oder statische Seite mit KI-Pflege?","description":"WordPress und Baukasten gegen eine statische Seite im Git-Repo mit KI-Pflege: Kosten, Sicherheit, Tempo, Kontrolle — und wann das CMS die bessere Wahl bleibt. Mit Praxis von schweikhardt.de.","author":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt"},"datePublished":"2026-10-16","dateModified":"2026-10-16","image":"https://schweikhardt.de/assets/cases/blog-cms-vs-claude-github.png","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-cms-vs-claude-github.html"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist eine statische Website mit Git wirklich besser als WordPress?", "acceptedAnswer": {"@type": "Answer", "text": "Nicht grundsätzlich, sondern für einen bestimmten Typ Seite: überschaubare Firmenwebsite mit Blog, wenige Änderer, keine Shop- oder Login-Funktion. Dort gewinnt sie bei Geschwindigkeit, Angriffsfläche und laufenden Kosten. Sobald mehrere Redakteure ohne Technik-Affinität arbeiten oder du Shop, Mitgliederbereich oder Buchungslogik brauchst, ist ein CMS meist die ehrlichere Wahl."}}, {"@type": "Question", "name": "Kann ich meine Website wirklich mit Claude pflegen, ohne programmieren zu können?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, mit Einschränkung. Du musst keinen Code schreiben, aber beurteilen können, ob das Ergebnis stimmt: Seite im Browser prüfen, Formulare testen, wissen, wo das Backup liegt. Die Bedienung von Git (Änderungen speichern, hochladen, zurückrollen) ist erlernbar, aber kein Klick-Erlebnis wie im WordPress-Editor. Wer das nicht will, holt sich eine zweite Person für Abnahme und Betrieb dazu."}}, {"@type": "Question", "name": "Ist eine statische Seite sicherer als WordPress?", "acceptedAnswer": {"@type": "Answer", "text": "Die Angriffsfläche ist deutlich kleiner: keine Datenbank, kein Login-Bereich, keine Plugins auf dem Server. Laut Patchstack stammen 91 % der 2025 gemeldeten WordPress-Schwachstellen aus Plugins. Absolut sicher ist trotzdem nichts: Zugangsdaten, Drittanbieter-Skripte (Tracking, Formulare) und das Repository selbst müssen sauber abgesichert sein."}}, {"@type": "Question", "name": "Was passiert, wenn Claude oder GitHub morgen nicht mehr verfügbar sind?", "acceptedAnswer": {"@type": "Answer", "text": "Deine Seite bleibt online, denn ausgeliefert werden fertige HTML-Dateien auf deinem normalen Webhosting. Verloren geht nur der bequeme Pflege-Weg. Der Code ist ein Ordner mit Standard-Dateien und lässt sich von jedem Entwickler oder mit jedem anderen Werkzeug weiterpflegen. Das ist ein echter Vorteil gegenüber Baukästen, bei denen die Seite am Anbieter hängt."}}]}
+</script>
+<link rel="canonical" href="https://schweikhardt.de/blog-cms-vs-claude-github.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://schweikhardt.de/blog-cms-vs-claude-github.html">
+<meta property="og:site_name" content="Schweikhardt Digital Concepts">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-16">
+<meta property="article:modified_time" content="2026-10-16">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://schweikhardt.de/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://schweikhardt.de/blog.html"},{"@type":"ListItem","position":3,"name":"CMS oder Claude + GitHub: WordPress, Baukasten oder statische Seite mit KI-Pflege?","item":"https://schweikhardt.de/blog-cms-vs-claude-github.html"}]}
 </script>
 </head>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZC6K2B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav><div class="wrap nav-i">
   <a class="marke wortmarke" href="index.html"><span class="wm-b">Schweikhardt</span><span class="wm-r">Digital Concepts</span></a>
-  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü">
-  <label for="navtog" class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></label>
+  <input type="checkbox" id="navtog" class="navtog" aria-label="Menü öffnen">
+  <label for="navtog" class="burger"><span></span><span></span><span></span></label>
   <div class="nav-r">
     <a href="digital.html">Beratung</a>
     <a href="paid-social.html">Marketing</a>
@@ -106,7 +118,7 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
   </div>
 
   <div class="author-box">
-    <img src="assets/portrait-neutral.jpg" alt="Michael Schweikhardt">
+    <img loading="lazy" decoding="async" width="560" height="700" src="assets/portrait-neutral.webp" alt="Michael Schweikhardt">
     <div class="t"><b>Michael Schweikhardt</b><p>25 Jahre an der Schnittstelle von Marketing, Produkt und KI. Baut Kampagnen, Produkte und eigene Tools — u. a. saatori. Pflegt die eigene Website mit KI und Git statt mit Plugin-Zoo.</p></div>
   </div>
 </div></div></section>

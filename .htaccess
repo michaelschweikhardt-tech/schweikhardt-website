@@ -60,6 +60,7 @@ RedirectMatch 301 ^/2018/06/25/marketing-gigmit-2/?$ /case-gigmit-paidsocial.htm
 RedirectMatch 301 ^/2018/10/28/masshoff-drums-website/?$ /case-masshoff-website.html
 RedirectMatch 301 ^/2019/02/01/website-relaunch-fuer-masshoff-drums/?$ /case-masshoff-marketing.html
 RedirectMatch 301 ^/2020/08/21/email-marketing-fuer-gaiastore-com/?$ /case-gaiastore.html
+RedirectMatch 301 ^/retro\.html$ https://schweikhardt.de/studio.html
 RedirectMatch 301 ^/kunden-projekte/?$ /referenzen.html
 RedirectMatch 301 ^/kontakt/impressum/?$ /impressum.html
 RedirectMatch 301 ^/kontakt/datenschutzerklaerung/?$ /datenschutz.html

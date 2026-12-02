@@ -85,7 +85,7 @@ L = ['# Schweikhardt Digital Concepts — Michael Schweikhardt', '',
      'E-Mail-Marketing & CRM, KI-gestützte Workflows und Websites. Referenzen u. a. BMW, Vodafone, DB Schenker, Universal Music, gigmit.', '',
      'Kontakt: michael@schweikhardt.de · Erstgespräch: https://calendly.com/michael-schweikhardt/30min · LinkedIn: https://www.linkedin.com/in/michael-schweikhardt-1a6b9b8', '',
      '## Leistungen', '']
-for f in ('digital.html', 'paid-social.html', 'retro.html'):
+for f in ('digital.html', 'paid-social.html', 'studio.html'):
     if os.path.exists(f): L.append(f'- [{title(f)}]({url_of(f)}): {meta_desc(f)}')
 L += ['', '## Über mich und Referenzen', '']
 for f in ('vita.html', 'referenzen.html'):

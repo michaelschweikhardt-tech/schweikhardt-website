@@ -11,21 +11,21 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];function g(){if(w.__gtm)return;w.__gtm=1;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}function t(){setTimeout(g,4000);}if(d.readyState==='complete')t();else w.addEventListener('load',t);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,g,{once:true,passive:true});});})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
 <!-- CookieConsent (self-hosted CMP) -->
-<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261203a" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261203a"></noscript>
-<script defer src="/assets/consent/cookieconsent.umd.js?v=20261203a"></script>
-<script defer src="/assets/consent/consent-init.js?v=20261203a"></script>
+<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261203b" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261203b"></noscript>
+<script defer src="/assets/consent/cookieconsent.umd.js?v=20261203b"></script>
+<script defer src="/assets/consent/consent-init.js?v=20261203b"></script>
 <title>Hosting &amp; Deployment für kleine Firmen: statische Seite vs. WordPress — Michael Schweikhardt</title>
 <meta name="description" content="Was kostet Hosting wirklich, wer macht Backups, wie kommt die Seite live — und wo lauern beim Umzug die Stolperfallen? Statische Seite mit Auto-Deploy gegen klassisches WordPress-Hosting, ehrlich verglichen. Stand November 2026.">
 <meta property="og:title" content="Hosting &amp; Deployment für kleine Firmen: statische Seite vs. WordPress">
 <meta property="og:description" content="Kosten, Wartung, Backups, Ladezeit und Umzugs-Stolperfallen: Auto-Deploy per GitHub-Action gegen klassisches WordPress-Hosting.">
-<meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-hosting-deployment-kleine-firmen.png">
+<meta property="og:image" content="https://schweikhardt.de/assets/covers/hosting-deployment-kleine-firmen.jpg">
 <link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/reenie-beanie-400.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261203a">
+<link rel="stylesheet" href="style.css?v=20261203b">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hosting & Deployment für kleine Firmen: statische Seite vs. WordPress-Hosting","description":"Kosten, Wartung, Backups, Ladezeit und Umzugs-Stolperfallen: GitHub-Action-Deploy auf normales Webhosting gegen klassisches WordPress-Hosting, ehrlich verglichen.","author":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt"},"datePublished":"2026-11-02","dateModified":"2026-11-02","image":"https://schweikhardt.de/assets/cases/blog-hosting-deployment-kleine-firmen.png","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-hosting-deployment-kleine-firmen.html"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hosting & Deployment für kleine Firmen: statische Seite vs. WordPress-Hosting","description":"Kosten, Wartung, Backups, Ladezeit und Umzugs-Stolperfallen: GitHub-Action-Deploy auf normales Webhosting gegen klassisches WordPress-Hosting, ehrlich verglichen.","author":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt"},"datePublished":"2026-11-02","dateModified":"2026-11-02","image":"https://schweikhardt.de/assets/covers/hosting-deployment-kleine-firmen.jpg","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-hosting-deployment-kleine-firmen.html"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Brauche ich für eine statische Website überhaupt spezielles Hosting?","acceptedAnswer":{"@type":"Answer","text":"Nein. Eine statische Seite besteht aus fertigen HTML-, CSS- und Bilddateien und läuft auf jedem normalen Webhosting, das Dateien ausliefert. Ein Einsteigerpaket reicht. Bei Strato beginnen die Tarife laut Preisseite bei 5 € im Monat (Laufzeit 12 Monate, Aktionsmonate möglich). PHP-Datenbanken oder WordPress-Spezialtarife brauchst du dafür nicht."}},{"@type":"Question","name":"Was kostet WordPress-Hosting im Vergleich?","acceptedAnswer":{"@type":"Answer","text":"Einsteiger-Tarife deutscher Anbieter liegen bei rund 5 bis 15 € im Monat. Wichtig ist der Preis nach der Aktion: Ein Tarif für 1 € im ersten Jahr kostet danach oft 9 € oder mehr. Spezialisierte Managed-WordPress-Anbieter starten deutlich höher, etwa bei 30 bis 35 $ im Monat. Dazu kommen Wartung und Updates, entweder als Zeit oder als Vertrag."}},{"@type":"Question","name":"Ist eine statische Seite sicherer als WordPress?","acceptedAnswer":{"@type":"Answer","text":"Die Angriffsfläche ist kleiner: keine Datenbank, kein Login-Bereich, keine Plugins auf dem Server. Laut Patchstack betrafen 91 % der 2025 gemeldeten WordPress-Schwachstellen Plugins, und 46 % hatten bei Veröffentlichung noch keinen Patch. Absolut sicher ist trotzdem nichts: Zugangsdaten, Drittanbieter-Skripte und das Repository müssen gesichert sein."}},{"@type":"Question","name":"Was muss ich beim Umzug auf neues Hosting beachten?","acceptedAnswer":{"@type":"Answer","text":"Backup vor dem Start, Liste aller alten URLs mit Weiterleitungen (301), und die Frage, was außer der Website noch im Webspace liegt: E-Mail-Postfächer, Apps in Unterordnern, Skripte. Wer die Domain behält und nur Inhalte im Webspace austauscht, lässt DNS und E-Mail unberührt. Bei einem Domain-Transfer brauchst du den Auth-Code des bisherigen Anbieters. Das ist keine Rechtsberatung."}}]}
@@ -59,12 +59,18 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
   </div>
 </div></nav>
 
-<header class="x-hero"><div class="wrap article">
+<header class="x-hero xh xh-art xh-hasvis"><div class="wrap">
   <a class="zurueck-s" href="blog.html">← Blog</a>
+  <div class="xh-g">
+   <div class="xh-txt">
   <div class="x-eyebrow">Webdesign &amp; KI · How-to</div>
-  <h1 class="x-h1">Hosting &amp; Deployment für kleine Firmen: <em>statische Seite</em> oder WordPress-Hosting?</h1>
+    <p class="xh-hook">Das Hosting ist billig. Die Wartung nicht.<span class="xh-arrow" aria-hidden="true"></span></p>
+    <h1 class="x-h1 xh-h1"><span class="r"><span>Hosting &amp; Deployment</span></span><span class="r"><span>für kleine Firmen:</span></span><span class="r"><span>statische Seite oder</span></span><span class="r"><span>WordPress-Hosting?</span></span></h1>
   <div class="ameta">2. November 2026 · 9 Min. Lesezeit</div>
   <div class="tagchips"><span class="tagchip">Webdesign &amp; KI</span><span class="tagchip">How-to</span></div>
+   </div>
+   <figure class="xh-vis"><div class="xh-pol"><span class="xh-tape"></span><img src="assets/covers/hosting-deployment-kleine-firmen.webp" alt="Hosting &amp; Deployment für kleine Firmen: statische Seite oder WordPress-Hosting?" width="640" height="640" decoding="async" fetchpriority="high"><span class="xh-cap">9 Min. Lesezeit</span></div></figure>
+  </div>
 </div></header>
 
 <section class="x"><div class="wrap"><div class="article">

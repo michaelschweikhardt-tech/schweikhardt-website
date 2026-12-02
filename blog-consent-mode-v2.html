@@ -11,21 +11,21 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];function g(){if(w.__gtm)return;w.__gtm=1;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}function t(){setTimeout(g,4000);}if(d.readyState==='complete')t();else w.addEventListener('load',t);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,g,{once:true,passive:true});});})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
 <!-- CookieConsent (self-hosted CMP) -->
-<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261203a" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261203a"></noscript>
-<script defer src="/assets/consent/cookieconsent.umd.js?v=20261203a"></script>
-<script defer src="/assets/consent/consent-init.js?v=20261203a"></script>
+<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261203b" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261203b"></noscript>
+<script defer src="/assets/consent/cookieconsent.umd.js?v=20261203b"></script>
+<script defer src="/assets/consent/consent-init.js?v=20261203b"></script>
 <title>Consent Mode v2 für schlanke Websites: Banner, GTM und ehrliche Opt-in-Raten — Michael Schweikhardt</title>
 <meta name="description" content="Consent Mode v2 verständlich: Basic oder Advanced, Cookie-Banner mit fairem Ablehnen-Button, Einbindung im Google Tag Manager, realistische Opt-in-Raten und der Zusammenhang mit Meta-Pixel und CAPI. Praxis-How-to, Stand November 2026.">
 <meta property="og:title" content="Consent Mode v2 für schlanke Websites: Banner, GTM und ehrliche Opt-in-Raten">
 <meta property="og:description" content="Basic oder Advanced, faire Banner, GTM-Setup, realistische Opt-in-Raten und was das für Pixel und CAPI heißt — ohne Agentur-Nebel.">
-<meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-consent-mode-v2.png">
+<meta property="og:image" content="https://schweikhardt.de/assets/covers/consent-mode-v2.jpg">
 <link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/reenie-beanie-400.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261203a">
+<link rel="stylesheet" href="style.css?v=20261203b">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"Consent Mode v2 für schlanke Websites: Banner, GTM und ehrliche Opt-in-Raten","description":"Consent Mode v2 verständlich: Basic oder Advanced, faire Cookie-Banner, GTM-Einbindung, realistische Opt-in-Raten und der Zusammenhang mit Meta-Pixel und CAPI.","author":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt"},"datePublished":"2026-11-16","dateModified":"2026-11-16","image":"https://schweikhardt.de/assets/cases/blog-consent-mode-v2.png","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-consent-mode-v2.html"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Consent Mode v2 für schlanke Websites: Banner, GTM und ehrliche Opt-in-Raten","description":"Consent Mode v2 verständlich: Basic oder Advanced, faire Cookie-Banner, GTM-Einbindung, realistische Opt-in-Raten und der Zusammenhang mit Meta-Pixel und CAPI.","author":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt"},"datePublished":"2026-11-16","dateModified":"2026-11-16","image":"https://schweikhardt.de/assets/covers/consent-mode-v2.jpg","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-consent-mode-v2.html"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Muss ich Consent Mode v2 nutzen?", "acceptedAnswer": {"@type": "Answer", "text": "Wenn du Google Ads, GA4 oder andere Google-Dienste für Nutzer im EWR einsetzt und Messung, Remarketing oder Personalisierung brauchst: praktisch ja. Seit März 2024 setzt Google die EU User Consent Policy auch für die Messung durch und erwartet die Signale ad_user_data und ad_personalization. Fehlen sie, stehen Remarketing, Personalisierung und Teile der Messung nicht oder nur eingeschränkt zur Verfügung. Consent Mode ersetzt aber kein Cookie-Banner, er übersetzt nur dessen Ergebnis für Google."}}, {"@type": "Question", "name": "Basic oder Advanced Mode: Was soll ich wählen?", "acceptedAnswer": {"@type": "Answer", "text": "Basic blockiert Google-Tags, bis eingewilligt wird; ohne Einwilligung fließen keine Daten. Advanced lädt die Tags vorher und sendet ohne Einwilligung cookielose Pings, die Google für Modellierung nutzt. Advanced liefert mehr Daten, ist in Deutschland aber rechtlich umstritten, weil auch cookielose Pings auf das Endgerät zugreifen können. Für kleine Websites ist Basic meist die nüchternere Wahl, zumal die Modellierung in GA4 erst ab rund 1.000 Nutzern pro Tag greift. Keine Rechtsberatung."}}, {"@type": "Question", "name": "Welche Opt-in-Rate ist realistisch?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt stark vom Banner ab. In der etracker Consent Study 2022 (275 deutschsprachige Websites) lag die Zustimmung im Schnitt über alle Traffic-Quellen bei 41 Prozent, bei Bannern mit gleichwertigem Ablehnen-Button auf der ersten Ebene nur bei 17 Prozent. Herstellerzahlen von 60 Prozent und mehr beziehen sich oft auf andere Märkte oder andere Messweisen. Plane lieber mit der Hälfte deiner Besucher oder weniger als messbar."}}, {"@type": "Question", "name": "Gilt der Consent auch für Meta-Pixel und Conversions API?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Meta liest die Google-Consent-Signale nicht selbst; der Pixel wird über fbq('consent','revoke') und fbq('consent','grant') oder über Tag-Manager-Auslöser gesteuert. Auch die Conversions API braucht für werbliche Zwecke eine Einwilligung, denn der Server ändert den Übertragungsweg, nicht die Rechtsgrundlage. Der Consent-Status muss also bis in den Server-Container durchgereicht werden. Keine Rechtsberatung."}}]}
@@ -59,12 +59,18 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
   </div>
 </div></nav>
 
-<header class="x-hero"><div class="wrap article">
+<header class="x-hero xh xh-art xh-hasvis"><div class="wrap">
   <a class="zurueck-s" href="blog.html">← Blog</a>
+  <div class="xh-g">
+   <div class="xh-txt">
   <div class="x-eyebrow">Analytics &amp; Tracking · How-to</div>
-  <h1 class="x-h1"><em>Consent Mode v2</em> für schlanke Websites: Banner, GTM und ehrliche Opt-in-Raten</h1>
+    <p class="xh-hook">Dein Banner und Google reden aneinander vorbei.<span class="xh-arrow" aria-hidden="true"></span></p>
+    <h1 class="x-h1 xh-h1"><span class="r"><span>Consent Mode v2 für</span></span><span class="r"><span>schlanke Websites:</span></span><span class="r"><span>Banner, GTM und</span></span><span class="r"><span>ehrliche Opt-in-Raten</span></span></h1>
   <div class="ameta">16. November 2026 · 9 Min. Lesezeit</div>
   <div class="tagchips"><span class="tagchip">Analytics &amp; Tracking</span><span class="tagchip">How-to</span></div>
+   </div>
+   <figure class="xh-vis"><div class="xh-pol"><span class="xh-tape"></span><img src="assets/covers/consent-mode-v2.webp" alt="Consent Mode v2 für schlanke Websites: Banner, GTM und ehrliche Opt-in-Raten" width="640" height="640" decoding="async" fetchpriority="high"><span class="xh-cap">9 Min. Lesezeit</span></div></figure>
+  </div>
 </div></header>
 
 <section class="x"><div class="wrap"><div class="article">

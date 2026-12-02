@@ -11,21 +11,21 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];function g(){if(w.__gtm)return;w.__gtm=1;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}function t(){setTimeout(g,4000);}if(d.readyState==='complete')t();else w.addEventListener('load',t);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,g,{once:true,passive:true});});})(window,document,'script','dataLayer','GTM-WZC6K2B');</script>
 <!-- CookieConsent (self-hosted CMP) -->
-<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261203a" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261203a"></noscript>
-<script defer src="/assets/consent/cookieconsent.umd.js?v=20261203a"></script>
-<script defer src="/assets/consent/consent-init.js?v=20261203a"></script>
+<link rel="preload" href="/assets/consent/cookieconsent.css?v=20261203b" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/consent/cookieconsent.css?v=20261203b"></noscript>
+<script defer src="/assets/consent/cookieconsent.umd.js?v=20261203b"></script>
+<script defer src="/assets/consent/consent-init.js?v=20261203b"></script>
 <title>CAPI mit GTM: Setup-Walkthrough für den Server-Container — Michael Schweikhardt</title>
 <meta name="description" content="Meta Conversions API mit Server-Side GTM einrichten: Hosting (Stape oder Cloud Run), Server-Container, Meta-Tag, Deduplizierung per event_id, Testen und typische Fehler. Praxis-Walkthrough Stand 2026.">
 <meta property="og:title" content="CAPI mit GTM: Setup-Walkthrough für den Server-Container">
 <meta property="og:description" content="Hosting, Container, Meta-Tag, event_id-Deduplizierung, Testen und die typischen Fehler — der Schritt-für-Schritt-Weg zur sauberen Conversions API.">
-<meta property="og:image" content="https://schweikhardt.de/assets/cases/blog-capi-gtm-setup.png">
+<meta property="og:image" content="https://schweikhardt.de/assets/covers/capi-gtm-setup.jpg">
 <link rel="icon" type="image/png" href="assets/schweikhardt-stern.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/reenie-beanie-400.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261203a">
+<link rel="stylesheet" href="style.css?v=20261203b">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"CAPI mit GTM: Setup-Walkthrough für den Server-Container","description":"Meta Conversions API mit Server-Side GTM einrichten: Hosting, Server-Container, Meta-Tag, Deduplizierung per event_id, Testen und typische Fehler.","author":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt"},"datePublished":"2026-10-21","dateModified":"2026-10-21","image":"https://schweikhardt.de/assets/cases/blog-capi-gtm-setup.png","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-capi-gtm-setup.html"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"CAPI mit GTM: Setup-Walkthrough für den Server-Container","description":"Meta Conversions API mit Server-Side GTM einrichten: Hosting, Server-Container, Meta-Tag, Deduplizierung per event_id, Testen und typische Fehler.","author":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt","url":"https://schweikhardt.de/"},"publisher":{"@type":"Person","@id":"https://schweikhardt.de/#person","name":"Michael Schweikhardt"},"datePublished":"2026-10-21","dateModified":"2026-10-21","image":"https://schweikhardt.de/assets/covers/capi-gtm-setup.jpg","inLanguage":"de","mainEntityOfPage":"https://schweikhardt.de/blog-capi-gtm-setup.html"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Brauche ich für die Conversions API zwingend einen Server-Container?","acceptedAnswer":{"@type":"Answer","text":"Nein. Meta bietet Partner-Integrationen und eine Direktanbindung an, auch ein Gateway ist möglich. Ein Server-Container in Google Tag Manager lohnt sich, wenn du ohnehin mehrere Ziele (Meta, GA4, Google Ads) bedienen, Daten vor dem Versand kontrollieren und die Messung auf einer eigenen Subdomain betreiben willst. Für eine einzelne Seite mit überschaubarem Setup kann eine Partner-Integration reichen."}},{"@type":"Question","name":"Was kostet ein Server-Container im Monat?","acceptedAnswer":{"@type":"Answer","text":"Bei Stape gibt es einen kostenlosen Plan mit 10.000 Requests im Monat; bezahlte Pläne starten laut Preisseite bei rund 17 bis 20 US-Dollar für 500.000 Requests. Selbst auf der Google Cloud betreiben ist für die Produktion mit mindestens zwei bis drei Instanzen grob im Bereich von 90 bis 120 US-Dollar pro Monat anzusetzen (Herstellerschätzung, abhängig von Traffic und Region), zuzüglich Betriebsaufwand."}},{"@type":"Question","name":"Warum werden meine Events doppelt gezählt?","acceptedAnswer":{"@type":"Answer","text":"Meist, weil Pixel und Conversions API nicht dieselbe event_id tragen oder die Event-Namen abweichen. Meta dedupliziert nur, wenn eventID (Pixel) und event_id (Server) sowie Event-Name übereinstimmen und beide Events innerhalb von 48 Stunden bei derselben Pixel-ID eingehen. Generierst du die ID im Browser und auf dem Server getrennt zufällig, passen die Werte nie zusammen."}},{"@type":"Question","name":"Ersetzt die Conversions API die Einwilligung?","acceptedAnswer":{"@type":"Answer","text":"Nein. Server-seitiges Tracking ändert den Übertragungsweg, nicht die Rechtsgrundlage. Wer keine Einwilligung hat, darf auch serverseitig keine einwilligungspflichtigen Daten an Meta senden. Der Consent-Status muss bis in den Server-Container durchgereicht und dort respektiert werden. Das ist keine Rechtsberatung — für die konkrete Ausgestaltung gehört ein Datenschutzbeauftragter oder Anwalt dazu."}}]}
@@ -59,12 +59,18 @@ gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</scrip
   </div>
 </div></nav>
 
-<header class="x-hero"><div class="wrap article">
+<header class="x-hero xh xh-art xh-hasvis"><div class="wrap">
   <a class="zurueck-s" href="blog.html">← Blog</a>
+  <div class="xh-g">
+   <div class="xh-txt">
   <div class="x-eyebrow">Analytics &amp; Tracking · How-to</div>
-  <h1 class="x-h1"><em>CAPI mit GTM:</em> Setup-Walkthrough für den Server-Container</h1>
+    <p class="xh-hook">Doppelt gezählt ist auch falsch gemessen.<span class="xh-arrow" aria-hidden="true"></span></p>
+    <h1 class="x-h1 xh-h1"><span class="r"><span>CAPI mit GTM:</span></span><span class="r"><span>Setup-Walkthrough für</span></span><span class="r"><span>den Server-Container</span></span></h1>
   <div class="ameta">21. Oktober 2026 · 10 Min. Lesezeit</div>
   <div class="tagchips"><span class="tagchip">Analytics &amp; Tracking</span><span class="tagchip">How-to</span></div>
+   </div>
+   <figure class="xh-vis"><div class="xh-pol"><span class="xh-tape"></span><img src="assets/covers/capi-gtm-setup.webp" alt="CAPI mit GTM: Setup-Walkthrough für den Server-Container" width="640" height="640" decoding="async" fetchpriority="high"><span class="xh-cap">10 Min. Lesezeit</span></div></figure>
+  </div>
 </div></header>
 
 <section class="x"><div class="wrap"><div class="article">

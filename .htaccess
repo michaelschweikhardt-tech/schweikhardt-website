@@ -3,6 +3,9 @@
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.schweikhardt\.de$ [NC]
 RewriteRule ^(.*)$ https://schweikhardt.de/$1 [R=301,L]
+# /index.html -> / (nur Startseite im Webroot)
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://schweikhardt.de/ [R=301,L]
 </IfModule>
 
 # ---- Kompression ----

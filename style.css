@@ -798,3 +798,18 @@ html[data-skin="collage"] .xh-stamp.xh-stamp-l{font-size:22px}
 html[data-skin="collage"] .xh.xh-hasvis{padding-bottom:70px}
 html[data-skin="collage"] .xsteps{padding-top:20px}
 @media(max-width:820px){html[data-skin="collage"] .xh.xh-hasvis{padding-bottom:30px}html[data-skin="collage"] .xh-stamp.xh-stamp-l{font-size:17px}}
+
+/* Startseite mobil: erst Foto (bildschirmfüllend), runder Scroll-Button, dann Text */
+.hx-down{display:none}
+@media(max-width:820px){
+  html[data-skin="collage"] .hx{padding-top:14px}
+  html[data-skin="collage"] .skin-me{order:-1;margin:0 auto;min-height:calc(100svh - 150px);display:flex!important;align-items:center;justify-content:center}
+  html[data-skin="collage"] .skin-me img{max-height:calc(100svh - 170px);max-width:92vw}
+  html[data-skin="collage"] .axe-note{display:none}
+  html[data-skin="collage"] .hx-down{display:flex;align-items:center;justify-content:center;justify-self:center;width:62px;height:62px;margin:-46px 0 30px;border-radius:50%;background:var(--kor);border:3px solid var(--sf);box-shadow:4px 4px 0 rgba(31,43,45,.18);position:relative;z-index:4;text-decoration:none}
+  html[data-skin="collage"] .hx-down span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  html[data-skin="collage"] .hx-down::after{content:"";width:26px;height:30px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='30' viewBox='0 0 26 30'%3E%3Cg fill='none' stroke='%23DDBF8E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 3v22'/%3E%3Cpath d='M4 17l9 9 9-9'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;animation:hxbob 1.8s ease-in-out infinite}
+  html[data-skin="collage"] #hx-start{scroll-margin-top:84px}
+}
+@keyframes hxbob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){html[data-skin="collage"] .hx-down::after{animation:none}}

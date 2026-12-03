@@ -40,7 +40,23 @@ Header set Cache-Control "public, max-age=31536000, immutable"
 </FilesMatch>
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
+# ---- Sicherheit (Stand 03.12.2026) ----
+# HTTPS erzwingen (1 Jahr, ohne Subdomains, damit Strato-Dienste auf Subdomains nicht brechen)
+Header always set Strict-Transport-Security "max-age=31536000"
+# Keine Einbettung in fremde Seiten (Clickjacking)
+Header always set X-Frame-Options "SAMEORIGIN"
+# Browser-Funktionen, die die Seite nicht braucht, abschalten
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+# Basis-CSP: keine Plugins, kein <base>-Trick, keine Einbettung, alles per HTTPS.
+# Bewusst ohne script-src-Liste, weil GTM-Tags (Custom HTML) sonst brechen koennen.
+Header always set Content-Security-Policy "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
+Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
 </IfModule>
+
+# Interne Dateien nie ausliefern (Konfiguration, Backups, Quelltexte, Doku)
+<FilesMatch "^(php\.ini|\.user\.ini)$|\.(bak|old|orig|save|swp|sql|log|md|py|sh|yml|yaml|zip|tar|gz|7z|env)$">
+Require all denied
+</FilesMatch>
 AddType font/woff2 .woff2
 AddType image/webp .webp
 AddType text/plain .txt
